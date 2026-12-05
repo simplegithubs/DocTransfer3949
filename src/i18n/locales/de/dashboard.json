@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "documents": "Geteilte Dokumente",
+    "dataRooms": "Virtuelle Datenräume",
+    "analytics": "Analysen",
+    "branding": "Branding & Wasserzeichen",
+    "settings": "Einstellungen"
+  },
+  "drm": {
+    "title": "Digitales Rechtemanagement (DRM)",
+    "accessLimits": "Zugriffslimits",
+    "protectionFeatures": "Schutzfunktionen",
+    "watermarkHeading": "Wasserzeichen",
+    "watermarkText": "Wasserzeichen-Text",
+    "lockedNotice": "Ansichts- und Drucklimits sind im Business-Tarif enthalten. Upgraden Sie, um Gerätelimits, Drucksperren, Screenshot-Schutz und Länderfilter zu nutzen.",
+    "upgradeNow": "Jetzt upgraden",
+    "maxViews": "Maximale Aufrufe",
+    "maxViewsDesc": "Leer lassen für unbegrenzt",
+    "maxDevices": "Maximale Geräte",
+    "maxDevicesDesc": "Anzahl erlaubter eindeutiger Geräte",
+    "unlimited": "Unbegrenzt",
+    "preventCopy": "Kopieren verhindern",
+    "preventCopyDesc": "Textauswahl und Kopieren deaktivieren",
+    "preventPrint": "Drucken blockieren",
+    "preventPrintDesc": "Druckfunktion sperren",
+    "preventDownload": "Downloads deaktivieren",
+    "preventDownloadDesc": "Dateidownload unterbinden",
+    "preventScreenshot": "Screenshot-Schutz",
+    "preventScreenshotDesc": "Bildschirmfotos blockieren",
+    "requireWatermark": "Dynamisches Wasserzeichen",
+    "geoFencing": "Länder-Freigabe & Sperrliste"
+  },
+  "limits": {
+    "freeReached": "Sie haben das Limit von 5 aktiven Links im kostenlosen Tarif erreicht.",
+    "upgradePrompt": "Upgraden Sie für unbegrenzte Links, Seiten-Heatmaps & dynamische Wasserzeichen."
+  }
+}

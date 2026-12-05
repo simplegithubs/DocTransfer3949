@@ -1,0 +1,50 @@
+{
+  "nav": {
+    "features": "Funktionen",
+    "howItWorks": "So funktioniert's",
+    "pricing": "Preise",
+    "login": "Sicher anmelden",
+    "getStarted": "Kostenlos starten"
+  },
+  "hero": {
+    "title": "Sicheres Teilen von Dokumenten",
+    "subtitle": "Verschlüsselung auf Enterprise-Niveau für Ihre vertraulichsten Dateien.",
+    "cta": "Sicher teilen starten",
+    "trustedBy": "Vertraut von sicherheitsbewussten Teams weltweit"
+  },
+  "stats": {
+    "documents": "Geschützte Dokumente",
+    "users": "Aktive Nutzer",
+    "uptime": "Verfügbarkeitsgarantie"
+  },
+  "dashboard": {
+    "title": "DocTransfer Dashboard",
+    "welcome": "Willkommen zurück! Hier ist die aktuelle Übersicht.",
+    "team": "Team",
+    "upload": "Dokument hochladen",
+    "googleDrive": "Google Drive",
+    "documents": "Dokumente",
+    "analytics": "Analysen",
+    "auditTrail": "Audit-Protokoll",
+    "myDocuments": "Meine Dokumente",
+    "search": "Dokumente suchen...",
+    "noDocs": "Keine Dokumente gefunden",
+    "uploadFirst": "Laden Sie Ihr erstes Dokument hoch, um zu starten."
+  },
+  "view": {
+    "accessDenied": "Zugriff verweigert",
+    "passwordTitle": "Geschützter Inhalt",
+    "passwordDesc": "Diese Datei ist geschützt.",
+    "emailTitle": "E-Mail-Verifizierung",
+    "emailPlaceholder": "E-Mail-Adresse eingeben",
+    "passwordPlaceholder": "Passwort eingeben",
+    "unlock": "Zugriff entsperren",
+    "verify": "Verifizieren & Öffnen",
+    "sendCode": "Bestätigungscode senden",
+    "changeEmail": "E-Mail ändern",
+    "download": "Herunterladen",
+    "downloadEncrypted": "Verschlüsselt laden",
+    "downloadOriginal": "Original laden",
+    "poweredBy": "Bereitgestellt von DocTransfer"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "brand": "DocTransfer",
+  "nav": {
+    "home": "Accueil",
+    "product": "Produit",
+    "features": "Fonctionnalités",
+    "pricing": "Tarifs",
+    "templates": "Modèles",
+    "solutions": "Solutions",
+    "comparisons": "Comparatifs",
+    "tools": "Outils",
+    "newBadge": "Nouveau",
+    "security": "Sécurité",
+    "blog": "Blog",
+    "login": "Connexion",
+    "startFree": "Démarrer Gratuitement",
+    "dashboard": "Tableau de bord",
+    "dataRoom": "Data Room"
+  },
+  "actions": {
+    "getStarted": "Commencer Gratuitement",
+    "upgrade": "Passer au niveau supérieur",
+    "learnMore": "En savoir plus",
+    "download": "Télécharger",
+    "share": "Partager le lien",
+    "copyLink": "Copier le lien",
+    "copied": "Copié !",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "continue": "Continuer",
+    "back": "Retour",
+    "submit": "Valider"
+  },
+  "language": {
+    "label": "Langue",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "footer": {
+    "tagline": "Data rooms virtuelles chiffrées zero-knowledge, filigranes dynamiques et analytique de lecture en temps réel.",
+    "product": "Produit",
+    "resources": "Ressources",
+    "legal": "Légal & Confiance",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "refund": "Politique de remboursement",
+    "contact": "Contact",
+    "copyright": "© {{year}} DocTransfer. Tous droits réservés."
+  }
+}

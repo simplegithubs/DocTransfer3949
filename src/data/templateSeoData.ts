@@ -665,13 +665,19 @@ import { verticalTemplatesGroup } from './seo-pages/verticalTemplatesGroup';
 import { scaleTemplatesGroup } from './seo-pages/scaleTemplatesGroup';
 import { dealmakerTemplatesGroup } from './seo-pages/dealmakerTemplatesGroup';
 import { proposalTemplatesGroup } from './seo-pages/proposalTemplatesGroup';
+import { esTemplatesGroup } from './locales-seo/esTemplates';
+import { deTemplatesGroup } from './locales-seo/deTemplates';
+import { frTemplatesGroup } from './locales-seo/frTemplates';
 
 export const templateSeoData: Record<string, TemplateSEOContent> = {
   ...templatesGroup,
   ...verticalTemplatesGroup,
   ...scaleTemplatesGroup,
   ...dealmakerTemplatesGroup,
-  ...proposalTemplatesGroup
+  ...proposalTemplatesGroup,
+  ...esTemplatesGroup,
+  ...deTemplatesGroup,
+  ...frTemplatesGroup
 };
 
 for (const slug in baseTemplateSeoData) {

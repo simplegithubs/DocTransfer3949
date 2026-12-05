@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "documents": "Shared Documents",
+    "dataRooms": "Virtual Data Rooms",
+    "analytics": "Analytics",
+    "branding": "Branding & Watermarks",
+    "settings": "Settings"
+  },
+  "drm": {
+    "title": "Document Rights Management (DRM)",
+    "accessLimits": "Access Limits",
+    "protectionFeatures": "Protection Features",
+    "watermarkHeading": "Watermark",
+    "watermarkText": "Watermark Text",
+    "lockedNotice": "View & Print Limits is a Business plan feature. Upgrade to unlock device limits, print blocks, screenshot blocks, and location limits.",
+    "upgradeNow": "Upgrade Now",
+    "maxViews": "Maximum Views",
+    "maxViewsDesc": "Leave empty for unlimited",
+    "maxDevices": "Maximum Devices",
+    "maxDevicesDesc": "Number of unique devices allowed",
+    "unlimited": "Unlimited",
+    "preventCopy": "Prevent Copy/Paste",
+    "preventCopyDesc": "Disable text selection and copying",
+    "preventPrint": "Prevent Printing",
+    "preventPrintDesc": "Block print functionality",
+    "preventDownload": "Prevent Download",
+    "preventDownloadDesc": "Disable document download",
+    "preventScreenshot": "Prevent Screenshots",
+    "preventScreenshotDesc": "Attempt to block screenshot capture",
+    "requireWatermark": "Dynamic Recipient Watermark",
+    "geoFencing": "Country Allow / Block List"
+  },
+  "limits": {
+    "freeReached": "You have reached the 5 active links limit on the Free plan.",
+    "upgradePrompt": "Upgrade to unlock unlimited links, page heatmaps & dynamic watermarks."
+  }
+}

@@ -46,15 +46,64 @@ const systemTemplates = [
 async function generateSitemap() {
     console.log("Generating sitemap dynamically...");
     
-    // Core static entries
-    const entries = [
-        { loc: `${BASE_URL}`, priority: '1.0', changefreq: 'daily' },
-        { loc: `${BASE_URL}/pricing`, priority: '0.8', changefreq: 'weekly' },
+    // Core static entries with multilingual hreflang groups
+    const localizedHubGroups = [
+        {
+            priority: '1.0',
+            changefreq: 'daily',
+            paths: { en: '', es: '/es', de: '/de', fr: '/fr' },
+        },
+        {
+            priority: '0.85',
+            changefreq: 'weekly',
+            paths: { en: '/pricing', es: '/es/pricing', de: '/de/pricing', fr: '/fr/pricing' },
+        },
+        {
+            priority: '0.95',
+            changefreq: 'weekly',
+            paths: { en: '/templates', es: '/es/plantillas', de: '/de/vorlagen', fr: '/fr/modeles' },
+        },
+        {
+            priority: '0.9',
+            changefreq: 'weekly',
+            paths: { en: '/solutions', es: '/es/soluciones', de: '/de/loesungen', fr: '/fr/solutions' },
+        },
+        {
+            priority: '0.95',
+            changefreq: 'weekly',
+            paths: { en: '/docsend-alternative', es: '/es/alternativa-docsend', de: '/de/docsend-alternative', fr: '/fr/alternative-docsend' },
+        },
+        {
+            priority: '0.9',
+            changefreq: 'weekly',
+            paths: { en: '/tools', es: '/es/herramientas', de: '/de/tools', fr: '/fr/outils' },
+        },
+    ];
+
+    const entries = [];
+    localizedHubGroups.forEach(group => {
+        const alternates = {
+            en: `${BASE_URL}${group.paths.en}`,
+            es: `${BASE_URL}${group.paths.es}`,
+            de: `${BASE_URL}${group.paths.de}`,
+            fr: `${BASE_URL}${group.paths.fr}`,
+            'x-default': `${BASE_URL}${group.paths.en}`,
+        };
+        Object.values(group.paths).forEach(p => {
+            entries.push({
+                loc: `${BASE_URL}${p}`,
+                priority: group.priority,
+                changefreq: group.changefreq,
+                alternates,
+            });
+        });
+    });
+
+    entries.push(
         { loc: `${BASE_URL}/alternatives`, priority: '0.85', changefreq: 'weekly' },
         { loc: `${BASE_URL}/comparisons`, priority: '0.85', changefreq: 'weekly' },
         { loc: `${BASE_URL}/blog`, priority: '0.85', changefreq: 'weekly' },
         { loc: `${BASE_URL}/research`, priority: '0.9', changefreq: 'weekly' },
-        { loc: `${BASE_URL}/tools`, priority: '0.9', changefreq: 'weekly' },
         { loc: `${BASE_URL}/tools/pitch-deck-analyzer`, priority: '0.95', changefreq: 'weekly' },
         { loc: `${BASE_URL}/tools/nda-generator`, priority: '0.95', changefreq: 'weekly' },
         { loc: `${BASE_URL}/tools/vdr-cost-calculator`, priority: '0.9', changefreq: 'weekly' },
@@ -65,9 +114,6 @@ async function generateSitemap() {
         { loc: `${BASE_URL}/tools/reading-time-estimator`, priority: '0.9', changefreq: 'weekly' },
         { loc: `${BASE_URL}/integrations`, priority: '0.9', changefreq: 'weekly' },
         { loc: `${BASE_URL}/glossary`, priority: '0.9', changefreq: 'weekly' },
-        { loc: `${BASE_URL}/solutions`, priority: '0.9', changefreq: 'weekly' },
-        { loc: `${BASE_URL}/templates`, priority: '0.95', changefreq: 'weekly' },
-        { loc: `${BASE_URL}/docsend-alternative`, priority: '0.95', changefreq: 'weekly' },
         { loc: `${BASE_URL}/press`, priority: '0.85', changefreq: 'weekly' },
         { loc: `${BASE_URL}/tools/rent-agreement-generator`, priority: '0.95', changefreq: 'weekly' },
         { loc: `${BASE_URL}/privacy`, priority: '0.8', changefreq: 'monthly' },
@@ -75,7 +121,7 @@ async function generateSitemap() {
         { loc: `${BASE_URL}/refund-policy`, priority: '0.8', changefreq: 'monthly' },
         { loc: `${BASE_URL}/contact`, priority: '0.8', changefreq: 'monthly' },
         { loc: `${BASE_URL}/sitemap-directory`, priority: '0.9', changefreq: 'weekly' }
-    ];
+    );
 
     // Append predefined system templates
     systemTemplates.forEach(tId => {
@@ -346,25 +392,63 @@ async function generateSitemap() {
         console.warn("Warning: Supabase credentials missing. Generating sitemap with static/programmatic templates only.");
     }
 
-    // Deduplicate entries by loc
+    // Parse native localized template clusters from src/data/locales-seo/
+    try {
+        const localizedConfigs = [
+            { file: 'src/data/locales-seo/esTemplates.ts', routePrefix: '/es/plantillas', label: 'Spanish' },
+            { file: 'src/data/locales-seo/deTemplates.ts', routePrefix: '/de/vorlagen', label: 'German' },
+            { file: 'src/data/locales-seo/frTemplates.ts', routePrefix: '/fr/modeles', label: 'French' },
+        ];
+        localizedConfigs.forEach(cfg => {
+            const fullPath = path.resolve(cfg.file);
+            if (!fs.existsSync(fullPath)) return;
+            const content = fs.readFileSync(fullPath, 'utf8');
+            const regex = /slug:\s*['"]([^'"]+)['"]/g;
+            const found = new Set();
+            let m;
+            while ((m = regex.exec(content)) !== null) {
+                found.add(m[1]);
+            }
+            found.forEach(slug => {
+                entries.push({
+                    loc: `${BASE_URL}${cfg.routePrefix}/${slug}`,
+                    priority: '0.9',
+                    changefreq: 'weekly'
+                });
+            });
+            console.log(`Parsed ${found.size} native ${cfg.label} templates from ${cfg.file}.`);
+        });
+    } catch (locErr) {
+        console.warn("Warning: Failed to parse localized templates:", locErr.message);
+    }
+
+    // Deduplicate entries by loc (preserving alternates metadata if present)
     const uniqueEntriesMap = new Map();
     entries.forEach(e => {
-        uniqueEntriesMap.set(e.loc, e);
+        if (!uniqueEntriesMap.has(e.loc) || e.alternates) {
+            uniqueEntriesMap.set(e.loc, e);
+        }
     });
     const uniqueEntries = Array.from(uniqueEntriesMap.values());
 
     // Compile XML
+    const lastmodDate = new Date().toISOString().split('T')[0];
     const xmlUrlElements = uniqueEntries.map(entry => {
+        const alternateXml = entry.alternates
+            ? Object.entries(entry.alternates)
+                .map(([hreflang, href]) => `\n    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}" />`)
+                .join('')
+            : '';
         return `  <url>
-    <loc>${entry.loc}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+    <loc>${entry.loc}</loc>${alternateXml}
+    <lastmod>${lastmodDate}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
   </url>`;
     });
 
     const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${xmlUrlElements.join('\n')}
 </urlset>`;
 

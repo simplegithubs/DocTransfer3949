@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useUser, useAuth } from './components/auth';
 import { useGeoCurrency } from './hooks/useGeoCurrency';
+import LanguageSelector from './components/LanguageSelector';
 import Logo from './components/Logo';
 import SEO from './components/SEO';
 import {
@@ -190,6 +192,7 @@ const COUNTRY_CODES = [
 ];
 
 const Checkout: React.FC = () => {
+    const { t } = useTranslation('pricing');
     const [searchParams] = useSearchParams();
     const geo = useGeoCurrency();
     const rawPlan = searchParams.get('plan') || 'pro';
@@ -516,22 +519,25 @@ const Checkout: React.FC = () => {
             </div>
 
             {/* Main Content */}
-            <main style={{
+            <style>{`
+                .checkout-grid { display: grid; grid-template-columns: 1fr 410px; gap: 2.5rem; align-items: start; }
+                @media (max-width: 900px) { .checkout-grid { grid-template-columns: 1fr !important; } }
+            `}</style>
+            <main className="checkout-grid" style={{
                 maxWidth: '1140px',
                 margin: '0 auto',
-                padding: '3rem 1.5rem',
-                display: 'grid',
-                gridTemplateColumns: '1fr 410px',
-                gap: '2.5rem',
-                alignItems: 'start'
+                padding: '3rem 1.5rem'
             }}>
                 {/* Left Column: Payment Details */}
                 <div>
-                    <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem' }}>
-                        Complete Your Subscription
-                    </h1>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+                        <h1 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                            {t('checkout.title')}
+                        </h1>
+                        <LanguageSelector variant="light" />
+                    </div>
                     <p style={{ color: '#64748b', fontSize: '0.92rem', marginBottom: '1.25rem', lineHeight: 1.5 }}>
-                        You are subscribing to <strong>{plan.name}</strong>. Powered by secure 3D-Secure card and UPI processing.
+                        {t('checkout.subtitle', { plan: plan.name })}
                     </p>
 
                     {userEmail ? (
@@ -897,12 +903,12 @@ const Checkout: React.FC = () => {
                             {loading ? (
                                 <>
                                     <Loader2 size={20} className="checkout-spin" />
-                                    Launching Secure Checkout...
+                                    {t('checkout.launching')}
                                 </>
                             ) : (
                                 <>
                                     <Lock size={18} />
-                                    Pay Securely — {cur.symbol}{totalDueToday.toLocaleString()}
+                                    {t('checkout.paySecurely', { amount: `${cur.symbol}${totalDueToday.toLocaleString()}` })}
                                     <ChevronRight size={18} />
                                 </>
                             )}
@@ -921,17 +927,17 @@ const Checkout: React.FC = () => {
                         lineHeight: 1.5,
                         textAlign: 'center'
                     }}>
-                        By clicking Pay, you agree to our{' '}
+                        {t('checkout.agreePrefix')}{' '}
                         <Link to="/terms" target="_blank" style={{ color: '#0284c7', fontWeight: 600, textDecoration: 'underline' }}>
-                            Terms of Service
+                            {t('checkout.termsLink')}
                         </Link>{' '}
-                        and{' '}
+                        &amp;{' '}
                         <Link to="/privacy" target="_blank" style={{ color: '#0284c7', fontWeight: 600, textDecoration: 'underline' }}>
-                            Privacy Policy
+                            {t('checkout.privacyLink')}
                         </Link>
-                        . All enterprise subscriptions are subject to our{' '}
+                        . {t('checkout.refundPrefix')}{' '}
                         <Link to="/refund-policy" target="_blank" style={{ color: '#dc2626', fontWeight: 600, textDecoration: 'underline' }}>
-                            No-Refund Policy
+                            {t('checkout.refundLink')}
                         </Link>
                         . You can cancel auto-renewal anytime from your dashboard.
                     </div>

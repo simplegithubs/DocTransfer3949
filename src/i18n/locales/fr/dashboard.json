@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "documents": "Documents Partagés",
+    "dataRooms": "Data Rooms Virtuelles",
+    "analytics": "Analytique",
+    "branding": "Marque & Filigranes",
+    "settings": "Paramètres"
+  },
+  "drm": {
+    "title": "Gestion des Droits Numériques (DRM)",
+    "accessLimits": "Limites d'Accès",
+    "protectionFeatures": "Fonctions de Protection",
+    "watermarkHeading": "Filigrane",
+    "watermarkText": "Texte du Filigrane",
+    "lockedNotice": "Les limites de consultation et d'impression sont incluses dans le forfait Business. Passez au forfait supérieur pour débloquer ces protections.",
+    "upgradeNow": "Mettre à niveau",
+    "maxViews": "Vues Maximales",
+    "maxViewsDesc": "Laisser vide pour illimité",
+    "maxDevices": "Appareils Maximum",
+    "maxDevicesDesc": "Nombre d'appareils uniques autorisés",
+    "unlimited": "Illimité",
+    "preventCopy": "Bloquer Copier/Coller",
+    "preventCopyDesc": "Désactiver la sélection et la copie de texte",
+    "preventPrint": "Bloquer l'Impression",
+    "preventPrintDesc": "Empêcher l'impression du document",
+    "preventDownload": "Désactiver les Téléchargements",
+    "preventDownloadDesc": "Interdire le téléchargement du fichier",
+    "preventScreenshot": "Bouclier Anti-Capture",
+    "preventScreenshotDesc": "Tenter de bloquer les captures d'écran",
+    "requireWatermark": "Filigrane Dynamique",
+    "geoFencing": "Filtrage Géographique (Pays)"
+  },
+  "limits": {
+    "freeReached": "Vous avez atteint la limite de 5 liens actifs sur le forfait Gratuit.",
+    "upgradePrompt": "Passez au niveau supérieur pour des liens illimités, le suivi par page et les filigranes dynamiques."
+  }
+}

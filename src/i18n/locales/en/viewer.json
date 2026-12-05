@@ -1,0 +1,52 @@
+{
+  "gates": {
+    "passwordTitle": "Password Protected Document",
+    "passwordPrompt": "Enter the access password provided by the sender.",
+    "emailTitle": "Email Verification Required",
+    "emailPrompt": "Enter your work email to unlock this confidential document.",
+    "phoneTitle": "Mobile Number Gate",
+    "phonePrompt": "This document is confidential. Please verify your mobile number to access.",
+    "phoneLabel": "Mobile Number",
+    "phoneSendOtp": "Send Verification OTP",
+    "phoneEnterOtp": "Enter 6-Digit OTP sent to {{code}} {{phone}}",
+    "phoneVerifyBtn": "Verify & Access Document",
+    "phoneChange": "Change Mobile Number",
+    "phoneWatermarkNote": "Your phone number will be dynamically embedded as a secure digital watermark on this document.",
+    "ndaTitle": "Mutual Non-Disclosure & Confidentiality Agreement",
+    "ndaConfirmIntro": "You must review and accept the confidentiality terms below before accessing",
+    "ndaCheckbox": "I confirm that I am an authorized party and agree to be legally bound by this Confidentiality & Non-Disclosure Agreement.",
+    "ndaAccept": "I Accept & Open Document",
+    "unlock": "Unlock Document"
+  },
+  "toolbar": {
+    "securedBy": "Secured by DocTransfer",
+    "poweredBy": "Powered by DocTransfer",
+    "watermarking": "Watermarking...",
+    "downloading": "Downloading...",
+    "download": "Download",
+    "share": "Share",
+    "contactBroker": "Contact Broker",
+    "downloadProtected": "Download Watermarked Copy",
+    "downloadsDisabled": "Downloads disabled by sender",
+    "pageOf": "Page {{current}} of {{total}}"
+  },
+  "viralBadge": {
+    "pillPrefix": "Protected by",
+    "pillCta": "Track Free →",
+    "popoverTitle": "DocTransfer Deal Room",
+    "popoverBody": "This document is secured with Zero-Knowledge AES-256 client encryption and live second-by-second reader telemetry.",
+    "feat1": "Page-by-page reader attention heatmaps",
+    "feat2": "Dynamic forensic recipient watermarking",
+    "feat3": "Remote active sessions kill switch",
+    "cta": "Create Your Free Deal Room ($0)"
+  },
+  "esign": {
+    "loading": "Loading document...",
+    "unableAccess": "Unable to Access Document",
+    "signedSuccess": "Document Signed Successfully",
+    "signingAs": "Signing as {{name}}",
+    "finishSigning": "Finish Signing",
+    "sendFreeDocs": "Send 3 Free Documents",
+    "learnMore": "Learn More About DocTransfer"
+  }
+}

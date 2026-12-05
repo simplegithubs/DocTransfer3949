@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "badge": "#1 Kostenlose DocSend-Alternative & DSGVO-Datenraum",
+    "eyebrowRight": "Zero-Knowledge AES-256",
+    "eyebrowCompliance": "EU DSGVO · DIFC · VAE PDPL",
+    "title": "Der führende Datenraum zum Teilen, Verfolgen & Schützen vertraulicher Dateien.",
+    "subtitle": "Verteilen Sie M&A-Dossiers, Pitch Decks und Immobilien-Exposés mit dynamischen Empfänger-Wasserzeichen, Seitenanalysen und sofortigem 1-Klick-Widerruf.",
+    "primaryCta": "Datenraum erstellen — Kostenlos (€0)",
+    "secondaryCta": "Preise ansehen",
+    "noCard": "Keine Kreditkarte nötig • Sicherer Tracking-Link in 10 Sekunden",
+    "metrics": {
+      "volume": "Geschütztes Deal-Volumen",
+      "jurisdictions": "Aktive Rechtsräume",
+      "leaks": "Null Datenlecks",
+      "core": "Keine Karte nötig"
+    }
+  },
+  "showcase": {
+    "badge": "Interaktive Datenraum-Demo",
+    "title": "Die Dealmaker-Kommandozentrale in Aktion",
+    "subtitle": "Erleben Sie Sicherheit auf Bankniveau, sofortige DRM-Konfiguration und präzise Leser-Analysen."
+  },
+  "features": {
+    "analyticsTitle": "Seitenweise Lese-Heatmaps",
+    "analyticsDesc": "Sehen Sie exakt, welche Folien Investoren oder Käufer wie lange lesen.",
+    "watermarkTitle": "Dynamische Empfänger-Wasserzeichen",
+    "watermarkDesc": "E-Mail, IP-Adresse und Zeitstempel des Lesers automatisch auf jeder Seite einblenden.",
+    "encryptionTitle": "Clientseitiges Zero-Knowledge AES-256",
+    "encryptionDesc": "Dokumente werden bereits in Ihrem Browser verschlüsselt, bevor sie den Server erreichen.",
+    "esignTitle": "Integrierter NDA-Schutz & E-Signatur",
+    "esignDesc": "Verlangen Sie vor dem Öffnen ein NDA oder eine E-Mail-/SMS-Verifizierung."
+  },
+  "trust": {
+    "gdpr": "100% DSGVO-konform",
+    "soc2Ready": "Zero-Knowledge-Sicherheit",
+    "instantRevoke": "Zugriff per 1-Klick entziehen"
+  },
+  "seo": {
+    "title": "DocTransfer — DSGVO-konformer Virtueller Datenraum & DocSend-Alternative",
+    "description": "Teilen Sie Pitch Decks, Verträge und Due-Diligence-Ordner mit Zero-Knowledge AES-256, dynamischen Wasserzeichen und Echtzeit-Analysen."
+  }
+}

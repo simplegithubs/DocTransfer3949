@@ -1,0 +1,53 @@
+{
+  "brand": "DocTransfer",
+  "nav": {
+    "home": "Start",
+    "product": "Produkt",
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "templates": "Vorlagen",
+    "solutions": "Lösungen",
+    "comparisons": "Vergleiche",
+    "tools": "Tools",
+    "newBadge": "Neu",
+    "security": "Sicherheit",
+    "blog": "Blog",
+    "login": "Anmelden",
+    "startFree": "Kostenlos starten",
+    "dashboard": "Dashboard",
+    "dataRoom": "Datenraum"
+  },
+  "actions": {
+    "getStarted": "Kostenlos starten",
+    "upgrade": "Jetzt upgraden",
+    "learnMore": "Mehr erfahren",
+    "download": "Herunterladen",
+    "share": "Link teilen",
+    "copyLink": "Link kopieren",
+    "copied": "Kopiert!",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Änderungen speichern",
+    "continue": "Weiter",
+    "back": "Zurück",
+    "submit": "Absenden"
+  },
+  "language": {
+    "label": "Sprache",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "footer": {
+    "tagline": "Zero-Knowledge-verschlüsselte virtuelle Datenräume, dynamische Wasserzeichen und Echtzeit-Dokumentenanalysen.",
+    "product": "Produkt",
+    "resources": "Ressourcen",
+    "legal": "Rechtliches & DSGVO",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "refund": "Widerrufsrecht",
+    "contact": "Kontakt",
+    "copyright": "© {{year}} DocTransfer. Alle Rechte vorbehalten."
+  }
+}

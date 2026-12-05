@@ -1,4 +1,5 @@
 import { PDFDocument, rgb, degrees, StandardFonts } from 'pdf-lib';
+import { formatLocaleDate } from '../utils/formatLocaleDate';
 
 /**
  * Dynamic Watermark Generator
@@ -45,7 +46,7 @@ function getDynamicText(text: string, viewerInfo: ViewerWatermarkInfo) {
     dynamicText = dynamicText.replace('{{rera_id}}', viewerInfo.rera_id || '');
     dynamicText = dynamicText.replace('{{agency}}', viewerInfo.agency || '');
     dynamicText = dynamicText.replace('{{ip}}', viewerInfo.ip || 'Unknown IP');
-    dynamicText = dynamicText.replace('{{date}}', viewerInfo.date || new Date().toLocaleDateString('en-IN'));
+    dynamicText = dynamicText.replace('{{date}}', viewerInfo.date || formatLocaleDate());
     return dynamicText.trim();
 }
 

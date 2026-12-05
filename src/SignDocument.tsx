@@ -1,6 +1,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import LanguageSelector from './components/LanguageSelector';
 import { supabase } from './lib/supabase';
 import * as pdfjsLib from 'pdfjs-dist';
 import {
@@ -63,6 +65,7 @@ interface SignatureField {
 }
 
 const SignDocument: React.FC = () => {
+    const { t } = useTranslation('viewer');
     const { signingLink } = useParams<{ signingLink: string }>();
 
     const [loading, setLoading] = useState(true);
@@ -393,7 +396,7 @@ const SignDocument: React.FC = () => {
             <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f9fafb' }}>
                 <div style={{ textAlign: 'center' }}>
                     <Loader2 className="animate-spin" size={48} color="#4f46e5" style={{ margin: '0 auto 1rem' }} />
-                    <p style={{ color: '#6b7280' }}>Loading document...</p>
+                    <p style={{ color: '#6b7280' }}>{t('esign.loading')}</p>
                 </div>
             </div>
         );
@@ -404,7 +407,7 @@ const SignDocument: React.FC = () => {
             <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f9fafb' }}>
                 <div style={{ textAlign: 'center', padding: '2rem', background: 'white', borderRadius: '16px', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)' }}>
                     <AlertCircle size={48} color="#ef4444" style={{ margin: '0 auto 1rem' }} />
-                    <h2 style={{ fontSize: '1.5rem', fontWeight: '700', color: '#1f2937', marginBottom: '0.5rem' }}>Unable to Access Document</h2>
+                    <h2 style={{ fontSize: '1.5rem', fontWeight: '700', color: '#1f2937', marginBottom: '0.5rem' }}>{t('esign.unableAccess')}</h2>
                     <p style={{ color: '#6b7280' }}>{error}</p>
                 </div>
             </div>
@@ -531,7 +534,7 @@ const SignDocument: React.FC = () => {
                             letterSpacing: '-0.03em',
                             lineHeight: '1.2'
                         }}>
-                            Document Signed Successfully
+                            {t('esign.signedSuccess')}
                         </h1>
                         <p style={{
                             color: 'rgba(203, 213, 225, 0.85)',
@@ -703,7 +706,7 @@ const SignDocument: React.FC = () => {
                                     fontFamily: "'Inter', system-ui, sans-serif"
                                 }}
                             >
-                                Send 3 Free Documents
+                                {t('esign.sendFreeDocs')}
                                 <ArrowRight size={16} style={{ transition: 'transform 0.2s' }} />
                             </button>
                         </div>
@@ -726,7 +729,7 @@ const SignDocument: React.FC = () => {
                                 fontFamily: "'Inter', system-ui, sans-serif"
                             }}
                         >
-                            Learn More About DocTransfer
+                            {t('esign.learnMore')}
                         </button>
 
                         {/* Powered by footer */}
@@ -765,11 +768,12 @@ const SignDocument: React.FC = () => {
                     </div>
                     <div>
                         <h1 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#111827', margin: 0 }}>{documentData?.name}</h1>
-                        <p style={{ fontSize: '0.85rem', color: '#6b7280', margin: 0 }}>Signing as {signer?.signer_name}</p>
+                        <p style={{ fontSize: '0.85rem', color: '#6b7280', margin: 0 }}>{t('esign.signingAs', { name: signer?.signer_name })}</p>
                     </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                    <LanguageSelector variant="light" />
                     <button
                         onClick={handleFinish}
                         disabled={submitting}
@@ -781,7 +785,7 @@ const SignDocument: React.FC = () => {
                         }}
                     >
                         {submitting && <Loader2 className="animate-spin" size={18} />}
-                        Finish Signing
+                        {t('esign.finishSigning')}
                     </button>
                 </div>
             </header>

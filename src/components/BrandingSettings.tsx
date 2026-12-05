@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useSubscription } from '../hooks/useSubscription';
+import { formatLocaleDate } from '../utils/formatLocaleDate';
 import {
     Upload,
     Globe,
@@ -265,7 +266,7 @@ export const BrandingSettings: React.FC<BrandingSettingsProps> = ({ userId }) =>
         .replace(/{agency}/g, config.agency_name || 'APEX REALTY')
         .replace(/{rera_id}|{license_id}/g, config.rera_reg_no || 'ORN-18429')
         .replace(/{viewer}/g, 'investor@sovereign-holdings.ae')
-        .replace(/{date}/g, new Date().toLocaleDateString('en-IN'));
+        .replace(/{date}/g, formatLocaleDate());
 
     const handleContactBroker = () => {
         const rawNumber = config.whatsapp_number || '+971 50 123 4567';

@@ -1,0 +1,53 @@
+{
+  "brand": "DocTransfer",
+  "nav": {
+    "home": "Home",
+    "product": "Product",
+    "features": "Features",
+    "pricing": "Pricing",
+    "templates": "Templates",
+    "solutions": "Solutions",
+    "comparisons": "Comparisons",
+    "tools": "Tools",
+    "newBadge": "New",
+    "security": "Security",
+    "blog": "Blog",
+    "login": "Sign In",
+    "startFree": "Start Free",
+    "dashboard": "Dashboard",
+    "dataRoom": "Data Room"
+  },
+  "actions": {
+    "getStarted": "Get Started Free",
+    "upgrade": "Upgrade Now",
+    "learnMore": "Learn More",
+    "download": "Download",
+    "share": "Share Link",
+    "copyLink": "Copy Link",
+    "copied": "Copied!",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save Changes",
+    "continue": "Continue",
+    "back": "Back",
+    "submit": "Submit"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "footer": {
+    "tagline": "Zero-knowledge encrypted virtual data rooms, dynamic watermarking, and real-time document analytics.",
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal & Trust",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "refund": "Refund Policy",
+    "contact": "Contact Us",
+    "copyright": "© {{year}} DocTransfer. All rights reserved."
+  }
+}

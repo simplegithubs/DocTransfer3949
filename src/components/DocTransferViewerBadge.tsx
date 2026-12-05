@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Sparkles, Shield, ArrowRight, X, Lock, Eye, ExternalLink } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Sparkles, Shield, ArrowRight, X, Lock, Eye } from 'lucide-react';
 
 export const DocTransferViewerBadge: React.FC = () => {
+  const { t } = useTranslation('viewer');
   const [isOpen, setIsOpen] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
+  const [isDismissed] = useState(false);
 
   if (isDismissed) return null;
 
@@ -39,7 +41,7 @@ export const DocTransferViewerBadge: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: '800', fontSize: '1rem', color: '#ffffff' }}>
               <Sparkles size={16} color="#818cf8" />
-              <span>DocTransfer Deal Room</span>
+              <span>{t('viralBadge.popoverTitle')}</span>
             </div>
             <button
               onClick={() => setIsOpen(false)}
@@ -51,21 +53,21 @@ export const DocTransferViewerBadge: React.FC = () => {
           </div>
 
           <p style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.5, margin: '0 0 1rem 0' }}>
-            This document is secured with <strong>Zero-Knowledge AES-256 client encryption</strong> and live second-by-second reader telemetry.
+            {t('viralBadge.popoverBody')}
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginBottom: '1.2rem', fontSize: '0.76rem', color: '#94a3b8' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
               <Eye size={13} color="#818cf8" />
-              <span>Page-by-page reader attention heatmaps</span>
+              <span>{t('viralBadge.feat1')}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
               <Lock size={13} color="#10b981" />
-              <span>Dynamic forensic recipient watermarking</span>
+              <span>{t('viralBadge.feat2')}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
               <Shield size={13} color="#38bdf8" />
-              <span>Remote active sessions kill switch</span>
+              <span>{t('viralBadge.feat3')}</span>
             </div>
           </div>
 
@@ -89,7 +91,7 @@ export const DocTransferViewerBadge: React.FC = () => {
               transition: 'transform 0.15s ease'
             }}
           >
-            <span>Create Your Free Deal Room ($0)</span>
+            <span>{t('viralBadge.cta')}</span>
             <ArrowRight size={15} />
           </a>
         </div>
@@ -119,10 +121,10 @@ export const DocTransferViewerBadge: React.FC = () => {
           <Shield size={13} />
         </span>
         <span style={{ fontSize: '0.76rem', fontWeight: '600', color: 'white', letterSpacing: '0.01em' }}>
-          Protected by <strong style={{ color: '#818cf8', fontWeight: '700' }}>DocTransfer</strong>
+          {t('viralBadge.pillPrefix')} <strong style={{ color: '#818cf8', fontWeight: '700' }}>DocTransfer</strong>
         </span>
         <span style={{ fontSize: '0.65rem', background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)', color: '#ffffff', padding: '0.15rem 0.5rem', borderRadius: '12px', fontWeight: '700', boxShadow: '0 2px 6px rgba(79, 70, 229, 0.4)' }}>
-          Track Free →
+          {t('viralBadge.pillCta')}
         </span>
       </div>
     </div>

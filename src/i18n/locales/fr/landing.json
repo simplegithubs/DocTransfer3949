@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "badge": "Alternative #1 Gratuite à DocSend & Data Room RGPD",
+    "eyebrowRight": "Zero-Knowledge AES-256",
+    "eyebrowCompliance": "UE RGPD · DIFC · EAU PDPL",
+    "title": "La Data Room de Référence pour Partager, Suivre et Protéger vos Dossiers Confidentiels.",
+    "subtitle": "Diffusez vos dossiers M&A, pitch decks et actifs immobiliers de prestige avec filigrane dynamique, suivi page par page et révocation instantanée en 1 clic.",
+    "primaryCta": "Créer une Data Room — Gratuit (0 €)",
+    "secondaryCta": "Voir les Tarifs",
+    "noCard": "Sans carte bancaire • Lien sécurisé prêt en 10 secondes",
+    "metrics": {
+      "volume": "Volume Sécurisé",
+      "jurisdictions": "Juridictions Actives",
+      "leaks": "Zéro Fuite Signalée",
+      "core": "Sans Carte Bancaire"
+    }
+  },
+  "showcase": {
+    "badge": "Démonstration Interactive",
+    "title": "Le Centre de Contrôle des Opérations en Action",
+    "subtitle": "Sécurité bancaire, configuration DRM immédiate et analytique de lecture seconde par seconde."
+  },
+  "features": {
+    "analyticsTitle": "Analyse Page par Page",
+    "analyticsDesc": "Découvrez exactement quelles diapositives vos investisseurs ou clients consultent le plus.",
+    "watermarkTitle": "Filigrane Dynamique par Lecteur",
+    "watermarkDesc": "Incrivez automatiquement l'email, l'IP et la date du destinataire sur chaque page contre les fuites.",
+    "encryptionTitle": "Chiffrement Zero-Knowledge AES-256",
+    "encryptionDesc": "Vos fichiers sont chiffrés dans votre navigateur avant même d'atteindre nos serveurs.",
+    "esignTitle": "Clause NDA & Signature Électronique",
+    "esignDesc": "Exigez la signature d'un NDA ou une vérification par email/téléphone avant l'ouverture."
+  },
+  "trust": {
+    "gdpr": "Conforme RGPD (UE / CNIL)",
+    "soc2Ready": "Sécurité Zero-Knowledge",
+    "instantRevoke": "Révocation d'Accès en 1 Clic"
+  },
+  "seo": {
+    "title": "DocTransfer — Data Room Virtuelle Sécurisée (RGPD) & Alternative à DocSend",
+    "description": "Partagez vos pitch decks, contrats et audits M&A avec chiffrement zero-knowledge AES-256, filigrane dynamique et suivi en temps réel conforme au RGPD."
+  }
+}

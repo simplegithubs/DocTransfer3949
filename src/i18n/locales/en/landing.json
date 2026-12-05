@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "badge": "#1 Free DocSend Alternative & Encrypted Deal Room",
+    "eyebrowRight": "Zero-Knowledge AES-256",
+    "eyebrowCompliance": "EU GDPR · DIFC · UAE PDPL",
+    "title": "The Premier Deal Room for Sharing, Tracking & Protecting Confidential Files.",
+    "subtitle": "Distribute M&A dossiers, pitch decks, and luxury real estate offerings with dynamic recipient watermarking, page-by-page dwell telemetry, and instant 1-click remote revocation.",
+    "primaryCta": "Create a Deal Room — Free ($0 / No Card)",
+    "secondaryCta": "Explore Pricing",
+    "noCard": "No credit card required • Instant tracking link in 10 seconds",
+    "metrics": {
+      "volume": "Deal Volume Protected",
+      "jurisdictions": "Active Jurisdictions",
+      "leaks": "Zero Leaks Recorded",
+      "core": "No Card Required"
+    }
+  },
+  "showcase": {
+    "badge": "Interactive Deal Room Showcase",
+    "title": "The Dealmaker's Command Center in Action",
+    "subtitle": "Experience bank-grade security, instant pre-flight DRM configuration, and second-by-second reader intelligence."
+  },
+  "features": {
+    "analyticsTitle": "Page-by-Page Dwell Heatmaps",
+    "analyticsDesc": "See exactly which slides investors or buyers read and when they drop off.",
+    "watermarkTitle": "Dynamic Recipient Watermarking",
+    "watermarkDesc": "Automatically burn the viewer's email, IP, and timestamp across every page to stop leaks.",
+    "encryptionTitle": "Client-Side Zero-Knowledge AES-256",
+    "encryptionDesc": "Files are encrypted in your browser before touching our servers.",
+    "esignTitle": "Built-In NDA Gate & E-Signatures",
+    "esignDesc": "Require one-click NDA acceptance or email/phone verification before opening."
+  },
+  "trust": {
+    "gdpr": "GDPR Compliant",
+    "soc2Ready": "Zero-Knowledge Security",
+    "instantRevoke": "1-Click Access Kill Switch"
+  },
+  "seo": {
+    "title": "DocTransfer — Global Virtual Data Room & Document Security | Dubai, Europe & Asia Deal Rooms",
+    "description": "The premier secure deal room for global luxury real estate, hotel acquisitions, startups, and cross-border finance. Share pitch decks, CIMs, and contracts with page-by-page analytics and anti-leak watermarking."
+  }
+}

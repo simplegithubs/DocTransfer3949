@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useSubscription } from '../hooks/useSubscription';
 import { Shield, Eye, Monitor, Copy, Printer, Camera, Globe, Clock, Calendar } from 'lucide-react';
 import type { DRMSettings as DRMSettingsType } from '../lib/drmController';
@@ -10,6 +11,7 @@ interface DRMSettingsProps {
 }
 
 const DRMSettings: React.FC<DRMSettingsProps> = ({ initialSettings, onChange }) => {
+    const { t } = useTranslation('dashboard');
     const navigate = useNavigate();
     const { isFeatureLocked } = useSubscription();
     const isLocked = isFeatureLocked('view_print_limits');
@@ -58,7 +60,7 @@ const DRMSettings: React.FC<DRMSettingsProps> = ({ initialSettings, onChange }) 
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <Shield size={18} color="#dc2626" />
-                        <span><strong>View & Print Limits</strong> is a Business plan feature. Upgrade to unlock device limits, print blocks, screenshot blocks, and location limits.</span>
+                        <span>{t('drm.lockedNotice')}</span>
                     </div>
                     <button
                         onClick={() => navigate('/pricing')}
@@ -74,7 +76,7 @@ const DRMSettings: React.FC<DRMSettingsProps> = ({ initialSettings, onChange }) 
                             whiteSpace: 'nowrap'
                         }}
                     >
-                        Upgrade Now
+                        {t('drm.upgradeNow')}
                     </button>
                 </div>
             )}
@@ -82,18 +84,18 @@ const DRMSettings: React.FC<DRMSettingsProps> = ({ initialSettings, onChange }) 
             <div style={{ padding: '1.5rem', background: '#f9fafb', borderRadius: '12px', border: '1px solid #e5e7eb' }}>
                 <h3 style={{ fontSize: '1.125rem', fontWeight: '700', color: '#111827', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <Eye size={20} color="#4f46e5" />
-                    Access Limits
+                    {t('drm.accessLimits')}
                 </h3>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                     {/* Max Views */}
                     <div>
                         <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' }}>
-                            Maximum Views
+                            {t('drm.maxViews')}
                         </label>
                         <input
                             type="number"
-                            placeholder="Unlimited"
+                            placeholder={t('drm.unlimited')}
                             value={settings.maxViews ?? ''}
                             onChange={(e) => updateSetting('maxViews', e.target.value ? parseInt(e.target.value) : null)}
                             style={{
@@ -106,18 +108,18 @@ const DRMSettings: React.FC<DRMSettingsProps> = ({ initialSettings, onChange }) 
                             min="1"
                         />
                         <p style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.25rem' }}>
-                            Leave empty for unlimited
+                            {t('drm.maxViewsDesc')}
                         </p>
                     </div>
 
                     {/* Max Devices */}
                     <div>
                         <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' }}>
-                            Maximum Devices
+                            {t('drm.maxDevices')}
                         </label>
                         <input
                             type="number"
-                            placeholder="Unlimited"
+                            placeholder={t('drm.unlimited')}
                             value={settings.maxUniqueDevices ?? ''}
                             onChange={(e) => updateSetting('maxUniqueDevices', e.target.value ? parseInt(e.target.value) : null)}
                             style={{
@@ -130,7 +132,7 @@ const DRMSettings: React.FC<DRMSettingsProps> = ({ initialSettings, onChange }) 
                             min="1"
                         />
                         <p style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.25rem' }}>
-                            Number of unique devices allowed
+                            {t('drm.maxDevicesDesc')}
                         </p>
                     </div>
                 </div>
@@ -140,15 +142,15 @@ const DRMSettings: React.FC<DRMSettingsProps> = ({ initialSettings, onChange }) 
             <div style={{ padding: '1.5rem', background: '#f9fafb', borderRadius: '12px', border: '1px solid #e5e7eb' }}>
                 <h3 style={{ fontSize: '1.125rem', fontWeight: '700', color: '#111827', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <Shield size={20} color="#4f46e5" />
-                    Protection Features
+                    {t('drm.protectionFeatures')}
                 </h3>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                     {[
-                        { key: 'preventCopy', icon: <Copy size={16} />, label: 'Prevent Copy/Paste', desc: 'Disable text selection and copying' },
-                        { key: 'preventPrint', icon: <Printer size={16} />, label: 'Prevent Printing', desc: 'Block print functionality' },
-                        { key: 'preventDownload', icon: <Monitor size={16} />, label: 'Prevent Download', desc: 'Disable document download' },
-                        { key: 'preventScreenshot', icon: <Camera size={16} />, label: 'Prevent Screenshots', desc: 'Attempt to block screenshot capture' }
+                        { key: 'preventCopy', icon: <Copy size={16} />, label: t('drm.preventCopy'), desc: t('drm.preventCopyDesc') },
+                        { key: 'preventPrint', icon: <Printer size={16} />, label: t('drm.preventPrint'), desc: t('drm.preventPrintDesc') },
+                        { key: 'preventDownload', icon: <Monitor size={16} />, label: t('drm.preventDownload'), desc: t('drm.preventDownloadDesc') },
+                        { key: 'preventScreenshot', icon: <Camera size={16} />, label: t('drm.preventScreenshot'), desc: t('drm.preventScreenshotDesc') }
                     ].map(({ key, icon, label, desc }) => (
                         <div key={key} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem', background: 'white', borderRadius: '8px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -175,7 +177,7 @@ const DRMSettings: React.FC<DRMSettingsProps> = ({ initialSettings, onChange }) 
             <div style={{ padding: '1.5rem', background: '#f9fafb', borderRadius: '12px', border: '1px solid #e5e7eb' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                     <h3 style={{ fontSize: '1.125rem', fontWeight: '700', color: '#111827', margin: 0 }}>
-                        Watermark
+                        {t('drm.watermarkHeading')}
                     </h3>
                     <label className="toggle-switch">
                         <input

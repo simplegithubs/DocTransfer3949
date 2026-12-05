@@ -1,0 +1,76 @@
+{
+  "seo": {
+    "title": "DocTransfer Preise - Kostenlos, Pro, Business & Virtuelle Datenräume (EUR €)",
+    "description": "Transparente Pauschalpreise für DSGVO-konforme Datenräume und sicheres Dokumenten-Sharing in Deutschland, Österreich und der Schweiz."
+  },
+  "header": {
+    "badge": "Institutionelle Dokumentensicherheit & Virtuelle Datenräume",
+    "titlePrefix": "Transparente Preise für jede",
+    "titleHighlight": "Transaktionsgröße",
+    "subtitle": "Nutzen Sie Digital Rights Management auf Bankniveau, NDA-Schutz und virtuelle Datenräume in Deutschland, Europa, den USA und Dubai."
+  },
+  "billing": {
+    "monthly": "Monatliche Abrechnung • Jederzeit kündbar",
+    "perMonth": "/ Monat",
+    "freeSub": "0 € / Keine Kreditkarte nötig",
+    "freeLabel": "Kostenlos",
+    "oneTimeLabel": "Einmalige Investition",
+    "oneTimeSub": "90 Tage Vollzugriff • Keine Verlängerung",
+    "currencyLabel": "Währung:",
+    "currentPlan": "Aktueller Tarif ✓"
+  },
+  "plans": {
+    "free": {
+      "name": "Dauerhaft Kostenlos",
+      "desc": "Sicheres Teilen und Tracking für Solo-Berater und Gründer.",
+      "cta": "Kostenlos starten",
+      "includedLabel": "Enthalten"
+    },
+    "pro": {
+      "name": "Pro-Tarif",
+      "badge": "🔥 AM BELIEBTESTEN",
+      "desc": "Erweiterter DRM-Schutz, Branchen-Presets und NDA-Gates für aktive Dealmaker.",
+      "cta": "Auf Pro upgraden",
+      "includedLabel": "Alles aus Kostenlos, plus"
+    },
+    "business": {
+      "name": "Business & Agenturen",
+      "badge": "🏢 IDEAL FÜR TEAMS",
+      "desc": "Komplettes White-Labeling, Länder-Geofencing und Live-Benachrichtigungen für Teams.",
+      "cta": "Auf Business upgraden",
+      "includedLabel": "Alles aus Pro, plus"
+    },
+    "dataroom": {
+      "name": "VDR Enterprise",
+      "badge": "💼 INSTITUTIONELLES M&A",
+      "desc": "Institutioneller Virtueller Datenraum für M&A, Private Equity und Fonds.",
+      "cta": "Datenraum aktivieren",
+      "includedLabel": "Alles aus Business, plus"
+    },
+    "singleDeal": {
+      "badge": "TRANSAKTIONS- / EINMALPASS",
+      "name": "Sie brauchen einen Datenraum nur für 1 Transaktion?",
+      "desc": "Ideal für Immobilientransaktionen, Mittelstands-M&A in Europa und Asset-Deals. Kein monatliches Abo – erhalten Sie 90 volle Tage Enterprise-Datenraum inklusive Chinese Walls, Drucksperre und Compliance-ZIP-Export.",
+      "cta": "90-Tage-Pass sichern"
+    }
+  },
+  "matrix": {
+    "badge": "Alle Technischen Funktionen",
+    "title": "Detaillierter Tarifvergleich",
+    "subtitle": "Vergleichen Sie alle Sicherheits-, DRM-, Due-Diligence- und DSGVO-Parameter im Detail.",
+    "featureCol": "Funktion"
+  },
+  "faqTitle": "Häufig Gestellte Fragen",
+  "trustTitle": "Institutionelle Sicherheit & DSGVO-Konformität Garantiert",
+  "checkout": {
+    "title": "Abonnement Abschließen",
+    "subtitle": "Sie wählen {{plan}}. Geschützte 3D-Secure-Zahlung per Kreditkarte, Debitkarte oder Apple Pay.",
+    "launching": "Sicherer Checkout wird gestartet...",
+    "paySecurely": "Sicher Bezahlen — {{amount}}",
+    "agreePrefix": "Mit Klick auf Bezahlen akzeptieren Sie unsere",
+    "termsLink": "Nutzungsbedingungen",
+    "privacyLink": "Datenschutzerklärung",
+    "refundPrefix": "Alle Abonnements unterliegen unserer",
+    "refundLink": "Widerrufs- & Erstattungsrichtlinie"
+  }
+}

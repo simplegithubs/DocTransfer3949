@@ -1,0 +1,50 @@
+{
+  "nav": {
+    "features": "Fonctionnalités",
+    "howItWorks": "Comment ça marche",
+    "pricing": "Tarifs",
+    "login": "Connexion Sécurisée",
+    "getStarted": "Démarrer Gratuitement"
+  },
+  "hero": {
+    "title": "Partage Sécurisé de Documents",
+    "subtitle": "Un chiffrement de niveau entreprise pour vos fichiers les plus confidentiels.",
+    "cta": "Partager en toute sécurité",
+    "trustedBy": "Approuvé par les équipes exigeantes en sécurité dans le monde entier"
+  },
+  "stats": {
+    "documents": "Documents Protégés",
+    "users": "Utilisateurs Actifs",
+    "uptime": "Garantie de Disponibilité"
+  },
+  "dashboard": {
+    "title": "Tableau de bord DocTransfer",
+    "welcome": "Bon retour ! Voici l'activité récente.",
+    "team": "Équipe",
+    "upload": "Importer un Document",
+    "googleDrive": "Google Drive",
+    "documents": "Documents",
+    "analytics": "Analytique",
+    "auditTrail": "Journal d'Audit",
+    "myDocuments": "Mes Documents",
+    "search": "Rechercher des documents...",
+    "noDocs": "Aucun document trouvé",
+    "uploadFirst": "Importez votre premier document pour commencer."
+  },
+  "view": {
+    "accessDenied": "Accès Refusé",
+    "passwordTitle": "Contenu Protégé",
+    "passwordDesc": "Ce fichier est sécurisé.",
+    "emailTitle": "Vérification Email",
+    "emailPlaceholder": "Saisissez votre adresse email",
+    "passwordPlaceholder": "Saisissez le mot de passe",
+    "unlock": "Déverrouiller l'accès",
+    "verify": "Vérifier et Accéder",
+    "sendCode": "Envoyer le Code de Vérification",
+    "changeEmail": "Changer d'Email",
+    "download": "Télécharger",
+    "downloadEncrypted": "Télécharger Chiffré",
+    "downloadOriginal": "Télécharger l'Original",
+    "poweredBy": "Propulsé par DocTransfer"
+  }
+}

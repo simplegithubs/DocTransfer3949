@@ -1,0 +1,52 @@
+{
+  "gates": {
+    "passwordTitle": "Passwortgeschütztes Dokument",
+    "passwordPrompt": "Geben Sie das vom Absender bereitgestellte Passwort ein.",
+    "emailTitle": "E-Mail-Verifizierung erforderlich",
+    "emailPrompt": "Geben Sie Ihre geschäftliche E-Mail-Adresse ein, um dieses vertrauliche Dokument zu öffnen.",
+    "phoneTitle": "Mobilnummer-Verifizierung",
+    "phonePrompt": "Dieses Dokument ist vertraulich. Bitte bestätigen Sie Ihre Mobilnummer für den Zugriff.",
+    "phoneLabel": "Mobilnummer",
+    "phoneSendOtp": "Verifizierungs-OTP senden",
+    "phoneEnterOtp": "6-stelligen OTP-Code eingeben (gesendet an {{code}} {{phone}})",
+    "phoneVerifyBtn": "Bestätigen & Dokument öffnen",
+    "phoneChange": "Mobilnummer ändern",
+    "phoneWatermarkNote": "Ihre Telefonnummer wird dynamisch als sicheres Wasserzeichen in dieses Dokument eingebettet.",
+    "ndaTitle": "Gegenseitige Vertraulichkeitsvereinbarung (NDA)",
+    "ndaConfirmIntro": "Bitte prüfen und akzeptieren Sie die folgenden Vertraulichkeitsbedingungen vor dem Zugriff auf",
+    "ndaCheckbox": "Ich bestätige, eine autorisierte Partei zu sein und erkenne diese Vertraulichkeitsvereinbarung rechtlich verbindlich an.",
+    "ndaAccept": "Akzeptieren & Dokument öffnen",
+    "unlock": "Dokument entsperren"
+  },
+  "toolbar": {
+    "securedBy": "Gesichert mit DocTransfer",
+    "poweredBy": "Bereitgestellt von DocTransfer",
+    "watermarking": "Wasserzeichen...",
+    "downloading": "Lädt herunter...",
+    "download": "Herunterladen",
+    "share": "Teilen",
+    "contactBroker": "Makler kontaktieren",
+    "downloadProtected": "Kopie mit Wasserzeichen laden",
+    "downloadsDisabled": "Downloads vom Absender deaktiviert",
+    "pageOf": "Seite {{current}} von {{total}}"
+  },
+  "viralBadge": {
+    "pillPrefix": "Geschützt durch",
+    "pillCta": "Kostenlos tracken →",
+    "popoverTitle": "DocTransfer Datenraum",
+    "popoverBody": "Dieses Dokument ist mit clientseitiger Zero-Knowledge-AES-256-Verschlüsselung und Echtzeit-Leseanalyse geschützt.",
+    "feat1": "Seitenweise Aufmerksamkeits-Heatmaps",
+    "feat2": "Dynamisches Empfänger-Wasserzeichen",
+    "feat3": "Remote-Widerruf aktiver Sitzungen",
+    "cta": "Kostenlosen Datenraum erstellen (0 €)"
+  },
+  "esign": {
+    "loading": "Dokument wird geladen...",
+    "unableAccess": "Zugriff auf Dokument nicht möglich",
+    "signedSuccess": "Dokument Erfolgreich Signiert",
+    "signingAs": "Unterzeichnen als {{name}}",
+    "finishSigning": "Signatur Abschließen",
+    "sendFreeDocs": "3 Dokumente Kostenlos Senden",
+    "learnMore": "Mehr über DocTransfer erfahren"
+  }
+}

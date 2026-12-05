@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
+import LanguageSelector from '../components/LanguageSelector';
+import { normalizeLanguage } from '../utils/formatLocaleDate';
+import { buildLocalizedPath } from '../utils/localeRouting';
 import { templateSeoData } from '../data/templateSeoData';
 import { TEMPLATES } from '../components/templates/templateData';
 import { generatePdfFromTemplate } from '../lib/pdfTemplateGenerator';
@@ -21,6 +25,10 @@ import TemplateAnimation from '../components/seo-layouts/TemplateAnimation';
 const PublicTemplateSEO: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { t, i18n } = useTranslation(['templates', 'common']);
+  const activeLang = normalizeLanguage(i18n.resolvedLanguage || i18n.language);
+  const lPath = (path: string) => buildLocalizedPath(path, activeLang);
   const [isDownloading, setIsDownloading] = useState(false);
 
   // Fallback to home if slug doesn't exist in our SEO data
@@ -47,8 +55,8 @@ const PublicTemplateSEO: React.FC = () => {
   if (!data) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', fontFamily: 'system-ui, sans-serif' }}>
-        <h2 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#1e293b', marginBottom: '1rem' }}>Template Not Found</h2>
-        <Link to="/" style={{ color: '#4f46e5', textDecoration: 'none', fontWeight: '600' }}>Return to home page</Link>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#1e293b', marginBottom: '1rem' }}>{t('templates:notFound')}</h2>
+        <Link to={lPath('/')} style={{ color: '#4f46e5', textDecoration: 'none', fontWeight: '600' }}>{t('templates:returnHome')}</Link>
       </div>
     );
   }
@@ -187,22 +195,23 @@ const PublicTemplateSEO: React.FC = () => {
         title={data.pageTitle}
         description={data.metaDescription}
         keywords={data.keywords}
-        url={`https://www.doctransfer.app/templates/${data.slug}`}
+        url={`https://www.doctransfer.app${location.pathname}`}
         schema={schemaGraph}
       />
 
       {/* Header / Navbar */}
-      <header style={{ height: '70px', background: 'white', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', padding: '0 2rem' }}>
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none', color: '#4f46e5', fontWeight: '800', fontSize: '1.25rem' }}>
+      <header style={{ height: '70px', background: 'white', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 1.5rem' }}>
+        <Link to={lPath('/')} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', textDecoration: 'none', color: '#4f46e5', fontWeight: '800', fontSize: '1.25rem' }}>
           <Sparkles size={22} /> DocTransfer
         </Link>
+        <LanguageSelector variant="light" />
       </header>
 
       <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '3rem 1.5rem' }}>
         
         {/* Back Link */}
-        <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#64748b', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '600', marginBottom: '2rem' }}>
-          <ArrowLeft size={16} /> Back to Directory
+        <Link to={lPath('/templates')} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#64748b', textDecoration: 'none', fontSize: '0.9rem', fontWeight: '600', marginBottom: '2rem' }}>
+          <ArrowLeft size={16} /> {t('templates:backToDirectory')}
         </Link>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '3rem' }} className="grid-layout">
@@ -220,11 +229,11 @@ const PublicTemplateSEO: React.FC = () => {
             )}
             {/* Title Banner */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#e0e7ff', border: '1px solid #c7d2fe', padding: '0.4rem 1rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: '700', color: '#4f46e5', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1.5rem' }}>
-              <FileText size={14} /> Ready-to-Use Template
+              <FileText size={14} /> {t('templates:readyBadge')}
             </div>
             
-            <h1 style={{ fontSize: '2.5rem', fontWeight: '800', letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 1.5rem 0', color: '#0f172a' }}>
-              Free {data.templateName} Template
+            <h1 style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', fontWeight: '800', letterSpacing: '-0.03em', lineHeight: 1.2, margin: '0 0 1.5rem 0', color: '#0f172a', overflowWrap: 'anywhere' }}>
+              {t('templates:h1Title', { name: data.templateName })}
             </h1>
             
             <div style={{ fontSize: '1.1rem', color: '#475569', lineHeight: 1.6, margin: '0 0 2rem 0' }}>
@@ -236,22 +245,22 @@ const PublicTemplateSEO: React.FC = () => {
               <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <Clock size={20} color="#4f46e5" />
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Estimated Time</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: '700' }}>4 mins</div>
+                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{t('templates:estTimeLabel')}</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: '700' }}>{t('templates:estTimeValue')}</div>
                 </div>
               </div>
               <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <ShieldCheck size={20} color="#10b981" />
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Security Grade</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: '700' }}>AES-256 E2EE</div>
+                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{t('templates:securityLabel')}</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: '700' }}>{t('templates:securityValue')}</div>
                 </div>
               </div>
               <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                 <UserCheck size={20} color="#8b5cf6" />
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>Audit Ready</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: '700' }}>Full Audit Logs</div>
+                  <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{t('templates:auditLabel')}</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: '700' }}>{t('templates:auditValue')}</div>
                 </div>
               </div>
             </div>
@@ -259,10 +268,10 @@ const PublicTemplateSEO: React.FC = () => {
             {/* Live Customization Form */}
             <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '20px', padding: '1.5rem', marginBottom: '2rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.01)' }}>
               <h3 style={{ fontSize: '1.1rem', fontWeight: '800', color: '#0f172a', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Sparkles size={18} color="#4f46e5" /> Live Template Customization
+                <Sparkles size={18} color="#4f46e5" /> {t('templates:liveCustomTitle')}
               </h3>
               <p style={{ fontSize: '0.85rem', color: '#64748b', marginBottom: '1.25rem' }}>
-                Type your transaction details below. Watch the boilerplate contract update in real-time.
+                {t('templates:liveCustomDesc')}
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
                 {systemTemplate?.fields.slice(0, 3).map((field) => (
@@ -288,7 +297,7 @@ const PublicTemplateSEO: React.FC = () => {
 
             {/* Document Content Crawlable Preview */}
             <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0f172a', marginBottom: '1rem' }}>
-              Boilerplate Contract Preview
+              {t('templates:previewTitle')}
             </h2>
             
             <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '20px', padding: '3rem', maxHeight: '520px', overflowY: 'auto', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.02)', fontFamily: '"Times New Roman", Times, serif', marginBottom: '3rem' }}>
@@ -305,18 +314,18 @@ const PublicTemplateSEO: React.FC = () => {
               <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem', marginTop: '2.5rem', display: 'flex', justifyContent: 'space-between', fontFamily: 'system-ui' }}>
                 <div>
                   <div style={{ width: '150px', height: '1px', background: '#cbd5e1', marginBottom: '0.5rem' }} />
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Authorized Signature</span>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('templates:authSignature')}</span>
                 </div>
                 <div>
                   <div style={{ width: '150px', height: '1px', background: '#cbd5e1', marginBottom: '0.5rem' }} />
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Recipient Signature</span>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('templates:recipSignature')}</span>
                 </div>
               </div>
             </div>
 
             {/* How to use */}
             <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '1rem' }}>
-              How to Prepare and Sign the {data.templateName}
+              {t('templates:howToTitle', { name: data.templateName })}
             </h3>
             <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '20px', padding: '2rem', marginBottom: '3rem', lineHeight: 1.6, color: '#475569' }}>
               {data.instructions}
@@ -326,9 +335,9 @@ const PublicTemplateSEO: React.FC = () => {
           {/* Right Column: CTA Panel */}
           <div style={{ position: 'sticky', top: '100px', alignSelf: 'start' }}>
             <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '24px', padding: '2rem', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.03)' }}>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: '800', margin: '0 0 0.5rem 0' }}>Get Started</h3>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: '800', margin: '0 0 0.5rem 0' }}>{t('templates:getStartedTitle')}</h3>
               <p style={{ fontSize: '0.875rem', color: '#64748b', lineHeight: 1.5, margin: '0 0 1.5rem 0' }}>
-                Choose whether you want to fill and sign the document digitally via our secure workflow, or simply download a sample PDF draft.
+                {t('templates:getStartedDesc')}
               </p>
 
               <button 
@@ -351,7 +360,7 @@ const PublicTemplateSEO: React.FC = () => {
                   boxShadow: '0 10px 15px -3px rgba(79, 70, 229, 0.2)'
                 }}
               >
-                Use & Sign Online <ArrowRight size={16} />
+                {t('templates:useSignOnline')} <ArrowRight size={16} />
               </button>
 
               <button 
@@ -374,18 +383,18 @@ const PublicTemplateSEO: React.FC = () => {
                   marginBottom: '2rem'
                 }}
               >
-                <Download size={16} /> {isDownloading ? 'Generating PDF...' : 'Download Sample PDF'}
+                <Download size={16} /> {isDownloading ? t('templates:generatingPdf') : t('templates:downloadPdf')}
               </button>
 
               <div style={{ borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.75rem' }}>
-                  <CheckCircle size={14} color="#10b981" /> No credit card required to start
+                  <CheckCircle size={14} color="#10b981" /> {t('templates:noCard')}
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.75rem' }}>
-                  <CheckCircle size={14} color="#10b981" /> 100% legally binding e-Signatures
+                  <CheckCircle size={14} color="#10b981" /> {t('templates:legallyBinding')}
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', color: '#64748b' }}>
-                  <CheckCircle size={14} color="#10b981" /> Compliant with ESIGN & eIDAS
+                  <CheckCircle size={14} color="#10b981" /> {t('templates:eidasCompliant')}
                 </div>
               </div>
             </div>
@@ -395,7 +404,7 @@ const PublicTemplateSEO: React.FC = () => {
         {/* FAQ Section */}
         <div style={{ marginTop: '5rem', borderTop: '1px solid #e2e8f0', paddingTop: '4rem' }}>
           <h2 style={{ fontSize: '1.75rem', fontWeight: '800', color: '#0f172a', marginBottom: '2.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <HelpCircle size={24} color="#4f46e5" /> Frequently Asked Questions
+            <HelpCircle size={24} color="#4f46e5" /> {t('templates:faqTitle')}
           </h2>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem' }} className="faq-grid">
@@ -416,7 +425,7 @@ const PublicTemplateSEO: React.FC = () => {
         {data.externalLinks && data.externalLinks.length > 0 && (
           <div style={{ marginTop: '4rem', borderTop: '1px solid #e2e8f0', paddingTop: '3rem' }}>
             <h3 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0f172a', marginBottom: '1.5rem' }}>
-              References & Authoritative Sources
+              {t('templates:referencesTitle')}
             </h3>
             <ul style={{ paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', margin: 0 }}>
               {data.externalLinks.map((link, idx) => (
@@ -439,13 +448,13 @@ const PublicTemplateSEO: React.FC = () => {
         {data.relatedTemplates && data.relatedTemplates.length > 0 && (
           <div style={{ marginTop: '4rem', borderTop: '1px solid #e2e8f0', paddingTop: '3rem' }}>
             <h3 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0f172a', marginBottom: '1.5rem' }}>
-              Related Document Templates
+              {t('templates:relatedTitle')}
             </h3>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
               {data.relatedTemplates.map((t, idx) => (
                 <Link
                   key={idx}
-                  to={`/templates/${t.slug}`}
+                  to={lPath(`/templates/${t.slug}`)}
                   style={{
                     background: 'white',
                     border: '1px solid #e2e8f0',
@@ -476,16 +485,16 @@ const PublicTemplateSEO: React.FC = () => {
         {/* E-Signature Platform Comparisons */}
         <div style={{ marginTop: '4rem', borderTop: '1px solid #e2e8f0', paddingTop: '3rem' }}>
           <h3 style={{ fontSize: '1.5rem', fontWeight: '800', color: '#0f172a', marginBottom: '1.5rem' }}>
-            E-Signature Platform Comparisons
+            {t('templates:comparisonsTitle')}
           </h3>
           <p style={{ fontSize: '0.95rem', color: '#64748b', marginBottom: '1.5rem', lineHeight: 1.5 }}>
-            See how DocTransfer compares against legacy platforms in terms of security, features, and cost for {systemTemplate?.categoryLabel || 'legal documents'}.
+            {t('templates:comparisonsDesc', { category: systemTemplate?.categoryLabel || t('templates:defaultCategory') })}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
             {getRelatedComparisons(systemTemplate?.category).map((comp, idx) => (
               <Link
                 key={idx}
-                to={`/comparisons/${comp.slug}`}
+                to={lPath(`/comparisons/${comp.slug}`)}
                 style={{
                   background: 'white',
                   border: '1px solid #e2e8f0',

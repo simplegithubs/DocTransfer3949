@@ -10,7 +10,10 @@ import CryptographicSecurityHighlight from './components/landing/CryptographicSe
 import RealEstateShowcaseSection from './components/landing/RealEstateShowcaseSection';
 import GlobalAgencySettingsSection from './components/landing/GlobalAgencySettingsSection';
 import Footer from './components/Footer';
+import LanguageSelector from './components/LanguageSelector';
 import HeroVideoBackground from './components/landing/HeroVideoBackground';
+import { normalizeLanguage } from './utils/formatLocaleDate';
+import { buildLocalizedPath } from './utils/localeRouting';
 import {
   Shield,
   FileText,
@@ -206,6 +209,9 @@ const vdrDiligenceFeatures = [
 ];
 
 const LandingPage: React.FC = () => {
+  const { t, i18n } = useTranslation(['landing', 'common']);
+  const activeLang = normalizeLanguage(i18n.resolvedLanguage || i18n.language);
+  const lPath = (path: string) => buildLocalizedPath(path, activeLang);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [showProductMenu, setShowProductMenu] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -258,13 +264,13 @@ const LandingPage: React.FC = () => {
   return (
     <div className="landing-page">
       <SEO
-        title="DocTransfer — Global Virtual Data Room & Document Security | Dubai, Europe & Asia Deal Rooms"
-        description="The premier secure deal room for global luxury real estate, hotel acquisitions, startups, and cross-border finance in Dubai, Europe, and Asia. Share pitch decks, CIMs, and contracts with page-by-page analytics and anti-leak watermarking."
+        title={t('landing:seo.title')}
+        description={t('landing:seo.description')}
         keywords="virtual data room Dubai, VDR Europe, real estate deal room UAE, hotel acquisition due diligence, DocSend alternative, pitch deck tracking, secure document sharing DIFC ADGM, cross-border M&A data room"
       />
       <header className={`header-wrapper ${isScrolled ? 'is-scrolled' : 'is-transparent'}`}>
         <div className="header-container">
-          <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
+          <Link to={lPath('/')} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
             <Logo size={32} light={true} />
           </Link>
 
@@ -278,7 +284,7 @@ const LandingPage: React.FC = () => {
                 onMouseLeave={() => setShowProductMenu(false)}
               >
                 <button className="nav-dropdown-btn">
-                  Product <ChevronDown size={14} />
+                  {t('common:nav.product')} <ChevronDown size={14} />
                 </button>
 
                 {showProductMenu && (
@@ -541,29 +547,30 @@ const LandingPage: React.FC = () => {
                 )}
               </div>
 
-              <Link to="/solutions" className="nav-link">Solutions</Link>
-              <Link to="/templates" className="nav-link">Templates</Link>
-              <Link to="/tools" className="nav-link">
-                Tools
-                <span className="nav-badge">New</span>
+              <Link to={lPath('/solutions')} className="nav-link">{t('common:nav.solutions')}</Link>
+              <Link to={lPath('/templates')} className="nav-link">{t('common:nav.templates')}</Link>
+              <Link to={lPath('/tools')} className="nav-link">
+                {t('common:nav.tools')}
+                <span className="nav-badge">{t('common:nav.newBadge')}</span>
               </Link>
-              <Link to="/pricing" className="nav-link">Pricing</Link>
-              <Link to="/comparisons" className="nav-link">Comparisons</Link>
-              <Link to="/blog" className="nav-link">Blog</Link>
+              <Link to={lPath('/pricing')} className="nav-link">{t('common:nav.pricing')}</Link>
+              <Link to={lPath('/comparisons')} className="nav-link">{t('common:nav.comparisons')}</Link>
+              <Link to={lPath('/blog')} className="nav-link">{t('common:nav.blog')}</Link>
             </div>
           </nav>
 
           {/* Action Buttons */}
           <div className="header-actions">
+            <LanguageSelector variant="dark" />
             <SignedOut>
               <SignInButton mode="modal">
                 <button className="btn-signin-ghost">
-                  Sign In
+                  {t('common:nav.login')}
                 </button>
               </SignInButton>
               <Link to="/dataroom" style={{ textDecoration: 'none' }}>
                 <button className="btn-header-cta">
-                  <span>Get Started Free</span>
+                  <span>{t('common:actions.getStarted')}</span>
                   <ArrowRight size={14} />
                 </button>
               </Link>
@@ -573,7 +580,7 @@ const LandingPage: React.FC = () => {
               <Link to="/dashboard" style={{ textDecoration: 'none' }}>
                 <button className="btn-header-dashboard">
                   <Sparkles size={15} />
-                  <span>Dashboard</span>
+                  <span>{t('common:nav.dashboard')}</span>
                 </button>
               </Link>
               <UserButton afterSignOutUrl="/" />
@@ -609,31 +616,31 @@ const LandingPage: React.FC = () => {
               </span>
               <ArrowRight size={14} color="#94a3b8" />
             </Link>
-            <Link to="/solutions" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-              <span>Solutions (Real Estate, M&A, VC)</span>
+            <Link to={lPath('/solutions')} className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+              <span>{t('common:nav.solutions')}</span>
               <ArrowRight size={14} color="#94a3b8" />
             </Link>
-            <Link to="/templates" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-              <span>Document Templates Hub</span>
+            <Link to={lPath('/templates')} className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+              <span>{t('common:nav.templates')}</span>
               <ArrowRight size={14} color="#94a3b8" />
             </Link>
-            <Link to="/tools" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+            <Link to={lPath('/tools')} className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
               <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                Interactive Tools & Calculators
-                <span className="nav-badge">New</span>
+                {t('common:nav.tools')}
+                <span className="nav-badge">{t('common:nav.newBadge')}</span>
               </span>
               <ArrowRight size={14} color="#94a3b8" />
             </Link>
-            <Link to="/pricing" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-              <span>Pricing & Plans (USD, EUR, AED)</span>
+            <Link to={lPath('/pricing')} className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+              <span>{t('common:nav.pricing')} (USD, EUR, AED)</span>
               <ArrowRight size={14} color="#94a3b8" />
             </Link>
-            <Link to="/comparisons" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-              <span>Competitor Comparisons</span>
+            <Link to={lPath('/comparisons')} className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+              <span>{t('common:nav.comparisons')}</span>
               <ArrowRight size={14} color="#94a3b8" />
             </Link>
-            <Link to="/blog" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
-              <span>Blog & Guides</span>
+            <Link to={lPath('/blog')} className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>
+              <span>{t('common:nav.blog')}</span>
               <ArrowRight size={14} color="#94a3b8" />
             </Link>
 
@@ -641,12 +648,12 @@ const LandingPage: React.FC = () => {
               <SignedOut>
                 <SignInButton mode="modal">
                   <button className="btn-signin-ghost" style={{ width: '100%', justifyContent: 'center' }}>
-                    Sign In
+                    {t('common:nav.login')}
                   </button>
                 </SignInButton>
                 <Link to="/dataroom" style={{ textDecoration: 'none' }} onClick={() => setMobileMenuOpen(false)}>
                   <button className="btn-header-cta" style={{ width: '100%', justifyContent: 'center', padding: '0.7rem' }}>
-                    <span>Get Started Free</span>
+                    <span>{t('common:actions.getStarted')}</span>
                     <ArrowRight size={15} />
                   </button>
                 </Link>
@@ -655,7 +662,7 @@ const LandingPage: React.FC = () => {
                 <Link to="/dashboard" style={{ textDecoration: 'none' }} onClick={() => setMobileMenuOpen(false)}>
                   <button className="btn-header-dashboard" style={{ width: '100%', justifyContent: 'center', padding: '0.7rem' }}>
                     <Sparkles size={16} />
-                    <span>Go to Dashboard</span>
+                    <span>{t('common:nav.dashboard')}</span>
                   </button>
                 </Link>
               </SignedIn>
@@ -693,13 +700,13 @@ const LandingPage: React.FC = () => {
                   ISO 27001 & SOC 2
                 </span>
                 <span style={{ opacity: 0.35 }}>·</span>
-                <span>Zero-Knowledge AES-256</span>
+                <span>{t('landing:hero.eyebrowRight')}</span>
                 <span style={{ opacity: 0.35 }}>·</span>
-                <span style={{ color: '#38bdf8' }}>EU GDPR · DIFC · UAE PDPL</span>
+                <span style={{ color: '#38bdf8' }}>{t('landing:hero.eyebrowCompliance')}</span>
               </div>
 
               <h1 className="hero-title-left">
-                The Premier Deal Room for Sharing, Tracking & Protecting Confidential Files.
+                {t('landing:hero.title')}
               </h1>
 
               <p style={{
@@ -710,20 +717,20 @@ const LandingPage: React.FC = () => {
                 margin: '0 0 1.85rem',
                 textShadow: '0 2px 10px rgba(0, 0, 0, 0.85)'
               }}>
-                Distribute M&A dossiers, pitch decks, and luxury real estate offerings with dynamic recipient watermarking, page-by-page dwell telemetry, and instant 1-click remote revocation.
+                {t('landing:hero.subtitle')}
               </p>
 
               <div className="hero-actions-left" style={{ marginBottom: '1.85rem' }}>
                 <Link to="/dataroom" style={{ textDecoration: 'none' }}>
                   <button className="hero-btn-papermark">
                     <Sparkles size={16} color="#4f46e5" />
-                    <span>Create a Deal Room — Free ($0 / No Card)</span>
+                    <span>{t('landing:hero.primaryCta')}</span>
                     <ArrowRight size={16} />
                   </button>
                 </Link>
-                <Link to="/pricing" style={{ textDecoration: 'none' }}>
+                <Link to={lPath('/pricing')} style={{ textDecoration: 'none' }}>
                   <button className="hero-btn-secondary-papermark">
-                    <span>Explore Pricing</span>
+                    <span>{t('landing:hero.secondaryCta')}</span>
                   </button>
                 </Link>
               </div>
@@ -744,19 +751,19 @@ const LandingPage: React.FC = () => {
               }}>
                 <div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em' }}>$2.4B+</div>
-                  <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.1rem' }}>Deal Volume Protected</div>
+                  <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.1rem' }}>{t('landing:hero.metrics.volume')}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#38bdf8', letterSpacing: '-0.02em' }}>140+</div>
-                  <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.1rem' }}>Active Jurisdictions</div>
+                  <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.1rem' }}>{t('landing:hero.metrics.jurisdictions')}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#10b981', letterSpacing: '-0.02em' }}>100%</div>
-                  <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.1rem' }}>Zero Leaks Recorded</div>
+                  <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.1rem' }}>{t('landing:hero.metrics.leaks')}</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#a855f7', letterSpacing: '-0.02em' }}>$0 Core</div>
-                  <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.1rem' }}>No Card Required</div>
+                  <div style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', marginTop: '0.1rem' }}>{t('landing:hero.metrics.core')}</div>
                 </div>
               </div>
             </div>
@@ -782,13 +789,13 @@ const LandingPage: React.FC = () => {
               marginBottom: '0.75rem'
             }}>
               <Sparkles size={13} />
-              Interactive Deal Room Showcase
+              {t('landing:showcase.badge')}
             </span>
             <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem', letterSpacing: '-0.02em' }}>
-              The Dealmaker's Command Center in Action
+              {t('landing:showcase.title')}
             </h2>
             <p style={{ color: '#64748b', fontSize: '1rem', margin: 0 }}>
-              Experience bank-grade security, instant pre-flight DRM configuration, and second-by-second reader intelligence.
+              {t('landing:showcase.subtitle')}
             </p>
           </div>
 

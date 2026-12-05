@@ -1,0 +1,76 @@
+{
+  "seo": {
+    "title": "Tarifs DocTransfer - Offre Gratuite, Pro, Business & Data Rooms (EUR €)",
+    "description": "Tarification forfaitaire transparente pour le partage chiffré et les Data Rooms Virtuelles conformes au RGPD."
+  },
+  "header": {
+    "badge": "Sécurité Documentaire Institutionnelle & Data Rooms Virtuelles",
+    "titlePrefix": "Des Tarifs Transparents pour Chaque",
+    "titleHighlight": "Taille de Transaction",
+    "subtitle": "Déployez une protection DRM bancaire, des clauses NDA et des Data Rooms Virtuelles en France, en Europe, aux États-Unis et à Dubaï."
+  },
+  "billing": {
+    "monthly": "Facturation mensuelle • Annulation à tout moment",
+    "perMonth": "/ mois",
+    "freeSub": "0 € / Sans carte bancaire",
+    "freeLabel": "Gratuit",
+    "oneTimeLabel": "Paiement Unique",
+    "oneTimeSub": "Accès Complet 90 Jours • Sans Renouvellement",
+    "currencyLabel": "Devise :",
+    "currentPlan": "Forfait Actuel ✓"
+  },
+  "plans": {
+    "free": {
+      "name": "Gratuit à Vie",
+      "desc": "Partage sécurisé et suivi essentiel pour courtiers indépendants et fondateurs.",
+      "cta": "Commencer Gratuitement",
+      "includedLabel": "Inclus"
+    },
+    "pro": {
+      "name": "Forfait Pro",
+      "badge": "🔥 PLUS POPULAIRE",
+      "desc": "DRM avancé, modèles sectoriels et barrière NDA pour conseillers actifs.",
+      "cta": "Passer à Pro",
+      "includedLabel": "Tout dans Gratuit, plus"
+    },
+    "business": {
+      "name": "Business & Agences",
+      "badge": "🏢 IDÉAL AGENCES",
+      "desc": "Marque blanche intégrale, géo-filtrage et alertes investisseurs en direct.",
+      "cta": "Passer à Business",
+      "includedLabel": "Tout dans Pro, plus"
+    },
+    "dataroom": {
+      "name": "VDR Entreprise",
+      "badge": "💼 M&A INSTITUTIONNEL",
+      "desc": "Data Room Virtuelle institutionnelle pour fusions-acquisitions et fonds d'investissement.",
+      "cta": "Activer la Data Room",
+      "includedLabel": "Tout dans Business, plus"
+    },
+    "singleDeal": {
+      "badge": "PASS TRANSACTION UNIQUE",
+      "name": "Besoin d'une Data Room pour 1 Seule Opération ?",
+      "desc": "Conçu pour les cessions immobilières de prestige, opérations M&A et cessions d'actifs en Europe. Sans abonnement mensuel : profitez de 90 jours complets de Data Room entreprise, murailles de Chine multi-acquéreurs et blocage d'impression.",
+      "cta": "Obtenir le Pass 90 Jours"
+    }
+  },
+  "matrix": {
+    "badge": "Capacités Techniques Complètes",
+    "title": "Comparaison Détaillée des Forfaits",
+    "subtitle": "Comparez côte à côte tous les paramètres de sécurité, DRM, due diligence et conformité RGPD.",
+    "featureCol": "Fonctionnalité"
+  },
+  "faqTitle": "Questions Fréquentes",
+  "trustTitle": "Sécurité Bancaire & Conformité RGPD Garanties",
+  "checkout": {
+    "title": "Finaliser votre Abonnement",
+    "subtitle": "Vous souscrivez à {{plan}}. Traitement sécurisé 3D-Secure par carte bancaire et Apple Pay.",
+    "launching": "Lancement du Paiement Sécurisé...",
+    "paySecurely": "Payer en Toute Sécurité — {{amount}}",
+    "agreePrefix": "En cliquant sur Payer, vous acceptez nos",
+    "termsLink": "Conditions d'Utilisation",
+    "privacyLink": "Politique de Confidentialité",
+    "refundPrefix": "Tout abonnement est soumis à notre",
+    "refundLink": "Politique de Non-Remboursement"
+  }
+}

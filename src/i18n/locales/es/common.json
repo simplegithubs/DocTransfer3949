@@ -1,0 +1,53 @@
+{
+  "brand": "DocTransfer",
+  "nav": {
+    "home": "Inicio",
+    "product": "Producto",
+    "features": "Funciones",
+    "pricing": "Precios",
+    "templates": "Plantillas",
+    "solutions": "Soluciones",
+    "comparisons": "Comparativas",
+    "tools": "Herramientas",
+    "newBadge": "Nuevo",
+    "security": "Seguridad",
+    "blog": "Blog",
+    "login": "Iniciar Sesión",
+    "startFree": "Empezar Gratis",
+    "dashboard": "Panel",
+    "dataRoom": "Sala de Datos"
+  },
+  "actions": {
+    "getStarted": "Comenzar Gratis",
+    "upgrade": "Mejorar Plan",
+    "learnMore": "Más Información",
+    "download": "Descargar",
+    "share": "Compartir Enlace",
+    "copyLink": "Copiar Enlace",
+    "copied": "¡Copiado!",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "save": "Guardar Cambios",
+    "continue": "Continuar",
+    "back": "Volver",
+    "submit": "Enviar"
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español"
+  },
+  "footer": {
+    "tagline": "Salas de datos virtuales con cifrado zero-knowledge, marcas de agua dinámicas y analítica de lectura en tiempo real.",
+    "product": "Producto",
+    "resources": "Recursos",
+    "legal": "Legal y Confianza",
+    "privacy": "Política de Privacidad",
+    "terms": "Términos de Servicio",
+    "refund": "Política de Reembolso",
+    "contact": "Contacto",
+    "copyright": "© {{year}} DocTransfer. Todos los derechos reservados."
+  }
+}

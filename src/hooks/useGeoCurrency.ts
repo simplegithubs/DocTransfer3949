@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useLocation } from 'react-router-dom';
+import { extractLocaleFromPath } from '../utils/localeRouting';
 
 export type GeoCurrencyCode = 'USD' | 'INR' | 'AED' | 'EUR' | 'GBP';
 
@@ -68,6 +69,15 @@ function detectInitialGeo(): { country: string; currency: GeoCurrencyCode; isUS:
             }
         }
 
+        // 1b. Check localized URL path prefix (/es, /de, /fr -> EUR)
+        if (typeof window !== 'undefined' && window.location) {
+            const pathLocale = extractLocaleFromPath(window.location.pathname);
+            if (pathLocale.hasPrefix) {
+                const pathCountryMap = { es: 'ES', de: 'DE', fr: 'FR', en: 'US' } as const;
+                return { country: pathCountryMap[pathLocale.lang], currency: 'EUR', isUS: false };
+            }
+        }
+
         // 2. Check SessionStorage cache
         if (typeof window !== 'undefined' && window.sessionStorage) {
             const cachedCountry = sessionStorage.getItem('dt_geo_country');
@@ -114,6 +124,7 @@ function detectInitialGeo(): { country: string; currency: GeoCurrencyCode; isUS:
 
 export function useGeoCurrency() {
     const [searchParams] = useSearchParams();
+    const location = useLocation();
     const initial = detectInitialGeo();
 
     const [country, setCountry] = useState<string>(initial.country);
@@ -158,6 +169,16 @@ export function useGeoCurrency() {
                 setIsUSVisitor(false);
                 return;
             }
+        }
+
+        // Sync EUR for localized EU URL prefixes (/es, /de, /fr) when no explicit query override is set
+        const pathLocale = extractLocaleFromPath(location.pathname);
+        if (!urlOverride && !urlCurrency && pathLocale.hasPrefix) {
+            const pathCountryMap = { es: 'ES', de: 'DE', fr: 'FR', en: 'US' } as const;
+            setCountry(pathCountryMap[pathLocale.lang]);
+            setCurrency('EUR');
+            setIsUSVisitor(false);
+            return;
         }
 
         // If already cached or confirmed as US, no need to make network request
@@ -220,7 +241,7 @@ export function useGeoCurrency() {
         return () => {
             isCancelled = true;
         };
-    }, [searchParams]);
+    }, [searchParams, location.pathname]);
 
     // If the visitor is in the US, strictly DO NOT show the currency switcher.
     // They only see USD ($).

@@ -1,0 +1,50 @@
+{
+  "nav": {
+    "features": "Funciones",
+    "howItWorks": "Cómo Funciona",
+    "pricing": "Precios",
+    "login": "Acceso Seguro",
+    "getStarted": "Empezar Gratis"
+  },
+  "hero": {
+    "title": "Compartición Segura de Documentos",
+    "subtitle": "Cifrado de nivel empresarial para tus archivos más confidenciales.",
+    "cta": "Compartir de Forma Segura",
+    "trustedBy": "La confianza de equipos exigentes en seguridad en todo el mundo"
+  },
+  "stats": {
+    "documents": "Documentos Protegidos",
+    "users": "Usuarios Activos",
+    "uptime": "Garantía de Disponibilidad"
+  },
+  "dashboard": {
+    "title": "Panel de DocTransfer",
+    "welcome": "¡Bienvenido de nuevo! Esto es lo que está ocurriendo.",
+    "team": "Equipo",
+    "upload": "Subir Documento",
+    "googleDrive": "Google Drive",
+    "documents": "Documentos",
+    "analytics": "Analítica",
+    "auditTrail": "Registro de Auditoría",
+    "myDocuments": "Mis Documentos",
+    "search": "Buscar documentos...",
+    "noDocs": "No se encontraron documentos",
+    "uploadFirst": "Sube tu primer documento para comenzar."
+  },
+  "view": {
+    "accessDenied": "Acceso Denegado",
+    "passwordTitle": "Contenido Protegido",
+    "passwordDesc": "Este archivo está protegido.",
+    "emailTitle": "Verificación de Email",
+    "emailPlaceholder": "Introduce tu dirección de email",
+    "passwordPlaceholder": "Introduce la contraseña",
+    "unlock": "Desbloquear Acceso",
+    "verify": "Verificar y Acceder",
+    "sendCode": "Enviar Código de Verificación",
+    "changeEmail": "Cambiar Email",
+    "download": "Descargar",
+    "downloadEncrypted": "Descargar Cifrado",
+    "downloadOriginal": "Descargar Original",
+    "poweredBy": "Impulsado por DocTransfer"
+  }
+}

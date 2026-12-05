@@ -1,0 +1,52 @@
+{
+  "gates": {
+    "passwordTitle": "Documento Protegido con Contraseña",
+    "passwordPrompt": "Introduce la contraseña proporcionada por el remitente.",
+    "emailTitle": "Verificación de Email Obligatoria",
+    "emailPrompt": "Introduce tu email profesional para desbloquear este documento confidencial.",
+    "phoneTitle": "Control de Teléfono Móvil",
+    "phonePrompt": "Este documento es confidencial. Verifica tu número móvil para acceder.",
+    "phoneLabel": "Número de Teléfono Móvil",
+    "phoneSendOtp": "Enviar Código OTP de Verificación",
+    "phoneEnterOtp": "Introduce el código OTP de 6 dígitos enviado a {{code}} {{phone}}",
+    "phoneVerifyBtn": "Verificar y Acceder al Documento",
+    "phoneChange": "Cambiar Número de Teléfono",
+    "phoneWatermarkNote": "Tu número de teléfono se incrustará dinámicamente como marca de agua digital en este documento.",
+    "ndaTitle": "Acuerdo de Confidencialidad Mutuo (NDA)",
+    "ndaConfirmIntro": "Debes revisar y aceptar los términos de confidencialidad antes de acceder a",
+    "ndaCheckbox": "Confirmo que soy una parte autorizada y acepto quedar legalmente vinculado por este Acuerdo de Confidencialidad (NDA).",
+    "ndaAccept": "Acepto y Abrir Documento",
+    "unlock": "Desbloquear Documento"
+  },
+  "toolbar": {
+    "securedBy": "Protegido por DocTransfer",
+    "poweredBy": "Impulsado por DocTransfer",
+    "watermarking": "Marcando...",
+    "downloading": "Descargando...",
+    "download": "Descargar",
+    "share": "Compartir",
+    "contactBroker": "Contactar Agente",
+    "downloadProtected": "Descargar Copia con Marca de Agua",
+    "downloadsDisabled": "Descargas desactivadas por el remitente",
+    "pageOf": "Página {{current}} de {{total}}"
+  },
+  "viralBadge": {
+    "pillPrefix": "Protegido con",
+    "pillCta": "Rastrear Gratis →",
+    "popoverTitle": "Sala de Datos DocTransfer",
+    "popoverBody": "Este documento está protegido con cifrado zero-knowledge AES-256 en cliente y analítica de lectura en tiempo real.",
+    "feat1": "Mapas de calor de lectura página por página",
+    "feat2": "Marca de agua forense dinámica por lector",
+    "feat3": "Revocación remota de sesiones en 1 clic",
+    "cta": "Crea tu Sala de Datos Gratis (0€)"
+  },
+  "esign": {
+    "loading": "Cargando documento...",
+    "unableAccess": "No se puede acceder al documento",
+    "signedSuccess": "Documento Firmado Correctamente",
+    "signingAs": "Firmando como {{name}}",
+    "finishSigning": "Finalizar Firma",
+    "sendFreeDocs": "Enviar 3 Documentos Gratis",
+    "learnMore": "Más Información sobre DocTransfer"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "hero": {
+    "badge": "Alternativa #1 Gratis a DocSend y Sala de Datos Cifrada",
+    "eyebrowRight": "Zero-Knowledge AES-256",
+    "eyebrowCompliance": "UE RGPD · DIFC · EAU PDPL",
+    "title": "La Sala de Datos Líder para Compartir, Rastrear y Proteger Archivos Confidenciales.",
+    "subtitle": "Distribuye dossiers M&A, pitch decks y activos inmobiliarios de lujo con marca de agua dinámica, analítica de lectura por página y revocación remota en 1 clic.",
+    "primaryCta": "Crear Sala de Datos — Gratis ($0 / Sin Tarjeta)",
+    "secondaryCta": "Ver Tarifas",
+    "noCard": "Sin tarjeta de crédito • Enlace seguro en 10 segundos",
+    "metrics": {
+      "volume": "Volumen Protegido",
+      "jurisdictions": "Jurisdicciones Activas",
+      "leaks": "Cero Filtraciones",
+      "core": "Sin Tarjeta Necesaria"
+    }
+  },
+  "showcase": {
+    "badge": "Demostración Interactiva",
+    "title": "El Centro de Control para Operaciones en Acción",
+    "subtitle": "Seguridad bancaria, configuración DRM instantánea y analítica de lectura segundo a segundo."
+  },
+  "features": {
+    "analyticsTitle": "Mapas de Calor por Página",
+    "analyticsDesc": "Descubre exactamente qué diapositivas leen los inversores o compradores y dónde abandonan.",
+    "watermarkTitle": "Marca de Agua Dinámica por Lector",
+    "watermarkDesc": "Estampa automáticamente el email, IP y fecha del destinatario en cada página para evitar filtraciones.",
+    "encryptionTitle": "Cifrado Zero-Knowledge AES-256",
+    "encryptionDesc": "Tus archivos se cifran en tu navegador antes de llegar a nuestros servidores.",
+    "esignTitle": "Control NDA y Firma Electrónica",
+    "esignDesc": "Exige aceptar un NDA o verificar email/teléfono con un clic antes de abrir el documento."
+  },
+  "trust": {
+    "gdpr": "Cumplimiento RGPD (UE / AEPD)",
+    "soc2Ready": "Seguridad Zero-Knowledge",
+    "instantRevoke": "Revocación de Acceso en 1 Clic"
+  },
+  "seo": {
+    "title": "DocTransfer — Sala de Datos Virtual Segura (VDR) y Alternativa a DocSend | España y Europa",
+    "description": "Comparte pitch decks, contratos inmobiliarios y due diligence con cifrado zero-knowledge AES-256, marca de agua dinámica y analítica en tiempo real cumpliendo el RGPD."
+  }
+}

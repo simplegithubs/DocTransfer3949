@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "documents": "Documentos Compartidos",
+    "dataRooms": "Salas de Datos Virtuales",
+    "analytics": "Analítica",
+    "branding": "Marca y Marcas de Agua",
+    "settings": "Configuración"
+  },
+  "drm": {
+    "title": "Gestión de Derechos Digitales (DRM)",
+    "accessLimits": "Límites de Acceso",
+    "protectionFeatures": "Funciones de Protección",
+    "watermarkHeading": "Marca de Agua",
+    "watermarkText": "Texto de Marca de Agua",
+    "lockedNotice": "Los límites de visualización e impresión pertenecen al plan Business. Mejora tu plan para activar límites de dispositivos, bloqueos y control geográfico.",
+    "upgradeNow": "Mejorar Plan",
+    "maxViews": "Vistas Máximas",
+    "maxViewsDesc": "Dejar vacío para ilimitado",
+    "maxDevices": "Dispositivos Máximos",
+    "maxDevicesDesc": "Número de dispositivos únicos permitidos",
+    "unlimited": "Ilimitado",
+    "preventCopy": "Bloquear Copiar y Pegar",
+    "preventCopyDesc": "Desactivar selección y copia de texto",
+    "preventPrint": "Bloquear Impresión",
+    "preventPrintDesc": "Impedir la impresión del documento",
+    "preventDownload": "Desactivar Descargas",
+    "preventDownloadDesc": "Impedir la descarga del archivo",
+    "preventScreenshot": "Escudo Anti-Capturas",
+    "preventScreenshotDesc": "Intentar bloquear capturas de pantalla",
+    "requireWatermark": "Marca de Agua Dinámica",
+    "geoFencing": "Control Geográfico (Países)"
+  },
+  "limits": {
+    "freeReached": "Has alcanzado el límite de 5 enlaces activos del plan Gratis.",
+    "upgradePrompt": "Mejora tu plan para enlaces ilimitados, mapas de calor y marcas de agua dinámicas."
+  }
+}

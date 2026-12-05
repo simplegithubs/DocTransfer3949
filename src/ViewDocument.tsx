@@ -42,6 +42,7 @@ import SEO from './components/SEO';
 import { BASE_URL } from './lib/seo';
 import { formatWhatsAppShareUrl } from './lib/shareUrl';
 import DocTransferViewerBadge from './components/DocTransferViewerBadge';
+import LanguageSelector from './components/LanguageSelector';
 import RealEstateViewerActionBar from './components/RealEstateViewerActionBar';
 import { dispatchLeadAlert } from './services/leadAlertService';
 
@@ -120,7 +121,7 @@ const PHONE_COUNTRY_CODES = [
 ];
 
 const ViewDocument: React.FC = () => {
-    const { t } = useTranslation();
+    const { t } = useTranslation(['translation', 'viewer']);
     const { shareLink } = useParams<{ shareLink: string }>();
     const [document, setDocument] = useState<DocumentData | null>(null);
     const [loading, setLoading] = useState(true);
@@ -1291,10 +1292,10 @@ const ViewDocument: React.FC = () => {
                             <Smartphone size={32} color="#059669" />
                         </div>
                         <h1 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#0f172a', marginBottom: '0.4rem' }}>
-                            Mobile Number Gate
+                            {t('viewer:gates.phoneTitle')}
                         </h1>
                         <p style={{ color: '#64748b', fontSize: '0.875rem', lineHeight: 1.5 }}>
-                            This property dossier is confidential. Please verify your 10-digit Indian mobile number to access.
+                            {t('viewer:gates.phonePrompt')}
                         </p>
                         {branding?.display_rera_badge && branding?.rera_reg_no && (
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', padding: '3px 10px', borderRadius: '9999px', fontSize: '0.72rem', fontWeight: 700, marginTop: '0.75rem' }}>
@@ -1319,7 +1320,7 @@ const ViewDocument: React.FC = () => {
                             <form onSubmit={handleSendPhoneOtp} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                 <div>
                                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: '#475569', marginBottom: '0.35rem' }}>
-                                        Mobile Number
+                                        {t('viewer:gates.phoneLabel')}
                                     </label>
                                     <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #cbd5e1', borderRadius: '12px', overflow: 'hidden', background: '#f8fafc' }}>
                                         <select
@@ -1356,14 +1357,14 @@ const ViewDocument: React.FC = () => {
                                     </div>
                                 </div>
                                 <button type="submit" style={{ width: '100%', padding: '0.875rem', background: '#059669', color: 'white', border: 'none', borderRadius: '12px', fontWeight: '600', fontSize: '0.95rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                                    Send Verification OTP <ArrowRight size={16} />
+                                    {t('viewer:gates.phoneSendOtp')} <ArrowRight size={16} />
                                 </button>
                             </form>
                         ) : (
                             <form onSubmit={handleVerifyPhoneOtp} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                                 <div>
                                     <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, color: '#475569', marginBottom: '0.35rem' }}>
-                                        Enter 6-Digit OTP sent to {phoneCountryCode} {phone}
+                                        {t('viewer:gates.phoneEnterOtp', { code: phoneCountryCode, phone })}
                                     </label>
                                     <input
                                         type="text"
@@ -1377,15 +1378,15 @@ const ViewDocument: React.FC = () => {
                                     />
                                 </div>
                                 <button type="submit" style={{ width: '100%', padding: '0.875rem', background: '#059669', color: 'white', border: 'none', borderRadius: '12px', fontWeight: '600', fontSize: '0.95rem', cursor: 'pointer' }}>
-                                    Verify & Access Document
+                                    {t('viewer:gates.phoneVerifyBtn')}
                                 </button>
                                 <button type="button" onClick={() => { setShowPhoneOtpInput(false); setPhoneError(null); }} style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '0.82rem' }}>
-                                    Change Mobile Number
+                                    {t('viewer:gates.phoneChange')}
                                 </button>
                             </form>
                         )}
                         <p style={{ margin: 0, fontSize: '0.72rem', color: '#94a3b8', textAlign: 'center', lineHeight: 1.4 }}>
-                            🔒 Your phone number will be dynamically embedded as a secure digital watermark on this document.
+                            🔒 {t('viewer:gates.phoneWatermarkNote')}
                         </p>
                     </div>
                 </div>
@@ -1449,7 +1450,7 @@ const ViewDocument: React.FC = () => {
                             {ndaCategory}
                         </span>
                         <p style={{ color: '#64748b', fontSize: '0.85rem', marginTop: '0.75rem', lineHeight: 1.5 }}>
-                            You must review and accept the confidentiality terms below before accessing <strong>{document?.name || 'this document'}</strong>.
+                            {t('viewer:gates.ndaConfirmIntro')} <strong>{document?.name || 'this document'}</strong>.
                         </p>
                     </div>
 
@@ -1468,7 +1469,7 @@ const ViewDocument: React.FC = () => {
                             style={{ marginTop: '0.25rem', width: '16px', height: '16px', cursor: 'pointer' }}
                         />
                         <label htmlFor="nda-agree-check" style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.4, cursor: 'pointer' }}>
-                            I confirm that I am an authorized party and agree to be legally bound by this Confidentiality & Non-Disclosure Agreement.
+                            {t('viewer:gates.ndaCheckbox')}
                         </label>
                     </div>
 
@@ -1493,7 +1494,7 @@ const ViewDocument: React.FC = () => {
                             transition: 'all 0.2s'
                         }}
                     >
-                        Accept Terms & Enter Deal Room <ArrowRight size={16} />
+                        {t('viewer:gates.ndaAccept')} <ArrowRight size={16} />
                     </button>
                 </div>
             </div>
@@ -1753,6 +1754,7 @@ const ViewDocument: React.FC = () => {
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                            <LanguageSelector variant="light" />
                             {branding?.whatsapp_number && (
                                 <button
                                     onClick={() => {
@@ -1776,7 +1778,7 @@ const ViewDocument: React.FC = () => {
                                     }}
                                     title="Chat directly with broker on WhatsApp"
                                 >
-                                    <MessageCircle size={16} /> Contact Broker
+                                    <MessageCircle size={16} /> {t('viewer:toolbar.contactBroker')}
                                 </button>
                             )}
                             {/* WhatsApp Share Quick Button */}
@@ -1802,7 +1804,7 @@ const ViewDocument: React.FC = () => {
                                 }}
                                 title="Share this document on WhatsApp"
                             >
-                                <MessageCircle size={16} /> Share
+                                <MessageCircle size={16} /> {t('viewer:toolbar.share')}
                             </button>
 
                             {document.allow_download !== false ? (
@@ -1829,15 +1831,15 @@ const ViewDocument: React.FC = () => {
                                 >
                                     {downloading ? (
                                         <>
-                                            <Loader2 size={16} className="animate-spin" /> Downloading...
+                                            <Loader2 size={16} className="animate-spin" /> {t('viewer:toolbar.downloading')}
                                         </>
                                     ) : isWatermarking ? (
                                         <>
-                                            <Loader2 size={16} className="animate-spin" /> Watermarking...
+                                            <Loader2 size={16} className="animate-spin" /> {t('viewer:toolbar.watermarking')}
                                         </>
                                     ) : (
                                         <>
-                                            <Download size={16} /> Download
+                                            <Download size={16} /> {t('viewer:toolbar.download')}
                                         </>
                                     )}
                                 </button>

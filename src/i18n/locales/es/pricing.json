@@ -1,0 +1,76 @@
+{
+  "seo": {
+    "title": "Precios DocTransfer - Plan Gratis, Pro, Business y Salas de Datos (EUR €)",
+    "description": "Tarifas transparentes para compartir documentos cifrados y Salas de Datos Virtuales en España y Europa."
+  },
+  "header": {
+    "badge": "Seguridad Documental Empresarial y Salas de Datos Virtuales",
+    "titlePrefix": "Tarifas Claras para Cada",
+    "titleHighlight": "Tamaño de Operación",
+    "subtitle": "Activa control DRM bancario, puertas NDA y Salas de Datos Virtuales en España, Europa, EE. UU. y Dubái."
+  },
+  "billing": {
+    "monthly": "Facturación mensual • Cancela cuando quieras",
+    "perMonth": "/ mes",
+    "freeSub": "0€ / Sin tarjeta de crédito",
+    "freeLabel": "Gratis",
+    "oneTimeLabel": "Pago Único (Sin Renovación)",
+    "oneTimeSub": "90 Días de Acceso Total • Sin Suscripción",
+    "currencyLabel": "Moneda:",
+    "currentPlan": "Plan Actual ✓"
+  },
+  "plans": {
+    "free": {
+      "name": "Gratis Para Siempre",
+      "desc": "Envío seguro de documentos y analítica básica para agentes y startups.",
+      "cta": "Empezar Gratis",
+      "includedLabel": "Qué incluye"
+    },
+    "pro": {
+      "name": "Plan Pro",
+      "badge": "🔥 MÁS POPULAR",
+      "desc": "DRM avanzado, marcas de agua dinámicas y puerta NDA para profesionales activos.",
+      "cta": "Pasar a Pro",
+      "includedLabel": "Todo lo de Gratis, más"
+    },
+    "business": {
+      "name": "Business y Agencias",
+      "badge": "🏢 IDEAL INMOBILIARIAS",
+      "desc": "Marca blanca completa, control geográfico por país y alertas instantáneas para equipos.",
+      "cta": "Pasar a Business",
+      "includedLabel": "Todo lo de Pro, más"
+    },
+    "dataroom": {
+      "name": "VDR Enterprise",
+      "badge": "💼 M&A INSTITUCIONAL",
+      "desc": "Sala de Datos Virtual institucional para M&A, private equity y fondos.",
+      "cta": "Activar Data Room",
+      "includedLabel": "Todo lo de Business, más"
+    },
+    "singleDeal": {
+      "badge": "PASE TRANSACCIONAL ÚNICO",
+      "name": "¿Necesitas un VDR Profesional Solo para 1 Operación?",
+      "desc": "Diseñado para compraventas inmobiliarias de alto valor en Marbella/Madrid, operaciones M&A en Europa y cesiones de activos. Sin suscripción mensual: obtén 90 días completos de Sala de Datos Virtual empresarial, muros aislados por postor y DRM estricto.",
+      "cta": "Obtener Pase de 90 Días"
+    }
+  },
+  "matrix": {
+    "badge": "Capacidades Técnicas Completas",
+    "title": "Comparativa Detallada de Planes",
+    "subtitle": "Compara lado a lado todos los parámetros de seguridad, DRM, due diligence y cumplimiento RGPD.",
+    "featureCol": "Función"
+  },
+  "faqTitle": "Preguntas Frecuentes",
+  "trustTitle": "Seguridad Empresarial y Cumplimiento RGPD Garantizados",
+  "checkout": {
+    "title": "Completa tu Suscripción",
+    "subtitle": "Estás contratando {{plan}}. Pago protegido con 3D-Secure para tarjetas internacionales y Apple Pay.",
+    "launching": "Abriendo Pasarela Segura...",
+    "paySecurely": "Pagar de Forma Segura — {{amount}}",
+    "agreePrefix": "Al pulsar Pagar, aceptas nuestros",
+    "termsLink": "Términos de Servicio",
+    "privacyLink": "Política de Privacidad",
+    "refundPrefix": "Todas las suscripciones están sujetas a nuestra",
+    "refundLink": "Política de No Reembolso"
+  }
+}

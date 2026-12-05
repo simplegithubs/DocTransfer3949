@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { formatLocaleDate } from '../utils/formatLocaleDate';
 
 interface WatermarkConfig {
     text: string;
@@ -33,7 +34,7 @@ const WatermarkOverlay: React.FC<WatermarkOverlayProps> = ({ config, viewerInfo 
         text = text.replace('{{rera_id}}', viewerInfo.rera_id || '');
         text = text.replace('{{agency}}', viewerInfo.agency || '');
         text = text.replace('{{ip}}', viewerInfo.ip || 'Unknown IP');
-        text = text.replace('{{date}}', viewerInfo.date || new Date().toLocaleDateString('en-IN'));
+        text = text.replace('{{date}}', viewerInfo.date || formatLocaleDate());
         return text.trim();
     }, [config.text, viewerInfo]);
 

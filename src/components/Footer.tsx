@@ -1,6 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import Logo from './Logo';
+import LanguageSelector from './LanguageSelector';
+import { normalizeLanguage } from '../utils/formatLocaleDate';
+import { buildLocalizedPath } from '../utils/localeRouting';
 import {
   Mail,
   Twitter,
@@ -27,6 +31,9 @@ interface FooterProps {
 }
 
 const Footer: React.FC<FooterProps> = ({ light = false }) => {
+  const { t, i18n } = useTranslation(['common', 'landing']);
+  const activeLang = normalizeLanguage(i18n.resolvedLanguage || i18n.language);
+  const lPath = (path: string) => buildLocalizedPath(path, activeLang);
   const currentYear = new Date().getFullYear();
 
   return (
@@ -259,16 +266,17 @@ const Footer: React.FC<FooterProps> = ({ light = false }) => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
             <Logo size={28} light={!light} />
             <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
-              © {currentYear} DocTransfer Inc. All rights reserved. Zero-knowledge encrypted.
+              {t('common:footer.copyright', { year: currentYear })}
             </span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', fontSize: '0.85rem', color: '#94a3b8', flexWrap: 'wrap' }}>
+            <LanguageSelector variant={light ? 'light' : 'dark'} />
             <div style={{ display: 'flex', gap: '1rem' }}>
-              <Link to="/privacy" style={{ color: '#94a3b8', textDecoration: 'none' }}>Privacy</Link>
-              <Link to="/terms" style={{ color: '#94a3b8', textDecoration: 'none' }}>Terms</Link>
-              <Link to="/refund-policy" style={{ color: '#94a3b8', textDecoration: 'none' }}>Refunds</Link>
-              <Link to="/contact" style={{ color: '#94a3b8', textDecoration: 'none' }}>Contact</Link>
+              <Link to={lPath('/privacy')} style={{ color: '#94a3b8', textDecoration: 'none' }}>{t('common:footer.privacy')}</Link>
+              <Link to={lPath('/terms')} style={{ color: '#94a3b8', textDecoration: 'none' }}>{t('common:footer.terms')}</Link>
+              <Link to={lPath('/refund-policy')} style={{ color: '#94a3b8', textDecoration: 'none' }}>{t('common:footer.refund')}</Link>
+              <Link to={lPath('/contact')} style={{ color: '#94a3b8', textDecoration: 'none' }}>{t('common:footer.contact')}</Link>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem' }}>
               <a href="https://x.com/Roushan71262" target="_blank" rel="noopener noreferrer" style={socialIconStyle}><Twitter size={15} /></a>

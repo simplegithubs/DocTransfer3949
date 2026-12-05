@@ -1,0 +1,76 @@
+{
+  "seo": {
+    "title": "Institutional Pricing Plans - Pro, Business & Virtual Data Room | DocTransfer",
+    "description": "Transparent, institutional pricing for secure document sharing and Virtual Data Rooms. Start free ($0), or upgrade to Pro, Business, or Enterprise VDR."
+  },
+  "header": {
+    "badge": "Institutional Document Security & Virtual Data Rooms",
+    "titlePrefix": "Transparent Pricing for Every",
+    "titleHighlight": "Transaction Size",
+    "subtitle": "Deploy bank-grade digital rights management, Click-Through NDA gates, and Virtual Data Rooms across Dubai, Europe, US, and Asia."
+  },
+  "billing": {
+    "monthly": "Billed monthly • Cancel anytime",
+    "perMonth": "/ month",
+    "freeSub": "$0 / No credit card required",
+    "freeLabel": "Free",
+    "oneTimeLabel": "One-Time Investment",
+    "oneTimeSub": "90-Day Full Access • No Auto-Renewal",
+    "currencyLabel": "Currency:",
+    "currentPlan": "Current Plan ✓"
+  },
+  "plans": {
+    "free": {
+      "name": "Free Forever",
+      "desc": "Essential secure document sharing and tracking for solo brokers and founders.",
+      "cta": "Get Started Free",
+      "includedLabel": "What's included"
+    },
+    "pro": {
+      "name": "Pro Plan",
+      "badge": "🔥 MOST POPULAR",
+      "desc": "Advanced DRM, sector presets, and click-through NDA gates for active dealmakers.",
+      "cta": "Upgrade to Pro",
+      "includedLabel": "Everything in Free, plus"
+    },
+    "business": {
+      "name": "Business & Agency",
+      "badge": "🏢 BEST FOR AGENTS",
+      "desc": "Complete white-labeling, territory geo-fencing, and live investor telemetry for teams.",
+      "cta": "Upgrade to Business",
+      "includedLabel": "Everything in Pro, plus"
+    },
+    "dataroom": {
+      "name": "VDR Enterprise",
+      "badge": "💼 INSTITUTIONAL M&A",
+      "desc": "Institutional Virtual Data Room for cross-border M&A, private equity, and sovereign funds.",
+      "cta": "Deploy Virtual Data Room",
+      "includedLabel": "Everything in Business, plus"
+    },
+    "singleDeal": {
+      "badge": "TRANSACTIONAL / ONE-TIME PASS",
+      "name": "Need an Institutional VDR for Just 1 Transaction?",
+      "desc": "Designed for high-ticket property sales, mid-market M&A, and corporate asset deals. No recurring monthly subscription—get 90 full days of enterprise Virtual Data Room power, multi-party Chinese walls, strict DRM print lockout, and compliance ZIP archive for a single transaction.",
+      "cta": "Get 90-Day Deal Pass"
+    }
+  },
+  "matrix": {
+    "badge": "Full Technical Capabilities",
+    "title": "Detailed Plan Comparison",
+    "subtitle": "Compare all security, DRM, diligence, and compliance parameters side by side.",
+    "featureCol": "Feature"
+  },
+  "faqTitle": "Frequently Asked Questions",
+  "trustTitle": "Institutional Security & Compliance Guaranteed",
+  "checkout": {
+    "title": "Complete Your Subscription",
+    "subtitle": "You are subscribing to {{plan}}. Powered by secure 3D-Secure card and UPI processing.",
+    "launching": "Launching Secure Checkout...",
+    "paySecurely": "Pay Securely — {{amount}}",
+    "agreePrefix": "By clicking Pay, you agree to our",
+    "termsLink": "Terms of Service",
+    "privacyLink": "Privacy Policy",
+    "refundPrefix": "All enterprise subscriptions are subject to our",
+    "refundLink": "No-Refund Policy"
+  }
+}

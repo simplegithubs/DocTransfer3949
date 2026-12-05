@@ -1,0 +1,52 @@
+{
+  "gates": {
+    "passwordTitle": "Document Protégé par Mot de Passe",
+    "passwordPrompt": "Saisissez le mot de passe fourni par l'expéditeur.",
+    "emailTitle": "Vérification Email Requise",
+    "emailPrompt": "Saisissez votre adresse email professionnelle pour déverrouiller ce document confidentiel.",
+    "phoneTitle": "Vérification Mobile Requise",
+    "phonePrompt": "Ce document est confidentiel. Veuillez vérifier votre numéro de mobile pour y accéder.",
+    "phoneLabel": "Numéro de Mobile",
+    "phoneSendOtp": "Envoyer le Code OTP",
+    "phoneEnterOtp": "Saisissez le code à 6 chiffres envoyé au {{code}} {{phone}}",
+    "phoneVerifyBtn": "Vérifier et Accéder au Document",
+    "phoneChange": "Changer de Numéro",
+    "phoneWatermarkNote": "Votre numéro de téléphone sera intégré dynamiquement comme filigrane sécurisé sur ce document.",
+    "ndaTitle": "Accord de Confidentialité Mutuel (NDA)",
+    "ndaConfirmIntro": "Vous devez consulter et accepter les clauses de confidentialité ci-dessous avant d'accéder à",
+    "ndaCheckbox": "Je confirme être une partie autorisée et j'accepte d'être légalement lié par cet Accord de Confidentialité (NDA).",
+    "ndaAccept": "J'accepte et j'ouvre le document",
+    "unlock": "Déverrouiller le Document"
+  },
+  "toolbar": {
+    "securedBy": "Sécurisé par DocTransfer",
+    "poweredBy": "Propulsé par DocTransfer",
+    "watermarking": "Filigrane...",
+    "downloading": "Téléchargement...",
+    "download": "Télécharger",
+    "share": "Partager",
+    "contactBroker": "Contacter le Conseiller",
+    "downloadProtected": "Télécharger la Copie Filigranée",
+    "downloadsDisabled": "Téléchargements désactivés par l'expéditeur",
+    "pageOf": "Page {{current}} sur {{total}}"
+  },
+  "viralBadge": {
+    "pillPrefix": "Protégé par",
+    "pillCta": "Suivi Gratuit →",
+    "popoverTitle": "Data Room DocTransfer",
+    "popoverBody": "Ce document est protégé par chiffrement client Zero-Knowledge AES-256 et suivi de lecture en direct.",
+    "feat1": "Analyse d'attention page par page",
+    "feat2": "Filigrane dynamique par destinataire",
+    "feat3": "Révocation des sessions à distance",
+    "cta": "Créer votre Data Room Gratuite (0 €)"
+  },
+  "esign": {
+    "loading": "Chargement du document...",
+    "unableAccess": "Impossible d'accéder au document",
+    "signedSuccess": "Document Signé avec Succès",
+    "signingAs": "Signature en tant que {{name}}",
+    "finishSigning": "Terminer la Signature",
+    "sendFreeDocs": "Envoyer 3 Documents Gratuits",
+    "learnMore": "En savoir plus sur DocTransfer"
+  }
+}
