@@ -21,7 +21,7 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DOCTRANSFER"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-DOCTRANSFER', { page_path: window.location.pathname });
   </script>
@@ -36,9 +36,8 @@
   <link rel="dns-prefetch" href="https://checkout.razorpay.com" />
 
 
-  <!-- High-Priority Preloads for Instant Hero Video & Poster -->
+  <!-- High-Priority Preload for Instant Hero Poster -->
   <link rel="preload" as="image" href="/videos/hero-1-poster.webp" fetchpriority="high" />
-  <link rel="preload" as="video" href="/videos/hero-1-pitching.mp4" type="video/mp4" fetchpriority="high" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />

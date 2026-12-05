@@ -1,58 +1,59 @@
-import React, { useEffect } from 'react'
+import React, { Suspense, lazy, useEffect } from 'react'
 import { Routes, Route, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { normalizeLanguage, type SupportedLanguage } from './utils/formatLocaleDate'
 import LandingPage from './LandingPage'
-import Pricing from './Pricing'
-import Checkout from './Checkout'
-import PaymentSuccess from './PaymentSuccess'
-import Dashboard from './Dashboard'
-import DataRoom from './DataRoom'
-import DocumentSharing from './DocumentSharing'
-import SettingsPage from './pages/SettingsPage'
-import ViewDocument from './ViewDocument'
-import SignDocument from './SignDocument'
 import ProtectedRoute from './components/ProtectedRoute'
-import TemplateRouteWrapper from './pages/TemplateRouteWrapper'
-import SEOCategoryPage from './pages/SEOCategoryPage'
-import ComparisonsDirectory from './pages/ComparisonsDirectory'
-import AlternativesDirectory from './pages/AlternativesDirectory'
-import SEOHubDirectory from './pages/SEOHubDirectory'
-import BlogDirectory from './pages/BlogDirectory'
-import BlogPostDetail from './pages/BlogPostDetail'
-import ResearchHub from './pages/ResearchHub'
-import ResearchDetail from './pages/ResearchDetail'
-import ToolsHub from './pages/tools/ToolsHub'
-import PitchDeckAnalyzer from './pages/tools/PitchDeckAnalyzer'
-import NDAGenerator from './pages/tools/NDAGenerator'
-import RentAgreementGenerator from './pages/tools/RentAgreementGenerator'
-import StampDutyCalculator from './pages/tools/StampDutyCalculator'
-import RERACarpetAreaCalculator from './pages/tools/RERACarpetAreaCalculator'
-import VDRCostCalculator from './pages/tools/VDRCostCalculator'
-import PDFWatermarkTool from './pages/tools/PDFWatermarkTool'
-import ESignComplianceChecker from './pages/tools/ESignComplianceChecker'
-import DueDiligenceScorecard from './pages/tools/DueDiligenceScorecard'
-import PDFEncryptionTool from './pages/tools/PDFEncryptionTool'
-import ReadingTimeEstimator from './pages/tools/ReadingTimeEstimator'
-import IntegrationsHub from './pages/IntegrationsHub'
-import IntegrationDetail from './pages/IntegrationDetail'
-import GlossaryHub from './pages/GlossaryHub'
-import GlossaryDetail from './pages/GlossaryDetail'
-import SolutionsHub from './pages/SolutionsHub'
-import SolutionDetail from './pages/SolutionDetail'
-import ConquestHub from './pages/ConquestHub'
-import ConquestDetail from './pages/ConquestDetail'
-import TemplatesHub from './pages/TemplatesHub'
-import PressAndBadges from './pages/PressAndBadges'
-import SecurityPage from './pages/SecurityPage'
-import TransparencyPage from './pages/TransparencyPage'
-import PrivacyPolicy from './pages/PrivacyPolicy'
-import TermsOfService from './pages/TermsOfService'
-import RefundPolicy from './pages/RefundPolicy'
-import ContactPage from './pages/ContactPage'
-import NotFound from './pages/NotFound'
-import RealEstateClosingRoom from './components/closing-rooms/RealEstateClosingRoom'
 import AnalyticsTracker from './components/AnalyticsTracker'
+
+const Pricing = lazy(() => import('./Pricing'))
+const Checkout = lazy(() => import('./Checkout'))
+const PaymentSuccess = lazy(() => import('./PaymentSuccess'))
+const Dashboard = lazy(() => import('./Dashboard'))
+const DataRoom = lazy(() => import('./DataRoom'))
+const DocumentSharing = lazy(() => import('./DocumentSharing'))
+const SettingsPage = lazy(() => import('./pages/SettingsPage'))
+const ViewDocument = lazy(() => import('./ViewDocument'))
+const SignDocument = lazy(() => import('./SignDocument'))
+const TemplateRouteWrapper = lazy(() => import('./pages/TemplateRouteWrapper'))
+const SEOCategoryPage = lazy(() => import('./pages/SEOCategoryPage'))
+const ComparisonsDirectory = lazy(() => import('./pages/ComparisonsDirectory'))
+const AlternativesDirectory = lazy(() => import('./pages/AlternativesDirectory'))
+const SEOHubDirectory = lazy(() => import('./pages/SEOHubDirectory'))
+const BlogDirectory = lazy(() => import('./pages/BlogDirectory'))
+const BlogPostDetail = lazy(() => import('./pages/BlogPostDetail'))
+const ResearchHub = lazy(() => import('./pages/ResearchHub'))
+const ResearchDetail = lazy(() => import('./pages/ResearchDetail'))
+const ToolsHub = lazy(() => import('./pages/tools/ToolsHub'))
+const PitchDeckAnalyzer = lazy(() => import('./pages/tools/PitchDeckAnalyzer'))
+const NDAGenerator = lazy(() => import('./pages/tools/NDAGenerator'))
+const RentAgreementGenerator = lazy(() => import('./pages/tools/RentAgreementGenerator'))
+const StampDutyCalculator = lazy(() => import('./pages/tools/StampDutyCalculator'))
+const RERACarpetAreaCalculator = lazy(() => import('./pages/tools/RERACarpetAreaCalculator'))
+const VDRCostCalculator = lazy(() => import('./pages/tools/VDRCostCalculator'))
+const PDFWatermarkTool = lazy(() => import('./pages/tools/PDFWatermarkTool'))
+const ESignComplianceChecker = lazy(() => import('./pages/tools/ESignComplianceChecker'))
+const DueDiligenceScorecard = lazy(() => import('./pages/tools/DueDiligenceScorecard'))
+const PDFEncryptionTool = lazy(() => import('./pages/tools/PDFEncryptionTool'))
+const ReadingTimeEstimator = lazy(() => import('./pages/tools/ReadingTimeEstimator'))
+const IntegrationsHub = lazy(() => import('./pages/IntegrationsHub'))
+const IntegrationDetail = lazy(() => import('./pages/IntegrationDetail'))
+const GlossaryHub = lazy(() => import('./pages/GlossaryHub'))
+const GlossaryDetail = lazy(() => import('./pages/GlossaryDetail'))
+const SolutionsHub = lazy(() => import('./pages/SolutionsHub'))
+const SolutionDetail = lazy(() => import('./pages/SolutionDetail'))
+const ConquestHub = lazy(() => import('./pages/ConquestHub'))
+const ConquestDetail = lazy(() => import('./pages/ConquestDetail'))
+const TemplatesHub = lazy(() => import('./pages/TemplatesHub'))
+const PressAndBadges = lazy(() => import('./pages/PressAndBadges'))
+const SecurityPage = lazy(() => import('./pages/SecurityPage'))
+const TransparencyPage = lazy(() => import('./pages/TransparencyPage'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+const TermsOfService = lazy(() => import('./pages/TermsOfService'))
+const RefundPolicy = lazy(() => import('./pages/RefundPolicy'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const RealEstateClosingRoom = lazy(() => import('./components/closing-rooms/RealEstateClosingRoom'))
 
 const LocaleLayout: React.FC<{ lang: SupportedLanguage }> = ({ lang }) => {
   const { i18n } = useTranslation();
@@ -191,51 +192,53 @@ function App() {
   return (
     <>
       <AnalyticsTracker />
-      <Routes>
-      {renderPublicRoutes('en')}
-      {renderPublicRoutes('es')}
-      {renderPublicRoutes('de')}
-      {renderPublicRoutes('fr')}
+      <Suspense fallback={<div style={{ minHeight: '100vh', background: '#070a14' }} />}>
+        <Routes>
+          {renderPublicRoutes('en')}
+          {renderPublicRoutes('es')}
+          {renderPublicRoutes('de')}
+          {renderPublicRoutes('fr')}
 
-      <Route path="/checkout" element={<Checkout />} />
+          <Route path="/checkout" element={<Checkout />} />
 
-      {/* Public Viewer & E-Sign Routes */}
-      <Route path="/view/:shareLink" element={<ViewDocument />} />
-      <Route path="/sign/:signingLink" element={<SignDocument />} />
+          {/* Public Viewer & E-Sign Routes */}
+          <Route path="/view/:shareLink" element={<ViewDocument />} />
+          <Route path="/sign/:signingLink" element={<SignDocument />} />
 
-      {/* Application Routes */}
-      <Route
-        path="/dashboard"
-        element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/dataroom"
-        element={
-          <ProtectedRoute>
-            <DataRoom />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/document-sharing"
-        element={
-          <ProtectedRoute>
-            <DocumentSharing />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/settings"
-        element={<SettingsPage />}
-      />
+          {/* Application Routes */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dataroom"
+            element={
+              <ProtectedRoute>
+                <DataRoom />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/document-sharing"
+            element={
+              <ProtectedRoute>
+                <DocumentSharing />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={<SettingsPage />}
+          />
 
-      {/* Catch-all 404 */}
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+          {/* Catch-all 404 */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </>
   )
 }

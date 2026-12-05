@@ -933,6 +933,96 @@ function optimizeDescriptionForCTR(rawDesc, category, slug) {
   return desc;
 }
 
+function buildHeroFirstPaintShell(lang, route, seoBodyHtml) {
+  const heroCopyByLang = {
+    en: {
+      eyebrowCompliance: 'EU GDPR · DIFC · UAE PDPL',
+      title: 'The Premier Deal Room for Sharing, Tracking & Protecting Confidential Files.',
+      subtitle: 'Distribute M&A dossiers, pitch decks, and luxury real estate offerings with dynamic recipient watermarking, page-by-page dwell telemetry, and instant 1-click remote revocation.',
+      primaryCta: 'Create a Deal Room — Free ($0 / No Card)',
+      secondaryCta: 'Explore Pricing',
+      pricingHref: '/pricing',
+      metrics: ['Deal Volume Protected', 'Active Jurisdictions', 'Zero Leaks Recorded', 'No Card Required'],
+      navPricing: 'Pricing',
+      navStart: 'Get Started Free',
+    },
+    es: {
+      eyebrowCompliance: 'UE RGPD · DIFC · EAU PDPL',
+      title: 'La Sala de Datos Líder para Compartir, Rastrear y Proteger Archivos Confidenciales.',
+      subtitle: 'Distribuye dossiers M&A, pitch decks y activos inmobiliarios de lujo con marca de agua dinámica, analítica de lectura por página y revocación remota en 1 clic.',
+      primaryCta: 'Crear Sala de Datos — Gratis ($0 / Sin Tarjeta)',
+      secondaryCta: 'Ver Tarifas',
+      pricingHref: '/es/pricing',
+      metrics: ['Volumen Protegido', 'Jurisdicciones Activas', 'Cero Filtraciones', 'Sin Tarjeta Necesaria'],
+      navPricing: 'Tarifas',
+      navStart: 'Empezar Gratis',
+    },
+    de: {
+      eyebrowCompliance: 'EU DSGVO · DIFC · VAE PDPL',
+      title: 'Der führende Datenraum zum Teilen, Verfolgen & Schützen vertraulicher Dateien.',
+      subtitle: 'Verteilen Sie M&A-Dossiers, Pitch Decks und Immobilien-Exposés mit dynamischen Empfänger-Wasserzeichen, Seitenanalysen und sofortigem 1-Klick-Widerruf.',
+      primaryCta: 'Datenraum erstellen — Kostenlos (€0)',
+      secondaryCta: 'Preise ansehen',
+      pricingHref: '/de/pricing',
+      metrics: ['Geschütztes Deal-Volumen', 'Aktive Rechtsräume', 'Null Datenlecks', 'Keine Karte nötig'],
+      navPricing: 'Preise',
+      navStart: 'Kostenlos starten',
+    },
+    fr: {
+      eyebrowCompliance: 'UE RGPD · DIFC · EAU PDPL',
+      title: 'La Data Room de Référence pour Partager, Suivre et Protéger vos Dossiers Confidentiels.',
+      subtitle: 'Diffusez vos dossiers M&A, pitch decks et actifs immobiliers de prestige avec filigrane dynamique, suivi page par page et révocation instantanée en 1 clic.',
+      primaryCta: 'Créer une Data Room — Gratuit (0 €)',
+      secondaryCta: 'Voir les Tarifs',
+      pricingHref: '/fr/pricing',
+      metrics: ['Volume Sécurisé', 'Juridictions Actives', 'Zéro Fuite Signalée', 'Sans Carte Bancaire'],
+      navPricing: 'Tarifs',
+      navStart: 'Commencer',
+    },
+  };
+
+  const c = heroCopyByLang[lang] || heroCopyByLang.en;
+
+  return `<div id="app-hero-shell" style="min-height:100vh;background-color:#070a14;background-image:linear-gradient(135deg,rgba(7,10,20,0.9) 0%,rgba(15,23,42,0.74) 55%,rgba(7,10,20,0.94) 100%),url('/videos/hero-1-poster.webp');background-size:cover;background-position:center;color:#f8fafc;font-family:'Plus Jakarta Sans',system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">
+    <header style="height:68px;border-bottom:1px solid rgba(255,255,255,0.08);background:rgba(7,10,20,0.72);backdrop-filter:blur(12px);display:flex;align-items:center;">
+      <div style="width:100%;max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
+        <a href="${lang === 'en' ? '/' : `/${lang}`}" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#ffffff;font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;">
+          <span style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#4f46e5);display:inline-flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:800;">DT</span>
+          <span>DocTransfer</span>
+        </a>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="${c.pricingHref}" style="color:#cbd5e1;text-decoration:none;font-size:0.9rem;font-weight:600;">${escapeHtml(c.navPricing)}</a>
+          <a href="/dataroom" style="background:#ffffff;color:#0f172a;text-decoration:none;padding:8px 16px;border-radius:10px;font-size:0.86rem;font-weight:700;">${escapeHtml(c.navStart)}</a>
+        </div>
+      </div>
+    </header>
+    <main style="max-width:1200px;margin:0 auto;padding:56px 24px 64px;">
+      <div style="max-width:740px;">
+        <div style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(15,23,42,0.75);border:1px solid rgba(255,255,255,0.18);padding:6px 14px;border-radius:999px;font-size:0.8rem;font-weight:600;margin-bottom:20px;">
+          <span style="color:#10b981;">● ISO 27001 &amp; SOC 2</span>
+          <span style="opacity:0.35;">·</span>
+          <span>Zero-Knowledge AES-256</span>
+          <span style="opacity:0.35;">·</span>
+          <span style="color:#38bdf8;">${escapeHtml(c.eyebrowCompliance)}</span>
+        </div>
+        <h1 style="margin:0 0 18px;font-size:clamp(2rem,4vw,3.3rem);line-height:1.12;font-weight:800;letter-spacing:-0.03em;color:#ffffff;">${escapeHtml(c.title)}</h1>
+        <p style="margin:0 0 28px;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.6;color:rgba(255,255,255,0.88);max-width:680px;">${escapeHtml(c.subtitle)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;">
+          <a href="/dataroom" style="display:inline-flex;align-items:center;gap:8px;background:#ffffff;color:#0f172a;text-decoration:none;padding:13px 22px;border-radius:12px;font-weight:700;font-size:0.95rem;">${escapeHtml(c.primaryCta)} →</a>
+          <a href="${c.pricingHref}" style="display:inline-flex;align-items:center;background:rgba(255,255,255,0.1);color:#ffffff;border:1px solid rgba(255,255,255,0.22);text-decoration:none;padding:13px 20px;border-radius:12px;font-weight:600;font-size:0.95rem;">${escapeHtml(c.secondaryCta)}</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;padding:16px 20px;background:rgba(15,23,42,0.72);border:1px solid rgba(255,255,255,0.12);border-radius:16px;max-width:660px;">
+          <div><div style="font-size:1.25rem;font-weight:800;color:#ffffff;">$2.4B+</div><div style="font-size:0.68rem;color:#94a3b8;font-weight:600;text-transform:uppercase;">${escapeHtml(c.metrics[0])}</div></div>
+          <div><div style="font-size:1.25rem;font-weight:800;color:#38bdf8;">140+</div><div style="font-size:0.68rem;color:#94a3b8;font-weight:600;text-transform:uppercase;">${escapeHtml(c.metrics[1])}</div></div>
+          <div><div style="font-size:1.25rem;font-weight:800;color:#10b981;">100%</div><div style="font-size:0.68rem;color:#94a3b8;font-weight:600;text-transform:uppercase;">${escapeHtml(c.metrics[2])}</div></div>
+          <div><div style="font-size:1.25rem;font-weight:800;color:#a855f7;">$0 Core</div><div style="font-size:0.68rem;color:#94a3b8;font-weight:600;text-transform:uppercase;">${escapeHtml(c.metrics[3])}</div></div>
+        </div>
+      </div>
+    </main>
+    ${seoBodyHtml ? `<style>#app-hero-shell section a{color:#93c5fd;text-decoration:none;}#app-hero-shell section h1,#app-hero-shell section h2{color:#e2e8f0;font-size:1.1rem;margin:1.25rem 0 0.5rem;}</style><section style="max-width:1200px;margin:0 auto;padding:0 24px 48px;color:#94a3b8;font-size:0.9rem;line-height:1.6;">${seoBodyHtml}</section>` : ''}
+  </div>`;
+}
+
 // ============================================================
 // 4. Generate static HTML files for each route
 // ============================================================
@@ -1061,14 +1151,15 @@ function generateStaticHTML(template, route) {
     html = html.replace('</head>', `  ${structuredDataHtml}\n</head>`);
   }
 
-  // CRITICAL FIX: For the SPA shell (routePath === '/'), do NOT inject unstyled text into #root.
-  // The file dist/index.html serves as the fallback for all dynamic client-side routes (/dataroom, /dashboard, etc.).
-  // For dynamic routes, provide a sleek dark-themed loading skeleton so users never see unstyled text.
-  // For programmatic SEO pages (routePath !== '/'), inject rich semantic content with clean modern styling for Googlebot.
-  if (routePath === '/') {
+  // Instant zero-JS Hero First-Paint shell for landing roots (/, /es, /de, /fr)
+  // Eliminates multi-second "Loading DocTransfer..." spinner while keeping semantic SEO links below the fold.
+  const isLandingRoot = routePath === '/' || routePath === '/es' || routePath === '/de' || routePath === '/fr';
+  if (isLandingRoot) {
+    const shellSeoHtml = routePath === '/' ? '' : seoBodyHtml;
+    const heroShell = buildHeroFirstPaintShell(routeLang, route, shellSeoHtml);
     html = html.replace(
       /<div id="root">[\s\S]*?<\/div>(?:\s*<noscript>[\s\S]*?<\/noscript>)?/,
-      `<div id="root"><div id="app-loading-shell" style="min-height:100vh;background:#090d16;display:flex;align-items:center;justify-content:center;color:#64748b;font-family:system-ui,-apple-system,sans-serif;"><div style="text-align:center"><div style="width:40px;height:40px;border:3px solid #1e293b;border-top-color:#6366f1;border-radius:50%;animation:dt-spin 0.8s linear infinite;margin:0 auto 16px"></div><p style="font-size:14px;letter-spacing:0.05em;color:#94a3b8;font-weight:500">Loading DocTransfer...</p></div></div></div><style>@keyframes dt-spin{to{transform:rotate(360deg)}}</style>\n  <noscript><p style="color:#fff;text-align:center;padding:2rem">DocTransfer requires JavaScript for full interactivity. <a href="https://www.doctransfer.app" style="color:#818cf8">Explore DocTransfer Deal Rooms</a></p></noscript>`
+      `<div id="root">${heroShell}</div>\n  <noscript><p style="color:#fff;text-align:center;padding:2rem">DocTransfer requires JavaScript for full interactivity. <a href="https://www.doctransfer.app" style="color:#818cf8">Explore DocTransfer Deal Rooms</a></p></noscript>`
     );
   } else {
     html = html.replace(
