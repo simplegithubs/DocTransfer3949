@@ -70,7 +70,7 @@
     "agreePrefix": "By clicking Pay, you agree to our",
     "termsLink": "Terms of Service",
     "privacyLink": "Privacy Policy",
-    "refundPrefix": "All enterprise subscriptions are subject to our",
-    "refundLink": "No-Refund Policy"
+    "refundPrefix": "All paid subscriptions include a 14-day window under our",
+    "refundLink": "Refund & Cancellation Policy"
   }
 }

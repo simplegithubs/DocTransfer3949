@@ -126,11 +126,12 @@ DocTransfer uses Supabase for database tables, Row Level Security (RLS) policies
 | `VITE_SUPABASE_ANON_KEY` | **Yes** | Supabase anonymous / public API key |
 | `VITE_GOOGLE_CLIENT_ID` | Optional | Google OAuth client ID for Google Drive file picker |
 | `VITE_GOOGLE_API_KEY` | Optional | Google Cloud API key with Drive API enabled |
-| `VITE_RAZORPAY_KEY_ID` | **Yes** | Razorpay Key ID (e.g. `rzp_live_...` or `rzp_test_...`) |
-| `VITE_RAZORPAY_PRO_PLAN_ID` | **Yes** | Razorpay Pro subscription plan ID |
-| `VITE_RAZORPAY_BUSINESS_PLAN_ID` | **Yes** | Razorpay Business subscription plan ID |
-| `VITE_RAZORPAY_DATAROOM_PLAN_ID` | **Yes** | Razorpay Virtual Data Room subscription plan ID |
-| `RAZORPAY_KEY_SECRET` | **Yes (Backend)** | Razorpay Secret Key (set in Supabase Secrets for signature verification) |
+| `VITE_PADDLE_CLIENT_TOKEN` | **Yes** | Paddle client-side token (`live_...` or `test_...`) |
+| `VITE_PADDLE_PRO_PRICE_ID` | **Yes** | Paddle Pro Dealmaker subscription price ID (`pri_...`) |
+| `VITE_PADDLE_BUSINESS_PRICE_ID` | **Yes** | Paddle Business & Agency subscription price ID (`pri_...`) |
+| `VITE_PADDLE_DATAROOM_PRICE_ID` | **Yes** | Paddle Virtual Data Room Enterprise price ID (`pri_...`) |
+| `VITE_PADDLE_SINGLE_DEAL_PRICE_ID` | **Yes** | Paddle 90-Day Single-Deal VDR Pass price ID (`pri_...`) |
+| `PADDLE_WEBHOOK_SECRET` | **Yes (Backend)** | Paddle webhook secret (`pdl_ntfset_...`, set in Supabase Edge Function secrets for `paddle-webhook`) |
 
 ---
 

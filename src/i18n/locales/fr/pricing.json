@@ -70,7 +70,7 @@
     "agreePrefix": "En cliquant sur Payer, vous acceptez nos",
     "termsLink": "Conditions d'Utilisation",
     "privacyLink": "Politique de Confidentialité",
-    "refundPrefix": "Tout abonnement est soumis à notre",
-    "refundLink": "Politique de Non-Remboursement"
+    "refundPrefix": "Tout abonnement payant bénéficie d'un délai de 14 jours selon notre",
+    "refundLink": "Politique de Remboursement"
   }
 }

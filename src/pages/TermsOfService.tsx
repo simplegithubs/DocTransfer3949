@@ -29,9 +29,9 @@ const TermsOfService: React.FC = () => {
       fontFamily: 'system-ui, -apple-system, sans-serif'
     }}>
       <SEO
-        title="Terms of Service — Global Legal Terms, Neutral Arbitration & No-Refund Policy | DocTransfer"
-        description="Review the terms, subscription billing, international arbitration framework, and legal standards governing DocTransfer virtual data rooms and document tracking."
-        keywords="DocTransfer terms of service, international arbitration, SaaS agreement, GDPR compliance, eIDAS, UAE e-commerce law, no refund policy"
+        title="Terms of Service — Global Legal Terms, Neutral Arbitration & Billing | DocTransfer"
+        description="Review the terms, Paddle Merchant of Record subscription billing, 14-day refund terms, international arbitration framework, and legal standards governing DocTransfer."
+        keywords="DocTransfer terms of service, international arbitration, SaaS agreement, GDPR compliance, eIDAS, UAE e-commerce law, Paddle billing"
         url="https://www.doctransfer.app/terms"
       />
 
@@ -101,7 +101,7 @@ const TermsOfService: React.FC = () => {
             Terms of Service
           </h1>
           <p style={{ color: '#94a3b8', fontSize: '1.05rem', lineHeight: '1.6', maxWidth: '650px', margin: '0 auto' }}>
-            Last Updated: February 2026 • Effective Date: January 1, 2026
+            Last Updated: December 2026 • Effective Date: December 1, 2026
           </p>
         </div>
       </section>
@@ -131,7 +131,7 @@ const TermsOfService: React.FC = () => {
               <FileText size={18} /> Essential Terms Summary
             </div>
             <p style={{ margin: 0, fontSize: '0.92rem', color: '#cbd5e1', lineHeight: '1.65' }}>
-              These Terms constitute a legally binding agreement between you and DocTransfer Inc. We provide secure document link sharing, virtual deal rooms, and viewer analytics. Please note that paid subscriptions (<strong>Pro Plan</strong> and <strong>Business Plan</strong>) are subject to a strict <strong>No-Refund / No Money Back Policy</strong>, as all prospective subscribers may test core capabilities on our permanent Free tier before subscribing.
+              These Terms constitute a legally binding agreement between you and DocTransfer. We provide secure document link sharing, virtual deal rooms, and viewer analytics. Our order process is conducted by our online reseller <strong>Paddle.com</strong>, who acts as Merchant of Record for all paid subscriptions and one-time passes, with a 14-day initial refund policy detailed in our <Link to="/refund-policy" style={{ color: '#818cf8' }}>Refund Policy</Link>.
             </p>
           </div>
 
@@ -139,49 +139,55 @@ const TermsOfService: React.FC = () => {
             1. Acceptance of Terms & Eligibility
           </h2>
           <p>
-            By creating an account, accessing, browsing, or utilizing the services provided by DocTransfer Inc. ("DocTransfer", "we", "us", or "our"), you agree to be bound by these Terms of Service and our related policies. If you are entering into these terms on behalf of a company, partnership, or legal entity, you represent and warrant that you possess lawful authority to bind that entity to these Terms. If you do not agree with any part of these Terms, you must immediately discontinue use of the platform.
+            By creating an account, accessing, browsing, or utilizing the services provided by DocTransfer ("DocTransfer", "we", "us", or "our"), you agree to be bound by these Terms of Service and our related policies. If you are entering into these terms on behalf of a company, partnership, or legal entity, you represent and warrant that you possess lawful authority to bind that entity to these Terms. If you do not agree with any part of these Terms, you must immediately discontinue use of the platform.
           </p>
 
           <h2 style={{ color: 'white', fontSize: '1.35rem', marginTop: '2.5rem', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.5rem' }}>
             2. Service Description & Subscription Plans
           </h2>
           <p>
-            DocTransfer provides enterprise document link sharing, virtual deal rooms, dynamic anti-leak watermarking, page-by-page dwell tracking, and access security controls. The service is available across three primary tiers:
+            DocTransfer provides enterprise document link sharing, virtual deal rooms, dynamic anti-leak watermarking, page-by-page dwell tracking, and access security controls. The service is available across five tiers:
           </p>
           <ul style={{ paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <li>
-              <strong>Free Plan ($0/month):</strong> Includes 10 file link shares per month, 10 documents, 5MB file size limit per document, <strong>PDF format only</strong>, single-file per share link, unlimited visitors, page-by-page dwell tracking, 1-click WhatsApp sharing, and password protection. Advanced features (Audit trail, analytics dashboard, image/video support, and multi-file bundle links) are locked.
+              <strong>Free Plan ($0/month):</strong> Includes 10 file link shares per month, 10 documents, 5MB file size limit per document, <strong>PDF format only</strong>, single-file per share link, unlimited visitors, page-by-page dwell tracking, 1-click WhatsApp sharing, and password protection.
             </li>
             <li>
-              <strong>Pro Plan ($25/month or $18/month annual):</strong> Includes 100 file link shares per month, 100 documents, 20MB file size limit per document, multi-file bundle sharing, support for <strong>PDF, images, and videos</strong>, full audit trails, analytics dashboard, and dynamic recipient watermarking.
+              <strong>Pro Dealmaker Plan ($29/month):</strong> Includes 100 file link shares per month, 50MB max file size (PDF, pitch decks, images &amp; video), Strict DRM controls, Pre-Flight Click-Through NDA Gate, custom vanity slugs, page-by-page dwell heatmaps, and dynamic recipient watermarking.
             </li>
             <li>
-              <strong>Business Plan ($59/month or $41/month annual):</strong> Includes 1,000 file link shares per month, 1,000 documents, 100MB file size limit per document, all Pro features unlocked, dedicated deal rooms, team collaboration features, and priority support.
+              <strong>Business &amp; Agency Suite ($79/month):</strong> Includes 1,000 file link shares per month, 250MB uploads, 5 team seats, white-label CNAME domains, verified broker license seals, territory geo-fencing, and global B2B tax invoicing.
+            </li>
+            <li>
+              <strong>Virtual Data Room (VDR) Enterprise ($199/month):</strong> Unlimited Deal Rooms, 2GB file uploads, 15 team seats + unlimited diligence guests, Zero-Knowledge AES-256 Vault Mode, isolated bidder Chinese walls, Q&amp;A workflow, and Bates ZIP archive exports.
+            </li>
+            <li>
+              <strong>90-Day Single-Deal VDR Pass ($299 one-time):</strong> Complete Virtual Data Room access for 1 deal for 90 days with one-time payment and zero recurring auto-renewal.
             </li>
           </ul>
 
           <h2 style={{ color: 'white', fontSize: '1.35rem', marginTop: '2.5rem', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.5rem' }}>
-            3. Subscription Fees, Multi-Currency Billing & Strict No-Refund Policy
+            3. Merchant of Record, Multi-Currency Billing &amp; 14-Day Refund Policy
           </h2>
           <div style={{
-            background: 'rgba(239, 68, 68, 0.08)',
-            border: '1px solid rgba(248, 113, 113, 0.25)',
+            background: 'rgba(59, 130, 246, 0.08)',
+            border: '1px solid rgba(96, 165, 250, 0.25)',
             borderRadius: '12px',
             padding: '1.25rem',
             marginBottom: '1rem'
           }}>
-            <strong style={{ color: '#f87171', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
-              <Ban size={16} /> Strict No Money-Back / No-Refund Policy
+            <strong style={{ color: '#60a5fa', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.4rem' }}>
+              <CheckCircle2 size={16} /> Paddle.com Merchant of Record &amp; 14-Day Refund Guarantee
             </strong>
-            <p style={{ margin: 0, fontSize: '0.92rem', color: '#fee2e2', lineHeight: '1.6' }}>
-              All fees and charges paid for DocTransfer Pro and Business subscriptions are <strong>100% non-refundable</strong>. Because DocTransfer provides a permanent Free plan that enables prospective subscribers to thoroughly test document sharing, WhatsApp integration, and viewer tracking without entering credit card details, <strong>we do not offer money-back guarantees, trial refund periods, or prorated refunds</strong> for mid-cycle cancellations or unused allowances.
+            <p style={{ margin: 0, fontSize: '0.92rem', color: '#e2e8f0', lineHeight: '1.6' }}>
+              Our order process is conducted by our online reseller <strong>Paddle.com</strong>. Paddle.com is the Merchant of Record for all our orders, provides customer billing inquiries, and handles returns and refunds. All new paid purchases are covered by a <strong>14-day refund window</strong> under our <Link to="/refund-policy" style={{ color: '#93c5fd' }}>Refund &amp; Cancellation Policy</Link> and Paddle’s Buyer Terms.
             </p>
           </div>
           <ul style={{ paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <li><strong>Recurring Billing:</strong> Paid subscriptions automatically renew on a recurring monthly or annual basis unless cancelled at least 24 hours prior to the next renewal billing date.</li>
-            <li><strong>Cancellation:</strong> You may cancel your subscription at any time via your self-serve dashboard (<em>Settings &rarr; Subscription &rarr; Cancel</em>). Upon cancellation, your paid plan remains active through the conclusion of your current billing period, after which the account automatically downgrades to the Free tier.</li>
-            <li><strong>International Taxes & Invoicing:</strong> Fees are quoted exclusive of statutory indirect taxes. Depending on your billing jurisdiction, statutory taxes (including EU/UK VAT with reverse-charge support, UAE VAT at 5%, US state sales taxes, or Indian GST) will be itemized at checkout. Corporate customers may enter their verified Tax ID (such as EU VAT ID, UAE TRN, or GSTIN) to obtain compliant tax invoices.</li>
-            <li><strong>Payment Gateways:</strong> Transactions are securely processed through Level 1 PCI-DSS certified payment processors (Stripe, Razorpay). DocTransfer does not store full credit card numbers or sensitive banking credentials.</li>
+            <li><strong>Recurring Billing:</strong> Monthly plans automatically renew each month unless cancelled prior to the next renewal billing date. The 90-Day Single-Deal VDR Pass is a one-time payment with no recurring renewal.</li>
+            <li><strong>Cancellation:</strong> You may cancel your subscription at any time via your Paddle Customer Portal link or by contacting <a href="mailto:roushan@doctransfer.online" style={{ color: '#818cf8' }}>roushan@doctransfer.online</a>. Upon cancellation, your paid plan remains active through the end of your current billing period, after which the account automatically downgrades to the Free tier.</li>
+            <li><strong>International Taxes &amp; Invoicing:</strong> Paddle automatically calculates and collects statutory indirect taxes (including EU/UK VAT with reverse-charge support, UAE VAT, US state sales taxes, and Indian GST) at checkout and issues compliant B2B tax invoices when a corporate Tax ID is provided.</li>
+            <li><strong>Payment Processing:</strong> Transactions are securely processed by Level 1 PCI-DSS certified payment provider <strong>Paddle.com</strong> (supporting Cards, PayPal, Apple Pay, Google Pay, and local payment methods). DocTransfer never stores credit card numbers or sensitive banking credentials.</li>
           </ul>
 
           <h2 style={{ color: 'white', fontSize: '1.35rem', marginTop: '2.5rem', marginBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: '0.5rem' }}>
@@ -282,8 +288,9 @@ const TermsOfService: React.FC = () => {
             padding: '1.25rem 1.5rem',
             marginTop: '1rem'
           }}>
-            <div><strong>Company:</strong> DocTransfer Inc.</div>
-            <div><strong>Global Legal & Compliance Desk:</strong> <a href="mailto:privacy@doctransfer.online" style={{ color: '#818cf8' }}>privacy@doctransfer.online</a></div>
+            <div><strong>Business / Brand:</strong> DocTransfer</div>
+            <div><strong>Merchant of Record:</strong> Paddle.com</div>
+            <div><strong>Global Legal &amp; Compliance Desk:</strong> <a href="mailto:privacy@doctransfer.online" style={{ color: '#818cf8' }}>privacy@doctransfer.online</a></div>
             <div><strong>Compliance Officer:</strong> Roushan Kumar</div>
             <div><strong>Response Time:</strong> Within 24-48 business hours</div>
           </div>

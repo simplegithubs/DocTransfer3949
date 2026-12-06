@@ -43,7 +43,7 @@ interface PlanConfig {
     icon: any;
     features: string[];
     gradient: string;
-    planId: string;
+    paddlePriceId: string;
 }
 
 const CURRENCY_CONFIG: Record<CheckoutCurrency, { symbol: string; label: string; flag: string }> = {
@@ -67,7 +67,7 @@ const PLAN_CONFIGS: Record<string, PlanConfig> = {
         color: '#3b82f6',
         icon: Zap,
         gradient: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-        planId: import.meta.env.VITE_RAZORPAY_PRO_PLAN_ID || 'plan_TXFen0j8CaoC4o',
+        paddlePriceId: import.meta.env.VITE_PADDLE_PRO_PRICE_ID || 'pri_01m953feb20ackez1m5e6x839z',
         features: [
             '100 Shared deal links per month',
             '50MB max file size (PDF, Decks, Images & Video)',
@@ -91,7 +91,7 @@ const PLAN_CONFIGS: Record<string, PlanConfig> = {
         color: '#3b82f6',
         icon: Zap,
         gradient: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-        planId: import.meta.env.VITE_RAZORPAY_PRO_PLAN_ID || 'plan_TXFen0j8CaoC4o',
+        paddlePriceId: import.meta.env.VITE_PADDLE_PRO_PRICE_ID || 'pri_01m953feb20ackez1m5e6x839z',
         features: [
             '100 Shared deal links per month',
             '50MB max file size (PDF, Decks, Images & Video)',
@@ -115,7 +115,7 @@ const PLAN_CONFIGS: Record<string, PlanConfig> = {
         color: '#8b5cf6',
         icon: Briefcase,
         gradient: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
-        planId: import.meta.env.VITE_RAZORPAY_BUSINESS_PLAN_ID || 'plan_TXFg28EWp7dw4C',
+        paddlePriceId: import.meta.env.VITE_PADDLE_BUSINESS_PRICE_ID || 'pri_01m953sankj01qm7bgbe7e17bp',
         features: [
             'Everything in Pro Plan included',
             '1,000 Shared deal links & 250MB uploads',
@@ -140,7 +140,7 @@ const PLAN_CONFIGS: Record<string, PlanConfig> = {
         color: '#10b981',
         icon: FolderLock,
         gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-        planId: import.meta.env.VITE_RAZORPAY_DATAROOM_PLAN_ID || 'plan_TXFgoDrw5IBk6O',
+        paddlePriceId: import.meta.env.VITE_PADDLE_DATAROOM_PRICE_ID || 'pri_01m954qteavr2xk0fvkj9e7qg7',
         features: [
             'Everything in Business Suite included',
             'Unlimited Deal Rooms & 2GB file upload size',
@@ -166,7 +166,7 @@ const PLAN_CONFIGS: Record<string, PlanConfig> = {
         color: '#4f46e5',
         icon: FolderLock,
         gradient: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-        planId: 'single_deal_pass',
+        paddlePriceId: import.meta.env.VITE_PADDLE_SINGLE_DEAL_PRICE_ID || 'pri_01m954qvce2fmtkedff19aap7p',
         features: [
             '90 Days of complete Virtual Data Room power for 1 deal',
             'Multi-party Chinese walls & isolated bidder permissions',
@@ -192,7 +192,7 @@ const COUNTRY_CODES = [
 ];
 
 const Checkout: React.FC = () => {
-    const { t } = useTranslation('pricing');
+    const { t, i18n } = useTranslation('pricing');
     const [searchParams] = useSearchParams();
     const geo = useGeoCurrency();
     const rawPlan = searchParams.get('plan') || 'pro';
@@ -220,7 +220,7 @@ const Checkout: React.FC = () => {
     const { openAuthModal } = useAuth();
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
-    const [razorpayScriptLoaded, setRazorpayScriptLoaded] = useState(false);
+    const [paddleReady, setPaddleReady] = useState(false);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
     const plan = PLAN_CONFIGS[planType] || PLAN_CONFIGS.pro;
@@ -252,29 +252,80 @@ const Checkout: React.FC = () => {
 
     const logoUrl = `${window.location.origin}/apple-touch-icon.png`;
 
-    // Load Razorpay SDK
+    // Load & initialize Paddle.js v2
     useEffect(() => {
-        const scriptId = 'razorpay-sdk-script';
-        if (document.getElementById(scriptId)) {
-            setRazorpayScriptLoaded(true);
+        const paddleToken = import.meta.env.VITE_PADDLE_CLIENT_TOKEN || 'live_c88ff859ecf647e0a530dbcd282';
+
+        const initPaddle = () => {
+            const paddle = (window as any).Paddle;
+            if (!paddle) return;
+            if (!paddle.Initialized) {
+                if (paddleToken.startsWith('test_') && paddle.Environment?.set) {
+                    paddle.Environment.set('sandbox');
+                }
+                paddle.Initialize({
+                    token: paddleToken,
+                    eventCallback: async (event: any) => {
+                        if (event?.name === 'checkout.completed') {
+                            const txnId = event?.data?.transaction_id || event?.data?.id || '';
+                            const custom = event?.data?.custom_data || {};
+                            const completedPlan = custom.plan_type || planType;
+                            const completedCycle = custom.billing_cycle || billingCycle;
+
+                            if (user?.id) {
+                                try {
+                                    await supabase.rpc('activate_user_subscription', {
+                                        p_user_id: user.id,
+                                        p_plan_type: completedPlan,
+                                        p_billing_cycle: completedCycle,
+                                        p_transaction_ref: txnId || 'paddle_checkout_completed'
+                                    });
+                                } catch (rpcErr) {
+                                    console.warn('RPC activation notice:', rpcErr);
+                                }
+                            }
+
+                            setLoading(false);
+                            navigate(
+                                `/payment-success?gateway=paddle&plan=${encodeURIComponent(completedPlan)}&cycle=${encodeURIComponent(completedCycle)}&transaction_id=${encodeURIComponent(txnId)}`
+                            );
+                        } else if (event?.name === 'checkout.closed') {
+                            setLoading(false);
+                        } else if (event?.name === 'checkout.error') {
+                            setErrorMsg(event?.error?.detail || 'Paddle checkout encountered an error. Please try again.');
+                            setLoading(false);
+                        }
+                    }
+                });
+            }
+            setPaddleReady(true);
+        };
+
+        const scriptId = 'paddle-v2-script';
+        const existingScript = document.getElementById(scriptId) as HTMLScriptElement | null;
+        if (existingScript) {
+            if ((window as any).Paddle) {
+                initPaddle();
+            } else {
+                existingScript.addEventListener('load', initPaddle);
+            }
             return;
         }
 
         const script = document.createElement('script');
         script.id = scriptId;
-        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
         script.async = true;
-        script.onload = () => {
-            setRazorpayScriptLoaded(true);
-        };
+        script.onload = initPaddle;
         script.onerror = () => {
-            console.error('Failed to load Razorpay SDK');
+            console.error('Failed to load Paddle.js SDK');
+            setErrorMsg('Failed to load secure checkout SDK. Please disable ad blockers or check your connection and retry.');
         };
         document.body.appendChild(script);
-    }, []);
+    }, [billingCycle, navigate, planType, user?.id]);
 
-    // Razorpay Checkout Execution
-    const handleRazorpayPayment = async () => {
+    // Paddle Checkout Execution
+    const handlePaddlePayment = async () => {
         if (!user) {
             openAuthModal('sign-in');
             return;
@@ -307,109 +358,43 @@ const Checkout: React.FC = () => {
         const fullPhone = `${countryCode}${cleanDigits}`;
 
         try {
-            const keyId = import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_live_TwAWmDJBUE3Si7';
+            const paddle = (window as any).Paddle;
+            if (!paddleReady || !paddle?.Checkout?.open) {
+                throw new Error('Paddle Checkout is initializing. Please wait a moment and try again.');
+            }
 
-            let subData: any = null;
-            try {
-                const { data, error } = await supabase.functions.invoke('create-razorpay-subscription', {
-                    body: {
-                        userId: user.id,
-                        planType: planType,
-                        billingCycle: billingCycle,
-                        currency: currency,
-                        userEmail: userEmail,
-                        userName: userName,
-                        userPhone: fullPhone
+            const paddleLocale = ['en', 'es', 'de', 'fr'].includes(i18n.language?.slice(0, 2))
+                ? i18n.language.slice(0, 2)
+                : 'en';
+
+            paddle.Checkout.open({
+                settings: {
+                    displayMode: 'overlay',
+                    theme: 'light',
+                    locale: paddleLocale,
+                    allowLogout: false,
+                    successUrl: `${window.location.origin}/payment-success?gateway=paddle&plan=${encodeURIComponent(planType)}&cycle=${encodeURIComponent(billingCycle)}`
+                },
+                items: [
+                    {
+                        priceId: plan.paddlePriceId,
+                        quantity: 1
                     }
-                });
-
-                if (error) {
-                    console.warn("Edge function subscription notice:", error);
+                ],
+                customer: userEmail ? { email: userEmail } : undefined,
+                customData: {
+                    user_id: user.id,
+                    plan_type: planType,
+                    billing_cycle: isSingleDeal ? 'one_time' : billingCycle,
+                    phone: fullPhone,
+                    preferred_currency: currency,
+                    tax_id: isB2BTax && taxIdNumber.trim() ? taxIdNumber.trim() : undefined,
+                    company_name: isB2BTax && companyName.trim() ? companyName.trim() : undefined
                 }
-                subData = data;
-            } catch (invokeErr) {
-                console.warn("Edge function invocation fallback:", invokeErr);
-            }
-
-            const subscriptionId = subData?.subscriptionId;
-
-            if (typeof (window as any).Razorpay === 'undefined') {
-                throw new Error('Razorpay SDK is initializing. Please check your connection and retry.');
-            }
-
-            const options: any = {
-                key: keyId,
-                name: 'DocTransfer',
-                description: `${plan.name} (${isSingleDeal ? '90-Day Pass' : 'Monthly'})`,
-                image: logoUrl,
-                prefill: {
-                    name: userName,
-                    email: userEmail,
-                    contact: fullPhone
-                },
-                readonly: {
-                    email: true,
-                    contact: true,
-                    name: false
-                },
-                notes: {
-                    userId: user.id,
-                    userEmail: userEmail,
-                    userPhone: fullPhone,
-                    planType: planType,
-                    billingCycle: billingCycle,
-                    currency: currency,
-                    taxId: taxIdNumber,
-                    companyName: companyName
-                },
-                theme: {
-                    color: plan.color
-                },
-                modal: {
-                    ondismiss: function () {
-                        setLoading(false);
-                    }
-                },
-                handler: async function (response: any) {
-                    setLoading(true);
-                    const transactionRef = response.razorpay_payment_id || response.razorpay_subscription_id || subscriptionId || '';
-
-                    try {
-                        await supabase.rpc('activate_user_subscription', {
-                            p_user_id: user.id,
-                            p_plan_type: planType,
-                            p_billing_cycle: billingCycle,
-                            p_transaction_ref: transactionRef
-                        });
-                    } catch (rpcErr) {
-                        console.warn("RPC activation notice:", rpcErr);
-                    }
-
-                    navigate(
-                        `/payment-success?gateway=razorpay&plan=${planType}&cycle=${billingCycle}&payment_id=${response.razorpay_payment_id || ''}&subscription_id=${response.razorpay_subscription_id || subscriptionId || ''}`
-                    );
-                }
-            };
-
-            if (subscriptionId && !subscriptionId.startsWith('sub_simulated_') && !isSingleDeal) {
-                options.subscription_id = subscriptionId;
-            } else {
-                options.amount = totalDueToday * 100;
-                options.currency = currency === 'AED' ? 'AED' : (currency === 'EUR' ? 'EUR' : (currency === 'GBP' ? 'GBP' : (currency === 'INR' ? 'INR' : 'USD')));
-            }
-
-            const rzp = new (window as any).Razorpay(options);
-            rzp.on('payment.failed', function (resp: any) {
-                console.error("Razorpay Payment Failed:", resp.error);
-                setErrorMsg(`Payment failed: ${resp.error?.description || 'Transaction declined'}`);
-                setLoading(false);
             });
-
-            rzp.open();
-
         } catch (err: any) {
-            console.error("Checkout submission error:", err);
-            setErrorMsg(err.message || 'Failed to initialize Razorpay checkout. Please try again.');
+            console.error('Paddle checkout submission error:', err);
+            setErrorMsg(err.message || 'Failed to initialize Paddle checkout. Please try again.');
             setLoading(false);
         }
     };
@@ -422,8 +407,8 @@ const Checkout: React.FC = () => {
         }}>
             <SEO
                 title={`Checkout — ${plan.name} | DocTransfer`}
-                description={`Subscribe to DocTransfer ${plan.name} via 3D Secure Credit/Debit Cards, Apple Pay or UPI.`}
-                keywords="DocTransfer checkout, Razorpay payment, secure data room checkout"
+                description={`Subscribe to DocTransfer ${plan.name} via Paddle Checkout (Cards, PayPal, Apple Pay, Google Pay, and UPI).`}
+                keywords="DocTransfer checkout, Paddle payment, secure data room checkout"
             />
 
             {/* Top Bar */}
@@ -681,12 +666,12 @@ const Checkout: React.FC = () => {
                                 </div>
                                 <div>
                                     <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                                        {isINR ? 'Instant UPI & RuPay / Cards' : 'Credit / Debit Card & Apple Pay'}
+                                        {isINR ? 'UPI, Cards, PayPal & Wallets' : 'Card, PayPal, Apple Pay & Google Pay'}
                                     </h3>
                                     <p style={{ color: '#64748b', fontSize: '0.82rem', margin: '0.2rem 0 0' }}>
                                         {isINR
-                                            ? 'Google Pay, PhonePe, Paytm, RuPay, Indian NetBanking & 18% GST Invoicing'
-                                            : '3D-Secure 2.0 (Visa, Mastercard, American Express) with Zero Foreign Transaction Fees'}
+                                            ? 'Processed via Paddle.com with UPI, Cards, PayPal & automated 18% GST invoicing'
+                                            : 'Processed via Paddle.com (Merchant of Record) with automatic VAT / Sales Tax invoicing'}
                                     </p>
                                 </div>
                             </div>
@@ -705,8 +690,8 @@ const Checkout: React.FC = () => {
                         {/* Badges list */}
                         <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
                             {(isINR
-                                ? ['Google Pay', 'PhonePe', 'Paytm UPI', 'RuPay', 'Indian NetBanking', '18% GST Invoicing']
-                                : ['Visa', 'Mastercard', 'American Express', 'Apple Pay', '3D Secure 2.0', 'Instant Activation']
+                                ? ['UPI', 'Visa / Mastercard', 'PayPal', 'Google Pay', 'Apple Pay', '18% GST Invoice']
+                                : ['Visa / Mastercard', 'PayPal', 'Apple Pay', 'Google Pay', 'Auto VAT / Tax', 'Instant Activation']
                             ).map(b => (
                                 <span key={b} style={{
                                     fontSize: '0.72rem',
@@ -880,7 +865,7 @@ const Checkout: React.FC = () => {
 
                         {/* Primary Submit Button */}
                         <button
-                            onClick={handleRazorpayPayment}
+                            onClick={handlePaddlePayment}
                             disabled={loading}
                             style={{
                                 width: '100%',
@@ -1046,7 +1031,7 @@ const Checkout: React.FC = () => {
                             }}>
                                 <span>Payment Processing</span>
                                 <span style={{ fontWeight: 700, color: '#0284c7' }}>
-                                    Razorpay (3D Secure & UPI)
+                                    Paddle.com (Cards, PayPal, Apple/Google Pay, UPI)
                                 </span>
                             </div>
 

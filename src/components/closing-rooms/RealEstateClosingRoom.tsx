@@ -123,50 +123,18 @@ export const RealEstateClosingRoom: React.FC<RealEstateClosingRoomProps> = ({
         }
     ]);
 
-    // Handle Token Advance Payment via Razorpay
+    // Handle Token Advance Confirmation (Closing Room Demo / Allotment Milestone)
     const handlePayToken = () => {
         setPayingToken(true);
-        const rzpKey = import.meta.env.VITE_RAZORPAY_KEY_ID;
-
-        // If Razorpay SDK is available on window
-        if ((window as any).Razorpay && rzpKey) {
-            const options = {
-                key: rzpKey,
-                amount: tokenAmount * 100, // in paise
-                currency: 'INR',
-                name: projectName,
-                description: `Booking Token for Unit ${unitNumber}`,
-                handler: function (response: any) {
-                    setPayingToken(false);
-                    setTokenPaid(true);
-                    setMilestones(prev => prev.map(m => m.id === 'm1' ? { ...m, status: 'completed', completedDate: new Date().toLocaleDateString('en-IN') } : m.id === 'm2' ? { ...m, status: 'in_progress' } : m));
-                    setStatusToast({
-                        type: 'success',
-                        text: `Payment of ₹${tokenAmount.toLocaleString('en-IN')} received successfully! Unit reserved.`
-                    });
-                },
-                prefill: {
-                    name: allotteeName,
-                    contact: brokerPhone
-                },
-                theme: {
-                    color: '#059669'
-                }
-            };
-            const rzp = new (window as any).Razorpay(options);
-            rzp.open();
-        } else {
-            // Simulated payment fallback for demo / test environments
-            setTimeout(() => {
-                setPayingToken(false);
-                setTokenPaid(true);
-                setMilestones(prev => prev.map(m => m.id === 'm1' ? { ...m, status: 'completed', completedDate: new Date().toLocaleDateString('en-IN') } : m.id === 'm2' ? { ...m, status: 'in_progress' } : m));
-                setStatusToast({
-                    type: 'success',
-                    text: `Token Advance of ₹${tokenAmount.toLocaleString('en-IN')} confirmed! Provisional Allotment generated.`
-                });
-            }, 800);
-        }
+        setTimeout(() => {
+            setPayingToken(false);
+            setTokenPaid(true);
+            setMilestones(prev => prev.map(m => m.id === 'm1' ? { ...m, status: 'completed', completedDate: new Date().toLocaleDateString('en-IN') } : m.id === 'm2' ? { ...m, status: 'in_progress' } : m));
+            setStatusToast({
+                type: 'success',
+                text: `Token Advance of ₹${tokenAmount.toLocaleString('en-IN')} confirmed! Provisional Allotment generated.`
+            });
+        }, 800);
     };
 
     const handleWhatsAppBroker = () => {

@@ -320,7 +320,7 @@ const Pricing: React.FC = () => {
         },
         {
             q: 'How do payments work across India, Dubai, and Europe?',
-            a: 'DocTransfer provides secure multi-currency checkout via Razorpay. Indian clients can pay seamlessly using UPI (Google Pay, PhonePe, Paytm, BHIM), Indian Rupee (INR ₹), NetBanking, and corporate cards with instant 18% GST input tax credit (ITC) invoices. Global, Dubai (UAE), and European clients can checkout directly in AED, EUR, GBP, or USD using 3D-Secure International Credit & Debit Cards (Visa, Mastercard, American Express) with automated UAE TRN (5% VAT) or EU VAT Reverse Charge B2B invoicing.'
+            a: 'DocTransfer processes global multi-currency checkout via Paddle.com (our Merchant of Record). Customers worldwide — including across the US, Europe, UAE, UK, and India — can pay seamlessly in USD, EUR, GBP, AED, or INR using Visa, Mastercard, American Express, PayPal, Apple Pay, or Google Pay, with automated statutory tax calculation (EU/UK VAT with reverse charge, UAE VAT, and Indian GST) and instant B2B tax invoices.'
         },
         {
             q: 'What is the 90-Day Single-Deal VDR Pass and who is it for?',
@@ -575,10 +575,10 @@ const Pricing: React.FC = () => {
                             boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
                         }}>
                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 700, color: '#0284c7' }}>
-                                <CreditCard size={15} /> Razorpay
+                                <CreditCard size={15} /> Paddle Checkout
                             </span>
                             <span style={{ color: '#94a3b8' }}>•</span>
-                            <span>UPI (GPay / PhonePe), Indian NetBanking, RuPay & 18% GST (ITC)</span>
+                            <span>PayPal, Apple Pay, Google Pay &amp; Global Tax Compliance (VAT / GST)</span>
                         </div>
 
                         <div style={{

@@ -183,7 +183,7 @@ const PrivacyPolicy: React.FC = () => {
               <strong>Recipient Verification Information:</strong> When document senders enforce Email Verification or Mobile Number Gates (supporting +971, +44, +1, +65, +33, +91), we process the recipient’s input email or mobile number strictly to deliver one-time verification passcodes (OTP) and record authorized access.
             </li>
             <li>
-              <strong>Payment & Billing Data:</strong> When subscribing to paid tiers, payments are processed directly by certified Level 1 PCI-DSS payment gateways (Stripe, Razorpay). DocTransfer <strong>never stores full credit card numbers, CVVs, or bank credentials</strong> on its servers.
+              <strong>Payment &amp; Billing Data:</strong> When subscribing to paid tiers, payments are processed by our Merchant of Record, <strong>Paddle.com</strong>, using certified Level 1 PCI-DSS payment infrastructure. DocTransfer <strong>never stores full credit card numbers, CVVs, or bank credentials</strong> on its servers.
             </li>
           </ul>
 
@@ -270,7 +270,7 @@ const PrivacyPolicy: React.FC = () => {
             <div><strong>Data Protection Officer (DPO):</strong> Roushan Kumar</div>
             <div><strong>Department:</strong> Global Privacy & Data Protection Office</div>
             <div><strong>Email:</strong> <a href="mailto:privacy@doctransfer.online" style={{ color: '#818cf8' }}>privacy@doctransfer.online</a></div>
-            <div><strong>Company:</strong> DocTransfer Inc.</div>
+            <div><strong>Business / Brand:</strong> DocTransfer</div>
             <div><strong>International Response SLA:</strong> Initial response within 48 hours; substantive resolution within 30 calendar days in compliance with GDPR Art. 12 and UAE PDPL mandates.</div>
           </div>
 

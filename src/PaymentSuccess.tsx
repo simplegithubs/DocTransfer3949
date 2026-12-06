@@ -6,12 +6,12 @@ import { supabase } from './lib/supabase';
 
 const PaymentSuccess: React.FC = () => {
     const [searchParams] = useSearchParams();
-    const gatewayParam = searchParams.get('gateway') || 'razorpay';
     const rawPlan = searchParams.get('plan') || 'pro';
     const planParam = rawPlan === 'standard' ? 'pro' : rawPlan;
     const cycleParam = (searchParams.get('cycle') || 'monthly').toLowerCase();
-    const paymentId = searchParams.get('payment_id') || searchParams.get('razorpay_payment_id');
-    const subscriptionId = searchParams.get('subscription_id') || searchParams.get('razorpay_subscription_id');
+    const paddleTxnId = searchParams.get('transaction_id') || searchParams.get('_ptxn');
+    const paymentId = paddleTxnId || searchParams.get('payment_id');
+    const subscriptionId = searchParams.get('subscription_id');
 
     const { user } = useUser();
     const [isVerified, setIsVerified] = useState(false);
@@ -84,7 +84,7 @@ const PaymentSuccess: React.FC = () => {
                 attempts++;
 
                 const isRealPaymentRef = Boolean(
-                    (paymentId && !paymentId.startsWith('pp_') && !paymentId.startsWith('sub_simulated_') && paymentId !== 'razorpay_paid') ||
+                    (paymentId && !paymentId.startsWith('pp_') && !paymentId.startsWith('sub_simulated_')) ||
                     (subscriptionId && !subscriptionId.startsWith('sub_simulated_'))
                 );
 
@@ -181,7 +181,7 @@ const PaymentSuccess: React.FC = () => {
                     letterSpacing: '0.02em'
                 }}>
                     <CreditCard size={15} />
-                    Razorpay Payment Confirmed
+                    Paddle Payment Confirmed
                 </div>
 
                 {/* Success Icon */}
