@@ -197,23 +197,32 @@ const Checkout: React.FC = () => {
     const rawPlan = searchParams.get('plan') || 'pro';
     const planType = rawPlan === 'standard' ? 'pro' : (PLAN_CONFIGS[rawPlan] ? rawPlan : 'pro');
 
-    const initialCurrency = geo.isUSVisitor
-        ? 'USD'
-        : (((searchParams.get('currency') || geo.currency).toUpperCase()) as CheckoutCurrency);
-    const validCurrency: CheckoutCurrency = ['INR', 'USD', 'AED', 'EUR', 'GBP'].includes(initialCurrency) ? initialCurrency : 'USD';
+    const rawUrlCurrency = searchParams.get('currency')?.toUpperCase() as CheckoutCurrency | undefined;
+    const validCurrencies: CheckoutCurrency[] = ['INR', 'USD', 'AED', 'EUR', 'GBP'];
+    const hasExplicitUrlCurrency = Boolean(rawUrlCurrency && validCurrencies.includes(rawUrlCurrency));
 
-    const [currency, setCurrency] = useState<CheckoutCurrency>(geo.isUSVisitor ? 'USD' : validCurrency);
+    const initialCurrency: CheckoutCurrency = hasExplicitUrlCurrency && rawUrlCurrency
+        ? rawUrlCurrency
+        : (geo.isUSVisitor ? 'USD' : (validCurrencies.includes(geo.currency as CheckoutCurrency) ? (geo.currency as CheckoutCurrency) : 'USD'));
+
+    const [currency, setCurrency] = useState<CheckoutCurrency>(initialCurrency);
+    const [currencyBarUnlocked, setCurrencyBarUnlocked] = useState<boolean>(() => !geo.isUSVisitor || (hasExplicitUrlCurrency && rawUrlCurrency !== 'USD'));
     const billingCycle = 'monthly';
 
     useEffect(() => {
-        if (geo.isUSVisitor) {
+        if (!geo.isUSVisitor) {
+            setCurrencyBarUnlocked(true);
+        }
+        if (hasExplicitUrlCurrency && rawUrlCurrency) {
+            setCurrency(rawUrlCurrency);
+        } else if (geo.isUSVisitor) {
             setCurrency('USD');
-        } else if (!searchParams.get('currency')) {
+        } else {
             setCurrency(geo.currency as CheckoutCurrency);
         }
-    }, [geo.isUSVisitor, geo.currency, searchParams]);
+    }, [geo.isUSVisitor, geo.currency, hasExplicitUrlCurrency, rawUrlCurrency]);
 
-    const showCurrencySwitcher = !geo.isUSVisitor;
+    const showCurrencySwitcher = currencyBarUnlocked;
 
     const { user } = useUser();
     const { openAuthModal } = useAuth();
@@ -495,8 +504,8 @@ const Checkout: React.FC = () => {
                         { step: 3, label: t('checkout.step3'), done: false }
                     ].map((s, i) => (
                         <React.Fragment key={s.step}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-                                <div style={{
+                            <div className="checkout-step-item" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+                                <div className="checkout-step-circle" style={{
                                     width: '28px',
                                     height: '28px',
                                     borderRadius: '50%',
@@ -557,20 +566,35 @@ const Checkout: React.FC = () => {
                         display: flex !important;
                     }
                 }
+                .checkout-page {
+                    overflow-x: hidden;
+                }
                 @media (max-width: 600px) {
                     .checkout-header {
                         padding: 0.85rem 1rem !important;
+                    }
+                    .checkout-steps-wrap {
+                        padding: 0.75rem 0.5rem !important;
                     }
                     .checkout-divider,
                     .checkout-ssl-badge span {
                         display: none !important;
                     }
+                    .checkout-step-item {
+                        gap: 0.3rem !important;
+                    }
+                    .checkout-step-circle {
+                        width: 22px !important;
+                        height: 22px !important;
+                        font-size: 0.7rem !important;
+                    }
                     .checkout-step-connector {
-                        width: 24px !important;
-                        margin: 0 0.45rem !important;
+                        width: 12px !important;
+                        margin: 0 0.2rem !important;
                     }
                     .checkout-step-label {
-                        font-size: 0.74rem !important;
+                        font-size: 0.68rem !important;
+                        white-space: nowrap;
                     }
                 }
             `}</style>
