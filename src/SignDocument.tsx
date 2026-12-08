@@ -644,7 +644,7 @@ const SignDocument: React.FC = () => {
                             {/* Feature checklist */}
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginBottom: '1.35rem' }}>
                                 {[
-                                    '100% Free Core Tier (₹0) with unlimited deal rooms',
+                                    '100% Free Core Tier ($0) with unlimited deal rooms',
                                     'IT Act 2000 & Section 65B court-admissible certificate',
                                     '1-Click WhatsApp link sharing & mobile touch sign',
                                     'Real-time page dwell time and reader open alerts'
@@ -684,7 +684,7 @@ const SignDocument: React.FC = () => {
                             {/* Primary CTA button */}
                             <button
                                 className="dt-cta-btn"
-                                onClick={() => window.location.href = '/checkout?utm_source=signature_success'}
+                                onClick={() => window.location.href = '/?utm_source=signature_success&utm_medium=plg_card'}
                                 style={{
                                     width: '100%',
                                     padding: '0.85rem 1rem',

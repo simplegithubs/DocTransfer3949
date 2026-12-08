@@ -1,6 +1,6 @@
 {
     "outputDirectory": "dist",
-    "cleanUrls": false,
+    "cleanUrls": true,
     "trailingSlash": false,
     "headers": [
         {
@@ -30,9 +30,51 @@
         }
     ],
     "rewrites": [
-        {
-            "source": "/(.*)",
-            "destination": "/index.html"
-        }
+        { "source": "/es/:path*", "destination": "/index.html" },
+        { "source": "/de/:path*", "destination": "/index.html" },
+        { "source": "/fr/:path*", "destination": "/index.html" },
+        { "source": "/pricing", "destination": "/index.html" },
+        { "source": "/closing-room", "destination": "/index.html" },
+        { "source": "/closing-room/:path*", "destination": "/index.html" },
+        { "source": "/security", "destination": "/index.html" },
+        { "source": "/transparency", "destination": "/index.html" },
+        { "source": "/privacy", "destination": "/index.html" },
+        { "source": "/terms", "destination": "/index.html" },
+        { "source": "/refund-policy", "destination": "/index.html" },
+        { "source": "/contact", "destination": "/index.html" },
+        { "source": "/payment-success", "destination": "/index.html" },
+        { "source": "/templates", "destination": "/index.html" },
+        { "source": "/templates/:path*", "destination": "/index.html" },
+        { "source": "/sitemap-directory", "destination": "/index.html" },
+        { "source": "/comparisons", "destination": "/index.html" },
+        { "source": "/comparisons/:path*", "destination": "/index.html" },
+        { "source": "/alternatives", "destination": "/index.html" },
+        { "source": "/alternatives/:path*", "destination": "/index.html" },
+        { "source": "/how-to/:path*", "destination": "/index.html" },
+        { "source": "/industry/:path*", "destination": "/index.html" },
+        { "source": "/gen-z/:path*", "destination": "/index.html" },
+        { "source": "/blog", "destination": "/index.html" },
+        { "source": "/blog/:path*", "destination": "/index.html" },
+        { "source": "/press", "destination": "/index.html" },
+        { "source": "/research", "destination": "/index.html" },
+        { "source": "/research/:path*", "destination": "/index.html" },
+        { "source": "/tools", "destination": "/index.html" },
+        { "source": "/tools/:path*", "destination": "/index.html" },
+        { "source": "/integrations", "destination": "/index.html" },
+        { "source": "/integrations/:path*", "destination": "/index.html" },
+        { "source": "/glossary", "destination": "/index.html" },
+        { "source": "/glossary/:path*", "destination": "/index.html" },
+        { "source": "/solutions", "destination": "/index.html" },
+        { "source": "/solutions/:path*", "destination": "/index.html" },
+        { "source": "/docsend-alternative", "destination": "/index.html" },
+        { "source": "/docsend-alternative/:path*", "destination": "/index.html" },
+        { "source": "/checkout", "destination": "/index.html" },
+        { "source": "/view/:path*", "destination": "/index.html" },
+        { "source": "/sign/:path*", "destination": "/index.html" },
+        { "source": "/dashboard", "destination": "/index.html" },
+        { "source": "/dataroom", "destination": "/index.html" },
+        { "source": "/document-sharing", "destination": "/index.html" },
+        { "source": "/settings", "destination": "/index.html" },
+        { "source": "/audit", "destination": "/index.html" }
     ]
 }

@@ -116,6 +116,8 @@ async function generateSitemap() {
         { loc: `${BASE_URL}/glossary`, priority: '0.9', changefreq: 'weekly' },
         { loc: `${BASE_URL}/press`, priority: '0.85', changefreq: 'weekly' },
         { loc: `${BASE_URL}/tools/rent-agreement-generator`, priority: '0.95', changefreq: 'weekly' },
+        { loc: `${BASE_URL}/tools/stamp-duty-calculator`, priority: '0.95', changefreq: 'weekly' },
+        { loc: `${BASE_URL}/tools/rera-carpet-area-calculator`, priority: '0.95', changefreq: 'weekly' },
         { loc: `${BASE_URL}/privacy`, priority: '0.8', changefreq: 'monthly' },
         { loc: `${BASE_URL}/terms`, priority: '0.8', changefreq: 'monthly' },
         { loc: `${BASE_URL}/refund-policy`, priority: '0.8', changefreq: 'monthly' },
@@ -209,14 +211,35 @@ async function generateSitemap() {
         console.warn("Warning: Failed to parse modular seo-pages directory:", parseErr.message);
     }
 
+    // Dynamically parse tool pages from toolsData.ts
+    try {
+        const toolsDataPath = path.resolve('src/data/toolsData.ts');
+        if (fs.existsSync(toolsDataPath)) {
+            const content = fs.readFileSync(toolsDataPath, 'utf8');
+            const regex = /^\s{2,4}slug:\s*['"]([^'"]+)['"]/gm;
+            let match;
+            let count = 0;
+            while ((match = regex.exec(content)) !== null) {
+                entries.push({
+                    loc: `${BASE_URL}/tools/${match[1]}`,
+                    priority: '0.95',
+                    changefreq: 'weekly'
+                });
+                count++;
+            }
+            console.log(`Parsed ${count} tool pages from toolsData.ts.`);
+        }
+    } catch (parseErr) {
+        console.warn("Warning: Failed to parse toolsData.ts dynamically:", parseErr.message);
+    }
+
     // Dynamically parse template SEO pages from templateSeoData.ts
     try {
         const templateSeoPath = path.resolve('src/data/templateSeoData.ts');
         if (fs.existsSync(templateSeoPath)) {
             const content = fs.readFileSync(templateSeoPath, 'utf8');
-            // Regex to find slug definitions in templateSeoData:
-            // slug: 'rofr-template',
-            const regex = /slug:\s*['"]([^'"]+)['"]/g;
+            // Match only top-level template slugs (avoid nested relatedTemplates slugs)
+            const regex = /^\s{2,6}slug:\s*['"]([^'"]+)['"]/gm;
             let match;
             const foundSlugs = new Set();
             while ((match = regex.exec(content)) !== null) {
@@ -243,7 +266,7 @@ async function generateSitemap() {
             const lines = content.split(/\r?\n/);
             let count = 0;
             lines.forEach(line => {
-                const match = line.match(/^\s{4}slug:\s*['"]([^'"]+)['"]/);
+                const match = line.match(/^\s{2,4}slug:\s*['"]([^'"]+)['"]/);
                 if (match) {
                     const slug = match[1];
                     entries.push({
@@ -268,7 +291,7 @@ async function generateSitemap() {
             const lines = content.split(/\r?\n/);
             let count = 0;
             lines.forEach(line => {
-                const match = line.match(/^\s{4}slug:\s*['"]([^'"]+)['"]/);
+                const match = line.match(/^\s{2,4}slug:\s*['"]([^'"]+)['"]/);
                 if (match) {
                     const slug = match[1];
                     entries.push({
@@ -293,7 +316,7 @@ async function generateSitemap() {
             const lines = content.split(/\r?\n/);
             let count = 0;
             lines.forEach(line => {
-                const match = line.match(/^\s{4}slug:\s*['"]([^'"]+)['"]/);
+                const match = line.match(/^\s{2,4}slug:\s*['"]([^'"]+)['"]/);
                 if (match) {
                     const slug = match[1];
                     entries.push({
@@ -318,7 +341,7 @@ async function generateSitemap() {
             const lines = content.split(/\r?\n/);
             let count = 0;
             lines.forEach(line => {
-                const match = line.match(/^\s{4}slug:\s*['"]([^'"]+)['"]/);
+                const match = line.match(/^\s{2,4}slug:\s*['"]([^'"]+)['"]/);
                 if (match) {
                     const slug = match[1];
                     entries.push({
@@ -343,7 +366,7 @@ async function generateSitemap() {
             const lines = content.split(/\r?\n/);
             let count = 0;
             lines.forEach(line => {
-                const match = line.match(/^\s{4}slug:\s*['"]([^'"]+)['"]/);
+                const match = line.match(/^\s{2,4}slug:\s*['"]([^'"]+)['"]/);
                 if (match) {
                     const slug = match[1];
                     entries.push({

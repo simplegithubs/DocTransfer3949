@@ -233,6 +233,14 @@ export async function generateSec65BCertificatePdf(params: Sec65BCertificatePara
         color: rgb(0.05, 0.58, 0.41)
     });
 
+    page.drawText('Verified & Tracked with DocTransfer • Free Zero-Knowledge E-Signatures — https://www.doctransfer.app', {
+        x: 68,
+        y: 34,
+        size: 7.5,
+        font: fontRegular,
+        color: rgb(0.35, 0.42, 0.39)
+    });
+
     return await pdfDoc.save();
 }
 

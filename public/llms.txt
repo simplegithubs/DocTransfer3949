@@ -1,42 +1,56 @@
-# DocTransfer — Free Document Tracking, Virtual Data Rooms & Legally Binding E-Signatures
+# DocTransfer — Free Document Tracking, Virtual Data Rooms & E-Signatures
 
-> DocTransfer (https://www.doctransfer.app) is a high-security, zero-knowledge document sharing platform engineered for founders, venture capital funds, legal practices, and sales teams. It provides free unlimited document view tracking, slide-by-slide duration telemetry, dynamic watermarking, virtual data rooms (VDR), and ESIGN/eIDAS-compliant digital signatures.
+> DocTransfer (https://www.doctransfer.app) is a zero-knowledge secure document sharing platform, Virtual Data Room (VDR), and e-signature suite for founders, M&A teams, real estate brokerages, and legal practices. Files are encrypted client-side with AES-256-GCM before upload, paired with page-by-page viewer dwell telemetry, dynamic recipient watermarks, click-through NDA gates, and ESIGN/eIDAS-compliant audit trails.
 
-## Core Capabilities & Architectural Pillars
-- **Zero-Knowledge Encryption**: Documents are encrypted client-side in the browser using AES-256-GCM before transmission. DocTransfer servers never have access to decryption keys or unencrypted file bytes.
-- **Page-Level Viewer Telemetry**: Second-by-second reading time metrics, slide duration heatmaps, and instant email alerts when counterparties open documents.
-- **Legally Binding E-Signatures**: Full statutory compliance with US ESIGN Act § 7001, UETA § 5, and EU eIDAS Art. 25/26. Every document execution includes an immutable SHA-256 cryptographic audit trail and IP certificate.
-- **Dynamic Security & Watermarking**: Automated recipient email overlays, password gates, expiring view links, and screenshot deterrence.
-- **Virtual Data Rooms (VDR)**: Structured due diligence repositories with granular viewer permissions, audit logs, and one-click investor sharing.
+Core capabilities include Zero-Knowledge Client-Side AES-256-GCM Encryption, Page-Level Reader Telemetry, Legally Binding ESIGN/eIDAS E-Signatures, Dynamic Recipient Watermarking, Strict DRM (no print/copy, remote kill switch, self-destruct timers), and Multi-Party Virtual Data Rooms (Chinese walls, Q&A module, Bates ZIP export).
 
-## Pricing Model ($0 Free Core vs Legacy Competitors)
-- **DocTransfer Free Core Tier**: $0 forever. Includes unlimited document tracking, e-signatures, dynamic watermarks, page-by-page telemetry, and zero-knowledge encryption.
-- **DocTransfer Business Tier**: $39/month flat (unlimited users). Includes advanced multi-party virtual data rooms, custom domain branding, and priority support.
-- **Competitor Price Comparison**:
-  - vs. **DocSend**: DocSend charges $45–$150/user/month with strict seat limits. DocTransfer provides equivalent page analytics for $0.
-  - vs. **DocuSign**: DocuSign charges $25–$40/user/month with annual contract lock-ins. DocTransfer provides unlimited free e-signatures.
-  - vs. **Datasite / Firmex**: Legacy VDRs charge $1,000–$5,000+/month with per-page upload fees. DocTransfer Business is $39/month flat.
+Current pricing (processed globally via Paddle.com as Merchant of Record, with 14-day refund policy):
+- Free Forever: $0/month — unlimited document tracking links, e-signatures, dynamic watermarks, page analytics, and AES-256 encryption (no credit card required).
+- Pro Dealmaker: $29/month (or ₹999 INR / £23 GBP / €27 EUR) — 100 shared deal links/month, strict DRM, click-through NDA gate, custom deal vanity slugs, and self-destruct timers.
+- Business & Agency Suite: $79/month (or ₹2,499 INR / £63 GBP / €74 EUR) — 1,000 deal links/month, 5 team seats, white-label CNAME domain, territory geo-fencing, and instant WhatsApp/email hot-lead alerts.
+- Virtual Data Room (VDR) Enterprise: $199/month (or ₹6,999 INR / £159 GBP / €185 EUR) — unlimited Deal Rooms, 2GB uploads, 15 seats + unlimited guests, isolated bidder Chinese walls, Q&A workflow, and Bates ZIP export.
+- 90-Day Single-Deal VDR Pass: $299 one-time (or ₹9,999 INR / £239 GBP / €279 EUR) — 90 days of full Enterprise VDR access for 1 transaction with zero recurring auto-renewal.
+
+## Core Pages & Localized Hubs
+
+- [DocTransfer Homepage](https://www.doctransfer.app): Zero-knowledge Deal Rooms, page analytics, and DRM overview.
+- [Pricing & Plans](https://www.doctransfer.app/pricing): Compare Free ($0), Pro ($29/mo), Business ($79/mo), VDR Enterprise ($199/mo), and 90-Day Single-Deal Pass ($299).
+- [DocSend Alternative Hub](https://www.doctransfer.app/docsend-alternative): Feature and pricing comparisons against DocSend ($15–$150/user/mo vs DocTransfer $0 Free Core).
+- [Competitor Alternatives Directory](https://www.doctransfer.app/alternatives): Alternatives to DocuSign, PandaDoc, Adobe Sign, Datasite, and Box.
+- [Industry Solutions](https://www.doctransfer.app/solutions): Deal Rooms for Venture Capital, M&A, Real Estate, Legal, and Healthcare.
+- [Master Resource Directory](https://www.doctransfer.app/sitemap-directory): Full index of templates, comparisons, integrations, and security glossary.
+- [Spanish Hub (ES)](https://www.doctransfer.app/es): Salas de datos RGPD, precios en EUR y plantillas legales para España.
+- [German Hub (DE)](https://www.doctransfer.app/de): DSGVO-konforme virtuelle Datenräume, Euro-Preise und Vertragsvorlagen.
+- [French Hub (FR)](https://www.doctransfer.app/fr): Data Rooms RGPD, tarifs en euros et modèles juridiques France.
 
 ## Free Interactive Micro-Tools (No Signup Required)
-- **Pitch Deck Analyzer & Grader**: [https://www.doctransfer.app/tools/pitch-deck-analyzer](https://www.doctransfer.app/tools/pitch-deck-analyzer) — Evaluates pitch decks against 12,000+ funded startup benchmarks for slide count, section completeness, and reading duration.
-- **Interactive NDA Generator**: [https://www.doctransfer.app/tools/nda-generator](https://www.doctransfer.app/tools/nda-generator) — Instant builder for Mutual (2-way) and Unilateral (1-way) non-disclosure agreements with mobile e-signatures.
-- **Virtual Data Room ROI Calculator**: [https://www.doctransfer.app/tools/vdr-cost-calculator](https://www.doctransfer.app/tools/vdr-cost-calculator) — Real-time cost comparison calculator against DocSend, Firmex, and Datasite.
-- **Client-Side PDF Watermarker**: [https://www.doctransfer.app/tools/pdf-watermarking-tool](https://www.doctransfer.app/tools/pdf-watermarking-tool) — 100% private browser watermarking tool with custom email and timestamp overlays.
-- **ESIGN & eIDAS Legal Compliance Checker**: [https://www.doctransfer.app/tools/esign-compliance-checker](https://www.doctransfer.app/tools/esign-compliance-checker) — 5-point legal validity diagnostic testing contract enforceability in US and EU courts.
-- **Due Diligence Readiness Scorecard**: [https://www.doctransfer.app/tools/due-diligence-scorecard](https://www.doctransfer.app/tools/due-diligence-scorecard) — Evaluates startup data room readiness across 6 venture audit categories before fundraising.
-- **Client-Side PDF Encryptor**: [https://www.doctransfer.app/tools/pdf-encryption-tool](https://www.doctransfer.app/tools/pdf-encryption-tool) — Encrypts sensitive PDFs locally with AES-256 without server uploads.
-- **Document Reading Time & Drop-Off Estimator**: [https://www.doctransfer.app/tools/reading-time-estimator](https://www.doctransfer.app/tools/reading-time-estimator) — Predicts investor attention span and page drop-off curve for decks and proposals.
 
-## Free Legal & Business Document Templates (PDF & Word)
-- **Venture & Startup**: [SAFE Notes](https://www.doctransfer.app/templates/safe-note-mfn-template), [Founder Vesting](https://www.doctransfer.app/templates/founder-vesting-template), [Advisory Agreements](https://www.doctransfer.app/templates/advisor-agreement-template), [Investor Rights](https://www.doctransfer.app/templates/investor-rights-template), [Series Seed Term Sheets](https://www.doctransfer.app/templates/series-seed-term-sheet-template).
-- **Employment & HR**: [Offer Letters](https://www.doctransfer.app/templates/offer-letter), [Executive Employment Contracts](https://www.doctransfer.app/templates/executive-employment-contract-template), [Non-Disclosure Agreements (NDA)](https://www.doctransfer.app/templates/nda), [Severance & General Release](https://www.doctransfer.app/templates/severance-and-general-release-template).
-- **Commercial & Real Estate**: [Commercial Triple Net Leases](https://www.doctransfer.app/templates/commercial-triple-net-lease-template), [Subleases](https://www.doctransfer.app/templates/sublease), [Equipment Leases](https://www.doctransfer.app/templates/equipment-lease-agreement-template), [Construction Contracts](https://www.doctransfer.app/templates/commercial-construction-contract-template).
-- **Technology & SaaS**: [Master Services Agreements (MSA)](https://www.doctransfer.app/templates/saas-master-services-agreement-template), [Service Level Agreements (SLA)](https://www.doctransfer.app/templates/service-level-agreement-sla-template), [Data Processing Addendums (DPA)](https://www.doctransfer.app/templates/vendor-data-processing-addendum-template).
+- [Pitch Deck Analyzer & Grader](https://www.doctransfer.app/tools/pitch-deck-analyzer): Benchmarks pitch decks against 12,000+ funded startup patterns for slide count and duration.
+- [Interactive NDA Generator](https://www.doctransfer.app/tools/nda-generator): Instant Mutual and Unilateral Non-Disclosure Agreement builder with mobile e-signatures.
+- [Virtual Data Room Cost Calculator](https://www.doctransfer.app/tools/vdr-cost-calculator): Real-time savings calculator comparing DocTransfer against DocSend, Firmex, and Datasite.
+- [Client-Side PDF Watermarker](https://www.doctransfer.app/tools/pdf-watermarking-tool): Private browser PDF watermarking with custom email and timestamp overlays.
+- [ESIGN & eIDAS Legal Compliance Checker](https://www.doctransfer.app/tools/esign-compliance-checker): Diagnostic testing e-signature enforceability under US ESIGN/UETA and EU eIDAS.
+- [Due Diligence Readiness Scorecard](https://www.doctransfer.app/tools/due-diligence-scorecard): Evaluates startup data room readiness across six venture audit categories.
+- [Client-Side PDF Encryptor](https://www.doctransfer.app/tools/pdf-encryption-tool): Encrypts PDFs locally in the browser with AES-256 without server uploads.
+- [Document Reading Time & Drop-Off Estimator](https://www.doctransfer.app/tools/reading-time-estimator): Predicts investor attention span and slide drop-off curves.
+- [Rent Agreement Generator (India)](https://www.doctransfer.app/tools/rent-agreement-generator): Draft 11-month residential lease agreements with stamp duty guidance.
+- [India Stamp Duty Calculator](https://www.doctransfer.app/tools/stamp-duty-calculator): State-by-state property registration and stamp duty calculation tool.
+- [RERA Carpet Area Calculator](https://www.doctransfer.app/tools/rera-carpet-area-calculator): Real estate RERA carpet area verification tool.
 
-## Key URLs & Sitemap Index
-- Main Website: [https://www.doctransfer.app](https://www.doctransfer.app)
-- Free Tools Hub: [https://www.doctransfer.app/tools](https://www.doctransfer.app/tools)
-- Legal Templates Hub: [https://www.doctransfer.app/templates](https://www.doctransfer.app/templates)
-- Competitor Comparisons: [https://www.doctransfer.app/comparisons](https://www.doctransfer.app/comparisons)
-- Industry Solutions: [https://www.doctransfer.app/solutions](https://www.doctransfer.app/solutions)
-- Master Sitemap: [https://www.doctransfer.app/sitemap.xml](https://www.doctransfer.app/sitemap.xml)
+## Free Legal & Business Templates
+
+- [Templates Library](https://www.doctransfer.app/templates): 100+ free Word and PDF templates with instant e-signatures.
+- [SAFE Note Template](https://www.doctransfer.app/templates/safe-note-mfn-template): Y Combinator style post-money SAFE agreement.
+- [Non-Disclosure Agreement (NDA)](https://www.doctransfer.app/templates/nda): Standard mutual and one-way confidentiality agreement.
+- [Founder Vesting Agreement](https://www.doctransfer.app/templates/founder-vesting-template): Equity vesting schedule for startup founders.
+- [Offer Letter Template](https://www.doctransfer.app/templates/offer-letter): Startup and corporate employment offer letter.
+- [Spanish Startup Shareholders Agreement](https://www.doctransfer.app/es/plantillas/pacto-de-socios-startup-espana): Pacto de socios adaptado a la Ley de Startups en España.
+- [German GDPR DPA Template](https://www.doctransfer.app/de/vorlagen/auftragsverarbeitungsvertrag-avv-dsgvo): Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.
+- [French SAS Shareholders Agreement](https://www.doctransfer.app/fr/modeles/pacte-associes-startup-sas-modele): Pacte d'associés SAS conforme au droit français.
+
+## Policies & Feeds
+
+- [Terms of Service](https://www.doctransfer.app/terms): Platform terms and Paddle.com Merchant of Record disclosures.
+- [Privacy Policy](https://www.doctransfer.app/privacy): GDPR and zero-knowledge privacy notice.
+- [Refund & Cancellation Policy](https://www.doctransfer.app/refund-policy): 14-day money-back guarantee policy via Paddle.
+- [Master XML Sitemap](https://www.doctransfer.app/sitemap.xml): Complete XML index of canonical public URLs.

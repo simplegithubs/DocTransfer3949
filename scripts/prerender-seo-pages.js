@@ -32,7 +32,8 @@ function extractStringField(block, field) {
 
 function findObjectBlockBySlug(content, slug) {
   const escaped = slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const slugPropMatch = content.match(new RegExp(`(?:["'])?slug(?:["'])?:\\s*['"]${escaped}['"]`));
+  const topLevelMatch = content.match(new RegExp(`^\\s{2,6}(?:["'])?slug(?:["'])?:\\s*['"]${escaped}['"]`, 'm'));
+  const slugPropMatch = topLevelMatch || content.match(new RegExp(`(?:["'])?slug(?:["'])?:\\s*['"]${escaped}['"]`));
   const slugIndex = slugPropMatch
     ? slugPropMatch.index
     : (content.indexOf(`'${slug}'`) !== -1 ? content.indexOf(`'${slug}'`) : content.indexOf(`"${slug}"`));
@@ -68,74 +69,144 @@ function parseTitleAndDescription(content, slug) {
   };
 }
 
+function parseNamedSections(block, arrayField) {
+  const idx = block.search(new RegExp(`(?:["'])?${arrayField}(?:["'])?:\\s*\\[`));
+  if (idx === -1) return [];
+  const startBracket = block.indexOf('[', idx);
+  let depth = 0;
+  let endBracket = startBracket;
+  for (let i = startBracket; i < block.length; i++) {
+    if (block[i] === '[') depth++;
+    if (block[i] === ']') depth--;
+    if (depth === 0) { endBracket = i; break; }
+  }
+  const slice = block.slice(startBracket, endBracket + 1);
+  const items = [];
+  const pairRegex = /(?:["'])?(?:title|feature)(?:["'])?:\s*(["'`])((?:\\.|(?!\1).)*)\1[\s\r\n]*,[\s\r\n]*(?:["'])?(?:text|content|description)(?:["'])?:\s*(["'`])((?:\\.|(?!\3).)*)\3/g;
+  let m;
+  while ((m = pairRegex.exec(slice)) !== null) {
+    items.push({
+      title: m[2].replace(/\\'/g, "'").replace(/\\n/g, ' ').trim(),
+      text: m[4].replace(/\\'/g, "'").replace(/\\n/g, ' ').trim(),
+    });
+  }
+  return items;
+}
+
+function parseStringArray(block, arrayField) {
+  const idx = block.search(new RegExp(`(?:["'])?${arrayField}(?:["'])?:\\s*\\[`));
+  if (idx === -1) return [];
+  const startBracket = block.indexOf('[', idx);
+  let depth = 0;
+  let endBracket = startBracket;
+  for (let i = startBracket; i < block.length; i++) {
+    if (block[i] === '[') depth++;
+    if (block[i] === ']') depth--;
+    if (depth === 0) { endBracket = i; break; }
+  }
+  const slice = block.slice(startBracket, endBracket + 1);
+  const items = [];
+  const strRegex = /^\s*(["'])((?:\\.|(?!\1).)*)\1/gm;
+  let m;
+  while ((m = strRegex.exec(slice)) !== null) {
+    items.push(m[2].replace(/\\'/g, "'").trim());
+  }
+  return items;
+}
+
+function parseComparisonRows(block) {
+  const rows = [];
+  const rowRegex = /(?:["'])?feature(?:["'])?:\s*(["'])((?:\\.|(?!\1).)*)\1[\s\r\n]*,[\s\r\n]*(?:["'])?(?:docsend|competitor)(?:["'])?:\s*(["'])((?:\\.|(?!\3).)*)\3[\s\r\n]*,[\s\r\n]*(?:["'])?(?:doctransfer|docTransfer)(?:["'])?:\s*(["'])((?:\\.|(?!\5).)*)\5/g;
+  let m;
+  while ((m = rowRegex.exec(block)) !== null) {
+    rows.push({
+      feature: m[2].replace(/\\'/g, "'"),
+      competitor: m[4].replace(/\\'/g, "'"),
+      doctransfer: m[6].replace(/\\'/g, "'"),
+    });
+  }
+  if (rows.length === 0) {
+    const revRegex = /(?:["'])?feature(?:["'])?:\s*(["'])((?:\\.|(?!\1).)*)\1[\s\r\n]*,[\s\r\n]*(?:["'])?(?:doctransfer|docTransfer)(?:["'])?:\s*(["'])((?:\\.|(?!\3).)*)\3[\s\r\n]*,[\s\r\n]*(?:["'])?(?:docsend|competitor)(?:["'])?:\s*(["'])((?:\\.|(?!\5).)*)\5/g;
+    while ((m = revRegex.exec(block)) !== null) {
+      rows.push({
+        feature: m[2].replace(/\\'/g, "'"),
+        doctransfer: m[4].replace(/\\'/g, "'"),
+        competitor: m[6].replace(/\\'/g, "'"),
+      });
+    }
+  }
+  if (rows.length === 0) {
+    const sideRegex = /(?:["'])?capability(?:["'])?:\s*(["'])((?:\\.|(?!\1).)*)\1[\s\r\n]*,[\s\r\n]*(?:["'])?docTransferVal(?:["'])?:\s*(["'])((?:\\.|(?!\3).)*)\3[\s\r\n]*,[\s\r\n]*(?:["'])?competitorVal(?:["'])?:\s*(["'])((?:\\.|(?!\5).)*)\5/g;
+    while ((m = sideRegex.exec(block)) !== null) {
+      rows.push({
+        feature: m[2].replace(/\\'/g, "'"),
+        doctransfer: m[4].replace(/\\'/g, "'"),
+        competitor: m[6].replace(/\\'/g, "'"),
+      });
+    }
+  }
+  return rows;
+}
+
 function parseFullPageData(content, slug) {
   const block = findObjectBlockBySlug(content, slug);
   if (!block) return null;
 
   const result = {};
 
-  // Extract category
-  const catMatch = block.match(/(?:["'])?category(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (catMatch) result.category = catMatch[1];
+  const simpleFields = [
+    'category', 'title', 'metaTitle', 'name', 'term', 'templateName',
+    'verdict', 'overview', 'valueProp', 'competitorName', 'socialProof',
+    'tagline', 'headline', 'subheadline', 'howToTitle', 'industryName',
+    'complianceNotes', 'introduction', 'instructions', 'excerpt',
+    'shortDefinition', 'fullDefinition', 'estimatedTime', 'author', 'publishedDate',
+    'boilerplateTitle'
+  ];
+  for (const field of simpleFields) {
+    const val = extractStringField(block, field);
+    if (val) result[field] = val.replace(/\\'/g, "'");
+  }
+  if (!result.description) {
+    const descVal = extractStringField(block, 'description') || extractStringField(block, 'metaDescription');
+    if (descVal) result.description = descVal.replace(/\\'/g, "'");
+  }
 
-  // Extract title
-  const titleMatch = block.match(/(?:["'])?title(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (titleMatch) result.title = titleMatch[1];
+  // Extract body/template/blog/solution sections (supports both single and double quoted keys)
+  const bodySections = parseNamedSections(block, 'bodySections');
+  const boilerplateSections = parseNamedSections(block, 'boilerplateSections');
+  const blogSections = parseNamedSections(block, 'sections');
+  const painPoints = parseNamedSections(block, 'painPoints');
+  const docsendLimitations = parseNamedSections(block, 'docsendLimitations');
+  const keyBenefits = parseNamedSections(block, 'keyBenefits');
+  const featureObjects = parseNamedSections(block, 'features');
+  const howItWorks = parseNamedSections(block, 'howItWorks');
 
-  // Extract metaTitle
-  const metaTitleMatch = block.match(/(?:["'])?metaTitle(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (metaTitleMatch) result.metaTitle = metaTitleMatch[1];
+  if (bodySections.length > 0) result.bodySections = bodySections;
+  if (boilerplateSections.length > 0) result.boilerplateSections = boilerplateSections;
+  if (blogSections.length > 0) result.blogSections = blogSections;
+  if (painPoints.length > 0) result.painPoints = painPoints;
+  if (docsendLimitations.length > 0) result.docsendLimitations = docsendLimitations;
+  if (keyBenefits.length > 0) result.keyBenefits = keyBenefits;
+  if (featureObjects.length > 0) result.featureObjects = featureObjects;
+  if (howItWorks.length > 0) result.howItWorks = howItWorks;
 
-  // Extract description
-  const descMatch = block.match(/(?:["'])?description(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (descMatch) result.description = descMatch[1].replace(/\\n/g, ' ').trim();
+  const stringFeatures = parseStringArray(block, 'features');
+  const stringBenefits = parseStringArray(block, 'benefits');
+  if (stringFeatures.length > 0) result.stringFeatures = stringFeatures;
+  if (stringBenefits.length > 0) result.stringBenefits = stringBenefits;
 
-  // Extract verdict
-  const verdictMatch = block.match(/(?:["'])?verdict(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (verdictMatch) result.verdict = verdictMatch[1];
+  const comparisonRows = parseComparisonRows(block);
+  if (comparisonRows.length > 0) result.comparisonRows = comparisonRows;
 
-  // Extract overview
-  const overviewMatch = block.match(/(?:["'])?overview(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (overviewMatch) result.overview = overviewMatch[1];
-
-  // Extract valueProp
-  const valuePropMatch = block.match(/(?:["'])?valueProp(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (valuePropMatch) result.valueProp = valuePropMatch[1];
-
-  // Extract competitorName
-  const compMatch = block.match(/(?:["'])?competitorName(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (compMatch) result.competitorName = compMatch[1];
-
-  // Extract socialProof (gen-z pages)
-  const socialMatch = block.match(/(?:["'])?socialProof(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (socialMatch) result.socialProof = socialMatch[1];
-
-  // Extract tagline (gen-z pages)
-  const taglineMatch = block.match(/(?:["'])?tagline(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (taglineMatch) result.tagline = taglineMatch[1];
-
-  // Extract headline (gen-z pages)
-  const headlineMatch = block.match(/(?:["'])?headline(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (headlineMatch) result.headline = headlineMatch[1];
-
-  // Extract howToTitle
-  const howToMatch = block.match(/(?:["'])?howToTitle(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (howToMatch) result.howToTitle = howToMatch[1];
-
-  // Extract industryName
-  const industryMatch = block.match(/(?:["'])?industryName(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (industryMatch) result.industryName = industryMatch[1];
-
-  // Extract complianceNotes
-  const complianceMatch = block.match(/(?:["'])?complianceNotes(?:["'])?:\s*['"]([^'"]+)['"]/);
-  if (complianceMatch) result.complianceNotes = complianceMatch[1];
-
-  // Extract FAQs
+  // Extract FAQs (supports multi-line & single/double-quoted keys)
   const faqs = [];
-  const faqRegex = /(?:["'])?question(?:["'])?:\s*(["'])((?:\\.|(?!\1).)*)\1,\s*(?:["'])?answer(?:["'])?:\s*(["'])((?:\\.|(?!\3).)*)\3/g;
+  const faqRegex = /(?:["'])?question(?:["'])?:\s*(["'])((?:\\.|(?!\1).)*)\1[\s\r\n]*,[\s\r\n]*(?:["'])?answer(?:["'])?:\s*(["'])((?:\\.|(?!\3).)*)\3/g;
   let faqMatch;
   while ((faqMatch = faqRegex.exec(block)) !== null) {
-    faqs.push({ question: faqMatch[2], answer: faqMatch[4] });
+    faqs.push({
+      question: faqMatch[2].replace(/\\'/g, "'").replace(/\\n/g, ' ').trim(),
+      answer: faqMatch[4].replace(/\\'/g, "'").replace(/\\n/g, ' ').trim(),
+    });
   }
   if (faqs.length > 0) result.faqs = faqs;
 
@@ -204,8 +275,9 @@ function collectAllRoutes() {
   };
 
   // Static routes & Hubs (English canonical + hreflang)
-  routes.push({ path: '/', lang: 'en', alternates: coreAlternates.home, title: 'DocTransfer — #1 Free DocSend Alternative & Secure Virtual Data Room', description: 'Share pitch decks, contracts & due diligence vaults with client-side AES-256 encryption, dynamic recipient watermarking, and real-time page analytics. 100% Free — no credit card required.', bodyContent: 'DocTransfer is the best free DocSend alternative for secure document sharing. Share pitch decks, legal documents, and sensitive files with end-to-end encryption, dynamic watermarking, and real-time page-by-page analytics. Features include e-signatures, password protection, virtual data rooms, and document tracking. Start sharing documents securely for free today.' });
-  routes.push({ path: '/pricing', lang: 'en', alternates: coreAlternates.pricing, title: 'DocTransfer Pricing — 100% Free Tier & Affordable Virtual Data Rooms', description: 'Compare DocTransfer pricing plans. Start free forever with premium document sharing features, or upgrade for advanced analytics and team collaboration. 100% Free — no credit card required.', bodyContent: 'DocTransfer Pricing Plans. Free tier includes unlimited document sharing, e-signatures, page-by-page analytics, dynamic watermarking, and password protection. Premium plans available for advanced virtual data rooms, custom branding, and enterprise security features.' });
+  routes.push({ path: '/dataroom', noindex: true, lang: 'en', title: 'Virtual Data Room Workspace | DocTransfer', description: 'Sign in to access your DocTransfer Virtual Data Room workspace, deal analytics, and e-signature portal.', bodyContent: 'DocTransfer Virtual Data Room Workspace. Sign in to upload encrypted documents, configure recipient watermarks, and review deal analytics.' });
+  routes.push({ path: '/', lang: 'en', alternates: coreAlternates.home, title: 'DocTransfer — Free DocSend Alternative & Virtual Data Room', description: 'Share pitch decks, contracts & due diligence vaults with AES-256 encryption, dynamic watermarks, and page analytics. Free core plan.', bodyContent: 'DocTransfer is a zero-knowledge Virtual Data Room and secure document sharing platform built for startups, M&A advisors, real estate brokerages, and legal teams. Replace expensive per-seat tools with unlimited free document tracking links, dynamic recipient watermarks (stamping email, phone, and IP), click-through NDA gates, legally binding ESIGN and eIDAS e-signatures, and multi-party data rooms.' });
+  routes.push({ path: '/pricing', lang: 'en', alternates: coreAlternates.pricing, title: 'DocTransfer Pricing — Free Tier & Virtual Data Rooms', description: 'Compare DocTransfer plans: Free ($0), Pro ($29/mo), Business ($79/mo), VDR Enterprise ($199/mo), and 90-Day Single-Deal Pass ($299).', bodyContent: 'DocTransfer offers institutional Virtual Data Rooms, strict DRM controls, click-through NDA gates, and unlimited free document tracking links with zero per-seat pricing traps. Start on our Free Forever tier ($0/month) with unlimited shared links, AES-256-GCM encryption, dynamic watermarks, and legally binding ESIGN/eIDAS e-signatures. Paid upgrades processed securely by Paddle.com (Merchant of Record) include Pro Dealmaker ($29/mo or ₹999/£23/€27), Business & Agency ($79/mo or ₹2,499/£63/€74), VDR Enterprise ($199/mo or ₹6,999/£159/€185), and a one-time 90-Day Single-Deal VDR Pass ($299) with a 14-day refund window.' });
   routes.push({ path: '/comparisons', title: 'Document Security & VDR Comparisons (2027 Guide) | DocTransfer', description: 'Compare DocTransfer with other document sharing platforms. See detailed feature comparisons with DocSend, PandaDoc, DocuSign, and more. 100% Free — no credit card required.', bodyContent: 'Compare DocTransfer with leading document sharing platforms. Detailed feature, pricing, and security comparisons with DocuSign, PandaDoc, Adobe Sign, DocSend, and more. See why DocTransfer offers better value with free e-signatures, end-to-end encryption, and page-level analytics.' });
   routes.push({ path: '/alternatives', title: 'Top Free Document Sharing & E-Signature Alternatives (2027) | DocTransfer', description: 'Explore the best alternatives to popular document sharing platforms. Find the right free DocSend, DocuSign, and PandaDoc alternatives for your needs. 100% Free — no credit card required.', bodyContent: 'Explore the best alternatives to popular document sharing and e-signature platforms. DocTransfer is the leading free alternative to DocuSign, PandaDoc, DocSend, and Adobe Sign. Get unlimited signatures, encrypted document sharing, and real-time analytics without expensive subscriptions.' });
   routes.push({ path: '/templates', lang: 'en', alternates: coreAlternates.templates, title: '100+ Free Legal & Business Document Templates (Word & PDF Download) — DocTransfer', description: 'Download, customize, and electronically sign 100+ legal contracts, NDAs, HR agreements, and business forms for free. 100% Free — no credit card required.', bodyContent: 'Free Legal Document Templates. Access 100+ standardized contracts, non-disclosure agreements, offer letters, lease agreements, and corporate resolutions. Legally binding and fully customizable.' });
@@ -238,15 +310,14 @@ function collectAllRoutes() {
     { path: '/fr/alternative-docsend', lang: 'fr', alternates: coreAlternates.conquest, title: 'Meilleure Alternative Gratuite à DocSend en Français (2027) | DocTransfer', description: 'Remplacez DocSend sans frais cachés par utilisateur : suivi page par page, clause NDA intégrée et chiffrement zero-knowledge.', bodyContent: 'L’alternative européenne abordable et conforme au RGPD pour remplacer DocSend et PandaDoc.' },
     { path: '/fr/outils', lang: 'fr', alternates: coreAlternates.tools, title: 'Outils PDF Gratuits (Filigrane, Générateur NDA, Calculateur) | DocTransfer', description: 'Suite gratuite en ligne : ajouter un filigrane PDF, créer un NDA et estimer vos économies de Data Room sans inscription.', bodyContent: 'Outils gratuits exécutés localement dans votre navigateur pour protéger vos documents confidentiels.' }
   );
-  routes.push({ path: '/research', title: 'State of Document Security & Pitch Deck Benchmarks - DocTransfer Research', description: 'Empirical research and data on investor reading habits, NDA execution velocity, and data room security benchmarks.', bodyContent: 'DocTransfer Research & Industry Benchmarks. Data-driven insights on pitch deck engagement, contract signing velocity, and cloud file security trends.' });
-  routes.push({ path: '/blog', title: 'Blog - DocTransfer | Document Security & Sharing Guides', description: 'Expert guides on document security, e-signatures, and secure file sharing. Learn best practices for protecting sensitive business documents.', bodyContent: 'The DocTransfer Blog. Expert guides on document security, electronic signatures, secure file sharing, and business document management. Learn best practices for protecting sensitive documents, understanding NDA agreements, and managing contracts digitally.' });
-  routes.push({ path: '/press', title: 'Press Kit & Official Trust Badges - DocTransfer', description: 'Download official DocTransfer trust badges, logos, and media resources. Embed verified e-signature and encryption badges on your site.', bodyContent: 'DocTransfer Press Kit & Media Resources. Download verified security and trust badges for pitch decks, investor data rooms, and website footers. Contact our media relations team.' });
-  routes.push({ path: '/sitemap-directory', title: 'DocTransfer Resource & Document Directory', description: 'Browse our complete directory of document signing templates, e-signature comparison matrices, and secure workflow solutions by industry.', bodyContent: 'DocTransfer Resource & Document Directory. Access our complete programmatic repository of legally binding templates, alternative comparisons, and industry compliance hubs.' });
-  routes.push({ path: '/tools/rent-agreement-generator', title: '11-Month Rent Agreement Online Maker (India) - DocTransfer', description: 'Draft legally compliant 11-month residential rental agreements for Bangalore, Mumbai, Delhi, and all Indian cities.', bodyContent: '11-Month Rent Agreement Online Maker. Draft, calculate stamp duty, download PDF and electronically sign residential lease agreements in India under the Indian Contract Act 1872.' });
-  routes.push({ path: '/privacy', title: 'Privacy Policy (DPDP Act 2023 & GDPR) - DocTransfer', description: 'DocTransfer Privacy Policy compliant with the Digital Personal Data Protection (DPDP) Act 2023 and GDPR.', bodyContent: 'Privacy Policy. Zero-knowledge data architecture, personal data processing, Data Principal rights, and Grievance Officer contacts.' });
-  routes.push({ path: '/terms', title: 'Terms of Service (IT Act 2000) - DocTransfer', description: 'DocTransfer Terms of Service governed by the Information Technology Act 2000 and Indian Contract Act 1872.', bodyContent: 'Terms of Service. Service rules, electronic signature admissibility under IT Act 2000 Section 5 and 10A, arbitration, and acceptable use.' });
-  routes.push({ path: '/refund-policy', title: 'Cancellation & Refund Policy - DocTransfer', description: 'DocTransfer Cancellation & Refund Policy with 14-day money-back guarantee for Pro plans.', bodyContent: 'Cancellation and Refund Policy. Free tier guidelines, 14-day refund window, and cancellation terms.' });
-  routes.push({ path: '/contact', title: 'Contact & Grievance Redressal - DocTransfer', description: 'Contact DocTransfer support and statutory IT Rules 2021 Grievance Redressal Officer.', bodyContent: 'Contact Us & Statutory Grievance Redressal. Reach our engineering, enterprise sales, or statutory Grievance Officer.' });
+  routes.push({ path: '/research', title: 'Document Security & Pitch Deck Benchmarks | DocTransfer Research', description: 'Empirical benchmarks on investor reading habits, NDA execution velocity, and zero-knowledge Virtual Data Room security.', bodyContent: 'DocTransfer Research & Industry Benchmarks. Independent empirical telemetry analyzing how venture capital investors read pitch decks, average slide dwell times, late-stage due diligence folder behavior, NDA gate conversion impact, and zero-knowledge cryptographic adoption across global M&A and real estate transactions.' });
+  routes.push({ path: '/blog', title: 'DocTransfer Blog — Document Security & VDR Guides', description: 'Practical guides on zero-knowledge document sharing, e-signatures, click-through NDAs, and Virtual Data Room best practices.', bodyContent: 'The DocTransfer Blog. Practical playbooks on zero-knowledge encryption, e-signature enforceability under ESIGN Act and eIDAS, click-through NDA workflows, investor pitch deck tracking analytics, and lowering Virtual Data Room overhead.' });
+  routes.push({ path: '/press', title: 'Press Kit & Official Trust Badges | DocTransfer', description: 'Download official DocTransfer trust badges, logos, and media resources for investor data rooms and deal portals.', bodyContent: 'DocTransfer Press Kit & Media Resources. Access verified security and trust badges, brand guidelines, zero-knowledge technical summaries, and media contact details for publications covering document security, prop-tech closings, and fundraising analytics.' });
+  routes.push({ path: '/sitemap-directory', title: 'DocTransfer Public Resource & Template Directory', description: 'Browse every free legal template, competitor comparison, interactive tool, and compliance solution hosted on DocTransfer.', bodyContent: 'DocTransfer Public Resource Directory. Navigate our complete structured library of free Word and PDF templates, competitor comparisons, interactive deal calculators, security glossary definitions, and localized European legal hubs.' });
+  routes.push({ path: '/privacy', title: 'Privacy Policy (GDPR & DPDP Act 2023) | DocTransfer', description: 'DocTransfer Privacy Policy explaining zero-knowledge AES-256 encryption, data processing, GDPR rights, and Paddle.com billing.', bodyContent: 'DocTransfer Privacy Policy. Confidential files uploaded into Zero-Knowledge Vaults are encrypted locally in your browser with AES-256-GCM before transmission so DocTransfer cannot inspect decrypted file contents. Payment transactions are processed by Paddle.com (Merchant of Record). Covers GDPR, UK GDPR, and India DPDP Act 2023 Data Principal rights, retention, cookies, and Grievance Officer contact details.' });
+  routes.push({ path: '/terms', title: 'Terms of Service | DocTransfer', description: 'DocTransfer Terms of Service covering account rules, e-signature validity, Paddle.com billing, and acceptable use.', bodyContent: 'DocTransfer Terms of Service. Governs access to secure document tracking, Virtual Data Rooms, and electronic signature execution under the US ESIGN Act, UETA, EU eIDAS, and Indian Information Technology Act 2000. All paid subscriptions (Pro $29/mo, Business $79/mo, VDR $199/mo, 90-Day Pass $299) are processed by Paddle.com as Merchant of Record with a 14-day refund window.' });
+  routes.push({ path: '/refund-policy', title: '14-Day Refund & Cancellation Policy | DocTransfer', description: 'DocTransfer 14-day money-back guarantee and subscription cancellation policy processed via Paddle.com (Merchant of Record).', bodyContent: 'DocTransfer Cancellation & Refund Policy. Every paid DocTransfer plan ($29 Pro, $79 Business, $199 VDR Enterprise, and $299 90-Day Single-Deal VDR Pass) is processed by Paddle.com as Merchant of Record and includes a full 14-day refund window from purchase date with zero restocking fees and instant self-serve subscription cancellation.' });
+  routes.push({ path: '/contact', title: 'Contact Support & Grievance Redressal | DocTransfer', description: 'Contact DocTransfer support, billing inquiries via Paddle, enterprise data room setup, and Grievance Redressal Officer.', bodyContent: 'Contact DocTransfer Support & Grievance Redressal. Reach our engineering team for security disclosures, enterprise Virtual Data Room onboarding, billing or 14-day refund requests via Paddle.com, or statutory IT Rules 2021 Grievance Officer inquiries.' });
 
   // Dynamic SEO pages from seoPages.ts
   const seoPagesPath = path.resolve('src/data/seoPages.ts');
@@ -280,7 +351,7 @@ function collectAllRoutes() {
       const content = fs.readFileSync(filePath, 'utf8');
 
       if (file.toLowerCase().includes('templates')) {
-        const slugRegex = /(?:["'])?slug(?:["'])?:\s*['"]([^'"]+)['"]/g;
+        const slugRegex = /^\s{2,4}(?:["'])?slug(?:["'])?:\s*['"]([^'"]+)['"]/gm;
         let match;
         while ((match = slugRegex.exec(content)) !== null) {
           const slug = match[1];
@@ -318,7 +389,7 @@ function collectAllRoutes() {
   const templateSeoPath = path.resolve('src/data/templateSeoData.ts');
   if (fs.existsSync(templateSeoPath)) {
     const content = fs.readFileSync(templateSeoPath, 'utf8');
-    const slugRegex = /slug:\s*['"]([^'"]+)['"]/g;
+    const slugRegex = /^\s{2,6}slug:\s*['"]([^'"]+)['"]/gm;
     const existingPaths = new Set(routes.map(r => r.path));
     let match;
     while ((match = slugRegex.exec(content)) !== null) {
@@ -366,7 +437,7 @@ function collectAllRoutes() {
   const integrationsPath = path.resolve('src/data/integrationsData.ts');
   if (fs.existsSync(integrationsPath)) {
     const content = fs.readFileSync(integrationsPath, 'utf8');
-    const regex = /slug:\s*['"]([^'"]+)['"]/g;
+    const regex = /^\s{2,4}slug:\s*['"]([^'"]+)['"]/gm;
     let match;
     while ((match = regex.exec(content)) !== null) {
       const slug = match[1];
@@ -386,7 +457,7 @@ function collectAllRoutes() {
   const glossaryPath = path.resolve('src/data/glossaryData.ts');
   if (fs.existsSync(glossaryPath)) {
     const content = fs.readFileSync(glossaryPath, 'utf8');
-    const regex = /slug:\s*['"]([^'"]+)['"]/g;
+    const regex = /^\s{2,4}slug:\s*['"]([^'"]+)['"]/gm;
     let match;
     while ((match = regex.exec(content)) !== null) {
       const slug = match[1];
@@ -406,7 +477,7 @@ function collectAllRoutes() {
   const solutionsPath = path.resolve('src/data/solutionsData.ts');
   if (fs.existsSync(solutionsPath)) {
     const content = fs.readFileSync(solutionsPath, 'utf8');
-    const regex = /slug:\s*['"]([^'"]+)['"]/g;
+    const regex = /^\s{2,4}slug:\s*['"]([^'"]+)['"]/gm;
     let match;
     while ((match = regex.exec(content)) !== null) {
       const slug = match[1];
@@ -426,7 +497,7 @@ function collectAllRoutes() {
   const conquestPath = path.resolve('src/data/conquestData.ts');
   if (fs.existsSync(conquestPath)) {
     const content = fs.readFileSync(conquestPath, 'utf8');
-    const regex = /slug:\s*['"]([^'"]+)['"]/g;
+    const regex = /^\s{2,4}slug:\s*['"]([^'"]+)['"]/gm;
     let match;
     while ((match = regex.exec(content)) !== null) {
       const slug = match[1];
@@ -446,7 +517,7 @@ function collectAllRoutes() {
   const toolsPath = path.resolve('src/data/toolsData.ts');
   if (fs.existsSync(toolsPath)) {
     const content = fs.readFileSync(toolsPath, 'utf8');
-    const regex = /slug:\s*['"]([^'"]+)['"]/g;
+    const regex = /^\s{2,4}slug:\s*['"]([^'"]+)['"]/gm;
     let match;
     while ((match = regex.exec(content)) !== null) {
       const slug = match[1];
@@ -504,10 +575,26 @@ function collectAllRoutes() {
   systemTemplates.forEach(slug => {
     const p = `/templates/${slug}`;
     if (!existingPaths.has(p)) {
+      const pretty = slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
       routes.push({
         path: p,
-        title: `Free ${slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())} Template - DocTransfer`,
-        description: `Download and use a free ${slug.replace(/-/g, ' ')} template. Customize, sign electronically, and share securely with DocTransfer.`,
+        title: slug === 'purchase-order'
+          ? `Free Standard Purchase Order Form | DocTransfer`
+          : `Free ${pretty} Template | DocTransfer`,
+        description: `Download and customize a free ${slug.replace(/-/g, ' ')} template. Sign electronically and share securely.`,
+        pageData: {
+          templateName: pretty,
+          introduction: `Use DocTransfer's free ${pretty} template to standardize your agreement workflow, avoid missing legal clauses, and collect legally binding signatures from any browser without forcing recipients to create an account.`,
+          instructions: `1. Open the interactive ${pretty} builder on DocTransfer. 2. Enter party names, dates, commercial terms, and jurisdiction details. 3. Export a clean PDF or send a tracked signing link protected by AES-256 encryption, dynamic watermarks, and tamper-proof audit logs.`,
+          boilerplateSections: [
+            { title: `1. Key Provisions in a ${pretty}`, text: `A clear ${pretty} sets expectations around party responsibilities, deliverables or payment terms, confidentiality obligations, termination rights, and governing law so disputes are avoided before execution.` },
+            { title: '2. Zero-Knowledge Encryption & E-Signature Validity', text: 'Documents shared and executed on DocTransfer are encrypted client-side with AES-256-GCM and sealed under US ESIGN Act, UETA, and EU eIDAS standards with IP, email, and SHA-256 hash verification.' }
+          ],
+          faqs: [
+            { question: `Is this ${pretty} template free to download and e-sign?`, answer: `Yes. You can customize, download as PDF, and collect legally binding digital signatures on this ${pretty} completely free with zero credit card required.` },
+            { question: 'Do signers need a DocTransfer account?', answer: 'No. Recipients can review and sign directly on mobile or desktop without creating an account.' }
+          ]
+        }
       });
     }
   });
@@ -522,60 +609,150 @@ function collectAllRoutes() {
 // 2. Build SEO body content HTML from page data
 // ============================================================
 
-function buildSEOBodyContent(route) {
+function normalizeYearText(text) {
+  if (!text) return '';
+  return text
+    .replace(/\s*\((?:2024|2025|2026|2027)(?:\s+(?:Comparison|Review|Guide))?\)/gi, '')
+    .replace(/\b(2024|2025|2026)\b/g, '2027')
+    .replace(/\b2027\s+2027\b/g, '2027')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function buildHubLinksHtml(routePath, allRoutes) {
+  if (!allRoutes || allRoutes.length === 0) return '';
+  const publicRoutes = allRoutes.filter(r => !r.noindex && r.path && r.path !== '/');
+
+  if (routePath === '/sitemap-directory') {
+    const items = publicRoutes
+      .map(r => {
+        const label = (r.title || r.path).split(' | ')[0].split(' — ')[0];
+        return `        <li><a href="${BASE_URL}${r.path}">${escapeHtml(label)}</a></li>`;
+      })
+      .join('\n');
+    return `<h2>Complete Public Resource Directory (${publicRoutes.length} Pages)</h2>\n      <ul>\n${items}\n      </ul>`;
+  }
+
+  const hubPrefixes = [
+    '/templates', '/solutions', '/tools', '/alternatives', '/comparisons',
+    '/integrations', '/glossary', '/docsend-alternative', '/blog',
+    '/es/plantillas', '/de/vorlagen', '/fr/modeles'
+  ];
+  if (hubPrefixes.includes(routePath)) {
+    let children = publicRoutes.filter(r => r.path.startsWith(`${routePath}/`));
+    if (routePath === '/alternatives') {
+      const extraChildren = publicRoutes.filter(r =>
+        r.path.startsWith('/how-to/') || r.path.startsWith('/industry/') || r.path.startsWith('/gen-z/')
+      );
+      children = children.concat(extraChildren);
+    }
+    if (children.length > 0) {
+      const items = children
+        .map(r => {
+          const label = (r.title || r.path).split(' | ')[0].split(' — ')[0];
+          return `        <li><a href="${BASE_URL}${r.path}">${escapeHtml(label)}</a></li>`;
+        })
+        .join('\n');
+      return `<h2>All Guides & Resources (${children.length})</h2>\n      <ul>\n${items}\n      </ul>`;
+    }
+  }
+  return '';
+}
+
+function buildSEOBodyContent(route, allRoutes = []) {
   const { title, description, pageData, expandedContent, bodyContent } = route;
+
+  // Dedicated rich below-the-fold static crawl section on '/' (uses <h2> only; #app-hero-shell renders the single <h1>)
+  if (route.path === '/') {
+    return `
+      <h2>Zero-Knowledge Architecture & Document Intelligence</h2>
+      <p>${escapeHtml(bodyContent)}</p>
+      <p>Every PDF, pitch deck, financial model, and closing binder uploaded to DocTransfer is encrypted locally inside your browser using AES-256-GCM Web Crypto before leaving your device. Senders gain second-by-second page dwell analytics, dynamic recipient watermarking, strict print and copy lockout, remote 1-click access revocation, and cryptographically sealed audit logs compliant with EU GDPR, US ESIGN Act, eIDAS, DIFC, and UAE PDPL.</p>
+      <h2>Transparent Global Plans (Processed by Paddle.com)</h2>
+      <ul>
+        <li><strong>Free Forever ($0/mo):</strong> Unlimited document tracking links, page-by-page telemetry, dynamic watermarks, AES-256 encryption, and free ESIGN/eIDAS e-signatures.</li>
+        <li><strong>Pro Dealmaker ($29/mo | ₹999 INR | £23 GBP | €27 EUR):</strong> 100 shared deal links/month, strict DRM print/copy lockout, click-through NDA gate, and self-destruct timers.</li>
+        <li><strong>Business &amp; Agency ($79/mo | ₹2,499 INR | £63 GBP | €74 EUR):</strong> 1,000 deal links/month, 5 seats, white-label CNAME domain, geo-fencing, and WhatsApp hot-lead alerts.</li>
+        <li><strong>VDR Enterprise ($199/mo | ₹6,999 INR | £159 GBP | €185 EUR):</strong> Unlimited Virtual Data Rooms, 2GB uploads, 15 seats + unlimited guests, isolated bidder Chinese walls, Q&amp;A, and Bates ZIP export.</li>
+        <li><strong>90-Day Single-Deal VDR Pass ($299 one-time):</strong> Full Enterprise VDR for 1 transaction with zero recurring auto-renewal and a 14-day refund window.</li>
+      </ul>
+      <h2>Explore Deal Room Hubs, Free Tools &amp; Localized Portals</h2>
+      <ul>
+        <li><a href="https://www.doctransfer.app/pricing">Pricing &amp; Plans Comparison</a></li>
+        <li><a href="https://www.doctransfer.app/docsend-alternative">DocSend Alternative Migration Guides</a></li>
+        <li><a href="https://www.doctransfer.app/alternatives">Competitor Alternatives (DocuSign, PandaDoc, Adobe Sign, Datasite)</a></li>
+        <li><a href="https://www.doctransfer.app/comparisons">Side-by-Side VDR &amp; E-Signature Comparisons</a></li>
+        <li><a href="https://www.doctransfer.app/tools">11 Free Interactive Deal Tools (Pitch Deck Analyzer, NDA Generator, VDR Cost Calculator)</a></li>
+        <li><a href="https://www.doctransfer.app/templates">100+ Free Legal &amp; Deal Templates (SAFE Notes, NDAs, Lease Agreements)</a></li>
+        <li><a href="https://www.doctransfer.app/solutions">Industry Solutions (M&amp;A, Venture Capital, Real Estate, Legal, Healthcare)</a></li>
+        <li><a href="https://www.doctransfer.app/integrations">Cloud &amp; CRM Integrations (Google Drive, Dropbox, Salesforce, HubSpot, Slack)</a></li>
+        <li><a href="https://www.doctransfer.app/glossary">Document Security &amp; Compliance Glossary</a></li>
+        <li><a href="https://www.doctransfer.app/blog">Security Guides &amp; Playbooks Blog</a></li>
+        <li><a href="https://www.doctransfer.app/research">DocTransfer Empirical Pitch Deck Benchmarks</a></li>
+        <li><a href="https://www.doctransfer.app/sitemap-directory">Complete Resource Directory (All Pages)</a></li>
+        <li><a href="https://www.doctransfer.app/es">DocTransfer España (RGPD &amp; EUR)</a> · <a href="https://www.doctransfer.app/de">DocTransfer Deutschland (DSGVO &amp; EUR)</a> · <a href="https://www.doctransfer.app/fr">DocTransfer France (RGPD &amp; EUR)</a></li>
+        <li><a href="https://www.doctransfer.app/privacy">Privacy Policy</a> · <a href="https://www.doctransfer.app/terms">Terms of Service</a> · <a href="https://www.doctransfer.app/refund-policy">14-Day Refund Policy</a></li>
+      </ul>`;
+  }
 
   // If static body content was provided directly (for core or localized pages)
   if (bodyContent) {
     const lang = route.lang || 'en';
     const localizedCopy = {
       es: {
-        secH2: 'Seguridad Documental y Salas de Datos Virtuales (RGPD)',
-        secP: 'DocTransfer ofrece cifrado client-side AES-256-GCM zero-knowledge, marca de agua dinámica por destinatario (email, teléfono e IP), analítica por página y registro de auditoría válido bajo RGPD y eIDAS.',
+        secH2: 'Seguridad Documental Zero-Knowledge y Precios Transparentes',
+        secP: 'DocTransfer ofrece cifrado client-side AES-256-GCM zero-knowledge, marca de agua dinámica por destinatario (email, teléfono e IP), analítica por página, puertas NDA previas al acceso y registro de auditoría válido bajo RGPD (UE / AEPD), ESIGN y eIDAS. Planes en euros sin coste oculto por usuario: Gratis Permanente (€0), Pro Dealmaker (€27/mes), Business & Agencias (€74/mes), Data Room VDR Enterprise (€185/mes) y Pase Operación Única de 90 días (€279 pago único).',
         resH2: 'Recursos y Herramientas en Español',
         links: [
-          { href: 'https://www.doctransfer.app/es/pricing', text: 'Precios DocTransfer en Euros (€0 Gratis / €27 Pro / €74 Business)' },
+          { href: 'https://www.doctransfer.app/es/pricing', text: 'Precios DocTransfer en Euros (€0 Gratis / €27 Pro / €74 Business / €185 VDR)' },
           { href: 'https://www.doctransfer.app/es/plantillas', text: 'Plantillas Legales Gratis (Contrato de Arras, Pacto de Socios, NDA)' },
           { href: 'https://www.doctransfer.app/es/soluciones', text: 'Soluciones por Sector (Inmobiliaria, Startups, Asesorías RGPD)' },
           { href: 'https://www.doctransfer.app/es/alternativa-docsend', text: 'Alternativa Gratis a DocSend en Español' },
+          { href: 'https://www.doctransfer.app/es/herramientas', text: 'Herramientas PDF Gratis Online' },
         ],
-        cta: '<a href="https://www.doctransfer.app/es/pricing">Empezar Gratis</a> — Sin tarjeta de crédito.',
+        cta: '<a href="https://www.doctransfer.app/es/pricing">Empezar Gratis</a> — Sin tarjeta de crédito y con garantía de reembolso de 14 días.',
       },
       de: {
-        secH2: 'DSGVO-konforme Dokumentensicherheit & Virtuelle Datenräume',
-        secP: 'DocTransfer bietet clientseitige AES-256-GCM Zero-Knowledge-Verschlüsselung, dynamische Empfänger-Wasserzeichen (E-Mail, Telefon & IP), seitenweise Leseanalysen und eIDAS/DSGVO-konforme Audit-Protokolle.',
-        resH2: 'Deutsche Vorlagen & Tools',
+        secH2: 'DSGVO-konforme Dokumentensicherheit, Virtuelle Datenräume & Euro-Tarife',
+        secP: 'DocTransfer bietet clientseitige AES-256-GCM Zero-Knowledge-Verschlüsselung direkt im Browser, dynamische Empfänger-Wasserzeichen (E-Mail, Telefon und IP-Adresse), seitenweise Leseanalysen in Echtzeit, Click-Through-NDA-Gates sowie eIDAS- und DSGVO-konforme Audit-Protokolle (Art. 28 DSGVO). Faire Euro-Preise über Paddle.com ohne Sitzplatz-Zuschläge: Dauerhaft Kostenlos (0 €), Pro Dealmaker (27 €/Monat), Business & Agenturen (74 €/Monat), VDR Enterprise (185 €/Monat) und der 90-Tage Single-Deal VDR Pass (279 € einmalig, ohne automatische Verlängerung).',
+        resH2: 'Deutsche Vorlagen, Branchenlösungen & PDF-Tools',
         links: [
-          { href: 'https://www.doctransfer.app/de/pricing', text: 'DocTransfer Preise in Euro (0 € Basis / 27 € Pro / 74 € Business)' },
-          { href: 'https://www.doctransfer.app/de/vorlagen', text: 'Kostenlose Vorlagen (NDA, AVV DSGVO, Beteiligungsvertrag)' },
-          { href: 'https://www.doctransfer.app/de/loesungen', text: 'Branchenlösungen für Venture Capital, M&A & Immobilien' },
-          { href: 'https://www.doctransfer.app/de/docsend-alternative', text: 'Kostenlose DocSend-Alternative auf Deutsch' },
+          { href: 'https://www.doctransfer.app/de/pricing', text: 'DocTransfer Preise in Euro (0 € Basis / 27 € Pro / 74 € Business / 185 € VDR)' },
+          { href: 'https://www.doctransfer.app/de/vorlagen', text: 'Kostenlose Vorlagen (NDA, AVV DSGVO, Beteiligungsvertrag, Maklerauftrag)' },
+          { href: 'https://www.doctransfer.app/de/loesungen', text: 'Branchenlösungen für Venture Capital, M&A & Immobilien in DACH' },
+          { href: 'https://www.doctransfer.app/de/docsend-alternative', text: 'Kostenlose DocSend-Alternative auf Deutsch (Vergleich & Migration)' },
+          { href: 'https://www.doctransfer.app/de/tools', text: 'Kostenlose PDF- & Deal-Tools direkt im Browser' },
+          { href: 'https://www.doctransfer.app/tools/pitch-deck-analyzer', text: 'Pitch Deck Analyzer & Investor-Benchmarking' },
+          { href: 'https://www.doctransfer.app/tools/vdr-cost-calculator', text: 'Datenraum-Kostenrechner vs. DocSend & Datasite' },
         ],
-        cta: '<a href="https://www.doctransfer.app/de/pricing">Kostenlos starten</a> — Keine Kreditkarte erforderlich.',
+        cta: '<a href="https://www.doctransfer.app/de/pricing">Kostenlos starten</a> — Keine Kreditkarte erforderlich. 14 Tage Geld-zurück-Garantie.',
       },
       fr: {
-        secH2: 'Sécurité Documentaire & Data Rooms Virtuelles (RGPD)',
-        secP: 'DocTransfer assure un chiffrement client AES-256-GCM zero-knowledge, un filigrane dynamique par destinataire (email, téléphone et IP), un suivi page par page et des journaux conformes au RGPD et à eIDAS.',
-        resH2: 'Ressources et Modèles en Français',
+        secH2: 'Sécurité Documentaire Zero-Knowledge, Data Rooms RGPD & Tarifs en Euros',
+        secP: 'DocTransfer assure un chiffrement client AES-256-GCM zero-knowledge, un filigrane dynamique par destinataire (email, téléphone et IP), un suivi page par page en temps réel, des clauses NDA préalables et des journaux conformes au RGPD (UE / CNIL) et au règlement eIDAS. Tarification transparente en euros via Paddle.com sans piège par utilisateur : Gratuit à Vie (0 €), Pro Dealmaker (27 €/mois), Business & Agences (74 €/mois), Data Room VDR Entreprise (185 €/mois) et Pass Transaction Unique 90 jours (279 € paiement unique).',
+        resH2: 'Ressources, Modèles Juridiques et Outils en Français',
         links: [
-          { href: 'https://www.doctransfer.app/fr/pricing', text: 'Tarifs DocTransfer en Euros (0 € Gratuit / 27 € Pro / 74 € Business)' },
+          { href: 'https://www.doctransfer.app/fr/pricing', text: 'Tarifs DocTransfer en Euros (0 € Gratuit / 27 € Pro / 74 € Business / 185 € VDR)' },
           { href: 'https://www.doctransfer.app/fr/modeles', text: 'Modèles Juridiques Gratuits (NDA, Pacte SAS, Mandat Immobilier)' },
           { href: 'https://www.doctransfer.app/fr/solutions', text: 'Solutions Data Room RGPD par Secteur' },
           { href: 'https://www.doctransfer.app/fr/alternative-docsend', text: 'Alternative Gratuite à DocSend en Français' },
+          { href: 'https://www.doctransfer.app/fr/outils', text: 'Outils PDF Gratuits en Ligne' },
         ],
-        cta: '<a href="https://www.doctransfer.app/fr/pricing">Commencer Gratuitement</a> — Sans carte bancaire.',
+        cta: '<a href="https://www.doctransfer.app/fr/pricing">Commencer Gratuitement</a> — Sans carte bancaire, garantie de remboursement de 14 jours.',
       },
     };
 
+    const hubLinksHtml = buildHubLinksHtml(route.path, allRoutes);
     const lc = localizedCopy[lang];
     if (lc) {
       const listHtml = lc.links.map(l => `        <li><a href="${l.href}">${escapeHtml(l.text)}</a></li>`).join('\n');
       return `
     <article>
-      <h1>${escapeHtml(title.split(' | ')[0].split(' - ')[0])}</h1>
+      <h1>${escapeHtml(normalizeYearText(title.split(' | ')[0].split(' - ')[0]))}</h1>
       <p>${escapeHtml(bodyContent)}</p>
       <h2>${escapeHtml(lc.secH2)}</h2>
       <p>${escapeHtml(lc.secP)}</p>
+      ${hubLinksHtml}
       <h2>${escapeHtml(lc.resH2)}</h2>
       <ul>
 ${listHtml}
@@ -586,31 +763,65 @@ ${listHtml}
 
     return `
     <article>
-      <h1>${escapeHtml(title.split(' | ')[0].split(' - ')[0])}</h1>
+      <h1>${escapeHtml(normalizeYearText(title.split(' | ')[0].split(' - ')[0]))}</h1>
       <p>${escapeHtml(bodyContent)}</p>
       <h2>Enterprise Document Security & Virtual Data Rooms</h2>
       <p>DocTransfer delivers client-side AES-256-GCM encryption, dynamic recipient watermarking (stamping email, phone, and IP), page-by-page reader dwell time heatmaps, and court-admissible audit logs compliant with EU GDPR, DIFC, and UAE PDPL.</p>
+      ${hubLinksHtml}
       <h2>Related Resources & Core Tools</h2>
       <ul>
-        <li><a href="https://www.doctransfer.app/pricing">DocTransfer Pricing Plans (Monthly $0 Core Tier)</a></li>
-        <li><a href="https://www.doctransfer.app/dataroom">Virtual Data Room & Due Diligence Vault</a></li>
+        <li><a href="https://www.doctransfer.app/pricing">DocTransfer Pricing Plans ($0 Core / $29 Pro / $79 Business / $199 VDR)</a></li>
         <li><a href="https://www.doctransfer.app/templates">100+ Free Legal & Deal Templates (NDA, SAFE, Lease)</a></li>
         <li><a href="https://www.doctransfer.app/tools">Interactive Deal Tools (VDR Cost Calculator, PDF Watermarker)</a></li>
         <li><a href="https://www.doctransfer.app/docsend-alternative">DocSend Alternative Migration Guide</a></li>
+        <li><a href="https://www.doctransfer.app/sitemap-directory">Master Site Directory</a></li>
       </ul>
       <p><a href="https://www.doctransfer.app/pricing">Get Started Free</a> — Zero expensive subscriptions. No credit card required.</p>
     </article>`;
   }
 
   const parts = [];
-  const h1Text = (pageData?.metaTitle || title || '').split(' | ')[0].split(' - ')[0];
+  const rawH1 = (pageData?.metaTitle || title || '').split(' | ')[0].split(' - ')[0];
+  const h1Text = normalizeYearText(rawH1) + (title && title.includes('2027') && !rawH1.includes('2027') ? ' (2027)' : '');
   parts.push(`<h1>${escapeHtml(h1Text)}</h1>`);
 
-  // Description/intro paragraph
+  // Description/intro/definition paragraph
   if (expandedContent?.introduction) {
     parts.push(`<p>${escapeHtml(expandedContent.introduction)}</p>`);
+  } else if (pageData?.introduction) {
+    parts.push(`<p>${escapeHtml(pageData.introduction)}</p>`);
+  } else if (pageData?.excerpt) {
+    parts.push(`<p>${escapeHtml(pageData.excerpt)}</p>`);
+  } else if (pageData?.shortDefinition) {
+    parts.push(`<p>${escapeHtml(pageData.shortDefinition)}</p>`);
+  } else if (pageData?.subheadline) {
+    parts.push(`<p>${escapeHtml(pageData.subheadline)}</p>`);
+  } else if (pageData?.tagline) {
+    parts.push(`<p>${escapeHtml(pageData.tagline)}</p>`);
   } else if (description) {
     parts.push(`<p>${escapeHtml(description)}</p>`);
+  }
+
+  // Glossary full definition
+  if (pageData?.fullDefinition) {
+    const paras = pageData.fullDefinition.split(/\n+/).filter(Boolean);
+    if (paras.length > 0) {
+      parts.push(`<h2>Detailed Explanation &amp; Real-World Usage</h2>`);
+      for (const para of paras) {
+        parts.push(`<p>${escapeHtml(para)}</p>`);
+      }
+    }
+  }
+
+  // Template instructions & boilerplate clauses
+  if (pageData?.instructions) {
+    parts.push(`<h2>How to Customize &amp; Sign This Template</h2><p>${escapeHtml(pageData.instructions)}</p>`);
+  }
+  if (pageData?.boilerplateSections && pageData.boilerplateSections.length > 0) {
+    parts.push(`<h2>Standard Clauses &amp; Agreement Structure</h2>`);
+    for (const sec of pageData.boilerplateSections) {
+      parts.push(`<h3>${escapeHtml(sec.title)}</h3><p>${escapeHtml(sec.text)}</p>`);
+    }
   }
 
   // Category-specific content
@@ -624,6 +835,8 @@ ${listHtml}
     if (pageData.verdict) {
       parts.push(`<h2>Verdict</h2><p>${escapeHtml(pageData.verdict)}</p>`);
     }
+  } else if (pageData?.overview) {
+    parts.push(`<h2>Overview</h2><p>${escapeHtml(pageData.overview)}</p>`);
   }
 
   if (pageData?.category === 'industry') {
@@ -647,18 +860,57 @@ ${listHtml}
     }
   }
 
-  if (pageData?.category === 'how-to') {
-    if (pageData.howToTitle) {
-      parts.push(`<h2>${escapeHtml(pageData.howToTitle)}</h2>`);
-    }
+  if (pageData?.category === 'how-to' && pageData.howToTitle) {
+    parts.push(`<h2>${escapeHtml(pageData.howToTitle)}</h2>`);
   }
 
-  // Expanded body sections
-  if (expandedContent?.bodySections) {
-    for (const section of expandedContent.bodySections) {
-      parts.push(`<h2>${escapeHtml(section.title)}</h2>`);
-      parts.push(`<p>${escapeHtml(section.text)}</p>`);
+  // Solution pain points, Conquest limitations, Key benefits, Features, How it works
+  if (pageData?.painPoints && pageData.painPoints.length > 0) {
+    parts.push(`<h2>Common Workflow Challenges Solved</h2>`);
+    for (const item of pageData.painPoints) {
+      parts.push(`<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description || item.text)}</p>`);
     }
+  }
+  if (pageData?.docsendLimitations && pageData.docsendLimitations.length > 0) {
+    parts.push(`<h2>Why Teams Switch Away from Legacy Tools</h2>`);
+    for (const item of pageData.docsendLimitations) {
+      parts.push(`<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description || item.text)}</p>`);
+    }
+  }
+  if (pageData?.keyBenefits && pageData.keyBenefits.length > 0) {
+    parts.push(`<h2>Key DocTransfer Advantages</h2><ul>${pageData.keyBenefits.map(b => `<li><strong>${escapeHtml(b.title)}:</strong> ${escapeHtml(b.description || b.text)}</li>`).join('')}</ul>`);
+  }
+  if (pageData?.featureObjects && pageData.featureObjects.length > 0) {
+    parts.push(`<h2>Key Security &amp; Analytics Capabilities</h2>`);
+    for (const f of pageData.featureObjects) {
+      parts.push(`<h3>${escapeHtml(f.title)}</h3><p>${escapeHtml(f.description || f.text)}</p>`);
+    }
+  }
+  if (pageData?.stringFeatures && pageData.stringFeatures.length > 0) {
+    parts.push(`<h2>Tool Features${pageData.estimatedTime ? ` (Est. ${escapeHtml(pageData.estimatedTime)})` : ''}</h2><ul>${pageData.stringFeatures.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`);
+  }
+  if (pageData?.stringBenefits && pageData.stringBenefits.length > 0) {
+    parts.push(`<h2>Integration Benefits</h2><ul>${pageData.stringBenefits.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`);
+  }
+  if (pageData?.howItWorks && pageData.howItWorks.length > 0) {
+    parts.push(`<h2>How It Works</h2><ol>${pageData.howItWorks.map(s => `<li><strong>${escapeHtml(s.title)}:</strong> ${escapeHtml(s.description || s.text)}</li>`).join('')}</ol>`);
+  }
+  if (pageData?.comparisonRows && pageData.comparisonRows.length > 0) {
+    const rowsHtml = pageData.comparisonRows.map(r => `<tr><td>${escapeHtml(r.feature)}</td><td>${escapeHtml(r.doctransfer)}</td><td>${escapeHtml(r.competitor)}</td></tr>`).join('');
+    parts.push(`<h2>Feature &amp; Pricing Comparison</h2><table><thead><tr><th>Feature</th><th>DocTransfer</th><th>Competitor</th></tr></thead><tbody>${rowsHtml}</tbody></table>`);
+  }
+
+  // Modular bodySections / blog sections / expanded body sections
+  const richSections = expandedContent?.bodySections || pageData?.bodySections || pageData?.blogSections;
+  if (richSections && richSections.length > 0) {
+    for (const section of richSections) {
+      parts.push(`<h2>${escapeHtml(section.title)}</h2>`);
+      parts.push(`<p>${escapeHtml(section.text || section.content)}</p>`);
+    }
+  } else if (pageData?.competitorName) {
+    const comp = pageData.competitorName;
+    parts.push(`<h2>Migrating from ${escapeHtml(comp)} to DocTransfer</h2>`);
+    parts.push(`<p>Teams switching from ${escapeHtml(comp)} eliminate per-seat subscription overhead while gaining client-side AES-256-GCM zero-knowledge encryption, dynamic recipient watermarking, slide-by-slide reader dwell telemetry, click-through NDA gates, and ESIGN/eIDAS-compliant e-signatures. Export your existing PDFs or pitch decks, upload them in seconds, and share tracked deal links with zero recipient account friction.</p>`);
   }
 
   // FAQs (use expanded first, fall back to page data)
@@ -671,9 +923,22 @@ ${listHtml}
     }
   }
 
-  // CTA & Interactive Tools Links
-  parts.push(`<h2>Get Started with DocTransfer</h2>`);
-  parts.push(`<p>DocTransfer provides legally-binding e-signatures, client-side zero-knowledge encrypted vaults, dynamic watermarking, and real-time page-by-page viewing tracking. <a href="https://www.doctransfer.app/pricing">Start free today</a> — no credit card required.</p>`);
+  // Interactive Tools conversion CTA & sibling tool links
+  if (route.path && route.path.startsWith('/tools/')) {
+    parts.push(`<h2>Share or Sign Your Document Free</h2>`);
+    parts.push(`<p>After using this free browser utility, upload your file to <a href="https://www.doctransfer.app/pricing">DocTransfer</a> to track page-by-page viewing duration, apply dynamic email watermarks, enforce click-through NDAs, and collect ESIGN/eIDAS signatures — starting at $0 with no credit card required.</p>`);
+    parts.push(`<ul>
+      <li><a href="https://www.doctransfer.app/tools/pitch-deck-analyzer">Pitch Deck Analyzer</a></li>
+      <li><a href="https://www.doctransfer.app/tools/nda-generator">Interactive NDA Generator</a></li>
+      <li><a href="https://www.doctransfer.app/tools/vdr-cost-calculator">Virtual Data Room Cost Calculator</a></li>
+      <li><a href="https://www.doctransfer.app/tools/pdf-watermarking-tool">Client-Side PDF Watermarker</a></li>
+      <li><a href="https://www.doctransfer.app/tools/pdf-encryption-tool">Client-Side PDF Encryptor</a></li>
+      <li><a href="https://www.doctransfer.app/tools/esign-compliance-checker">ESIGN &amp; eIDAS Compliance Checker</a></li>
+    </ul>`);
+  } else {
+    parts.push(`<h2>Get Started with DocTransfer</h2>`);
+    parts.push(`<p>DocTransfer provides legally-binding e-signatures, client-side zero-knowledge AES-256 encrypted vaults, dynamic watermarking, and real-time page-by-page viewing telemetry. <a href="https://www.doctransfer.app/pricing">Start free today</a> — $0 forever core tier with no credit card required, or upgrade seamlessly via Paddle.com ($29 Pro, $79 Business, $199 VDR Enterprise, or $299 90-Day Single-Deal Pass).</p>`);
+  }
 
   // High-Authority Crawlable Internal Linking Footer
   parts.push(`<h2>Related Resources & Tools</h2>`);
@@ -766,12 +1031,12 @@ function buildStructuredData(route) {
     'itemListElement': breadcrumbElements
   });
 
-  // 3. SoftwareApplication + AggregateRating schema (Shows 5-star rating in Google SERP results)
+  // 3. SoftwareApplication schema for SaaS comparison, solution, integration & pricing pages
   const isSoftwareRelated = routePath.startsWith('/alternatives') ||
     routePath.startsWith('/comparisons') ||
-    routePath.startsWith('/tools') ||
     routePath.startsWith('/docsend-alternative') ||
     routePath.startsWith('/solutions') ||
+    routePath.startsWith('/integrations') ||
     routePath === '/pricing' ||
     pageData?.category === 'alternatives' ||
     pageData?.category === 'comparisons';
@@ -781,26 +1046,20 @@ function buildStructuredData(route) {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       'name': 'DocTransfer',
+      'url': canonicalUrl,
       'applicationCategory': 'BusinessApplication',
       'operatingSystem': 'Web, macOS, Windows, iOS, Android',
-      'aggregateRating': {
-        '@type': 'AggregateRating',
-        'ratingValue': '4.9',
-        'ratingCount': '148',
-        'bestRating': '5',
-        'worstRating': '1'
-      },
       'offers': {
         '@type': 'Offer',
         'price': '0.00',
         'priceCurrency': 'USD',
-        'description': 'Free Plan with full page-by-page document analytics and encryption'
+        'description': 'Free Core Tier with document tracking, dynamic watermarking, AES-256 encryption & e-signatures'
       }
     });
   }
 
   // 4. DigitalDocument schema for template pages
-  if (routePath.startsWith('/templates') && routePath !== '/templates') {
+  if (routePath.startsWith('/templates/') || routePath.startsWith('/es/plantillas/') || routePath.startsWith('/de/vorlagen/') || routePath.startsWith('/fr/modeles/')) {
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'DigitalDocument',
@@ -808,6 +1067,7 @@ function buildStructuredData(route) {
       'description': description,
       'url': canonicalUrl,
       'encodingFormat': 'application/pdf',
+      'isAccessibleForFree': true,
       'offers': {
         '@type': 'Offer',
         'price': '0.00',
@@ -816,30 +1076,37 @@ function buildStructuredData(route) {
     });
   }
 
-  // 5. FAQ schema if FAQs exist
-  const faqs = expandedContent?.faqs || pageData?.faqs;
-  if (faqs && faqs.length > 0) {
+  // 5. Article schema for blog & research guides
+  if (routePath.startsWith('/blog/') || routePath === '/research') {
     schemas.push({
       '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      'mainEntity': faqs.map(faq => ({
-        '@type': 'Question',
-        'name': faq.question,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': faq.answer
-        }
-      }))
+      '@type': 'Article',
+      'headline': title.split(' | ')[0],
+      'description': description,
+      'url': canonicalUrl,
+      'datePublished': pageData?.publishedDate || '2026-06-15',
+      'dateModified': '2026-12-08',
+      'author': {
+        '@type': 'Organization',
+        'name': pageData?.author || 'DocTransfer Editorial Team'
+      },
+      'publisher': {
+        '@type': 'Organization',
+        'name': 'DocTransfer',
+        'url': 'https://www.doctransfer.app'
+      }
     });
   }
 
-  // 6. HowTo schema for how-to pages
-  if (pageData?.category === 'how-to' && pageData.howToTitle) {
+  // 6. DefinedTerm schema for glossary definitions (note: HowTo & FAQPage omitted per Google retirement)
+  if (routePath.startsWith('/glossary/') && pageData?.term) {
     schemas.push({
       '@context': 'https://schema.org',
-      '@type': 'HowTo',
-      'name': pageData.howToTitle,
-      'description': description
+      '@type': 'DefinedTerm',
+      'name': pageData.term,
+      'description': pageData.shortDefinition || description,
+      'url': canonicalUrl,
+      'inDefinedTermSet': `${BASE_URL}/glossary`
     });
   }
 
@@ -853,6 +1120,7 @@ function buildStructuredData(route) {
       'url': canonicalUrl,
       'applicationCategory': 'BusinessApplication',
       'operatingSystem': 'All',
+      'isAccessibleForFree': true,
       'browserRequirements': 'Requires JavaScript and HTML5 support',
       'offers': {
         '@type': 'Offer',
@@ -865,6 +1133,14 @@ function buildStructuredData(route) {
   return schemas.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n  ');
 }
 
+function fitTitleWithBrand(stem, suffix = ' | DocTransfer', maxChars = 60) {
+  const cleanStem = normalizeYearText(stem);
+  const full = `${cleanStem}${suffix}`;
+  if (full.length <= maxChars) return full;
+  if (cleanStem.length <= maxChars) return cleanStem;
+  return full;
+}
+
 function optimizeTitleForCTR(rawTitle, category, slug) {
   let cleanName = slug
     .replace(/-/g, ' ')
@@ -872,63 +1148,65 @@ function optimizeTitleForCTR(rawTitle, category, slug) {
     .replace(/ Template$/i, '')
     .trim();
 
-  // Modernize date references to 2027
-  let title = (rawTitle || '').replace(/\(2025\)|\(2026\)|2025|2026/g, '2027');
+  // Strip old/duplicate years cleanly before formatting so a year never repeats
+  let title = normalizeYearText(rawTitle || '');
 
   if (category === 'templates' || slug.includes('template') || slug.includes('agreement') || slug.includes('contract')) {
     let base = title ? title.split(' | ')[0].split(' - ')[0].trim() : `Free ${cleanName} Template`;
-    base = base.replace(/^DocTransfer Solution for\s*/i, '').replace(/^What is\s*/i, '').replace(/^Free\s+/i, '').trim();
-    if (!base.toLowerCase().includes('template')) base = `${base} Template`;
-    return `Free ${base} (Word & PDF Download) — Fill & Sign Online | DocTransfer`;
+    base = normalizeYearText(base)
+      .replace(/^DocTransfer Solution for\s*/i, '')
+      .replace(/^What is\s*/i, '')
+      .replace(/^Free\s+/i, '')
+      .trim();
+    if (!base.toLowerCase().includes('template') && !base.toLowerCase().includes('form')) base = `${base} Template`;
+    return fitTitleWithBrand(`Free ${base}`);
   }
 
   if (category === 'alternatives' || slug.includes('alternative') || category === 'docsend-alternative') {
     let base = title ? title.split(' | ')[0].split(' - ')[0].trim() : cleanName;
-    base = base.replace(/^Best\s+/i, '').replace(/^Free\s+/i, '').trim();
+    base = normalizeYearText(base)
+      .replace(/^Best\s+/i, '')
+      .replace(/^Free\s+/i, '')
+      .trim();
     if (!base.toLowerCase().includes('alternative')) base = `${base} Alternative`;
-    return `Best Free ${base} (2027) — Zero-Knowledge E2EE | DocTransfer`;
+    return fitTitleWithBrand(`Free ${base} (2027)`);
   }
 
   if (category === 'comparisons' || slug.includes('-vs-')) {
     let base = title ? title.split(' | ')[0].split(' - ')[0].trim() : cleanName;
-    base = base.replace(/\s*\(2027 Review\)/i, '').replace(/\s*\(2026 Review\)/i, '').trim();
-    return `${base} (2027 Review) — Features & Pricing Compared | DocTransfer`;
+    base = normalizeYearText(base).replace(/\s*Review$/i, '').trim();
+    return fitTitleWithBrand(`${base} (2027 Comparison)`);
   }
 
   if (category === 'how-to' || slug.startsWith('how-to')) {
     let base = title ? title.split(' | ')[0].split(' - ')[0].trim() : cleanName;
-    base = base.replace(/^How to\s+/i, '').trim();
-    return `How to ${base} (Free Guide) | DocTransfer`;
+    base = normalizeYearText(base).replace(/^How to\s+/i, '').trim();
+    return fitTitleWithBrand(`How to ${base}`);
   }
 
   if (category === 'tools') {
     let base = title ? title.split(' | ')[0].split(' - ')[0].trim() : cleanName;
-    return `${base} (Free Online Tool) — Instant & Secure | DocTransfer`;
+    return fitTitleWithBrand(`${base} (Free Tool)`);
   }
 
   if (category === 'industry') {
     let base = title ? title.split(' | ')[0].split(' - ')[0].trim() : cleanName;
-    base = base.replace(/^DocTransfer Solution for\s*/i, '').trim();
-    return `${base} (Secure Document Vault & VDR) | DocTransfer`;
+    base = normalizeYearText(base).replace(/^DocTransfer Solution for\s*/i, '').trim();
+    return fitTitleWithBrand(`${base} VDR`);
   }
 
   if (title) {
-    if (!title.includes('DocTransfer')) return `${title} | DocTransfer`;
-    return title;
+    return fitTitleWithBrand(title.split(' | ')[0].trim());
   }
 
-  return `${cleanName} — Secure Document Sharing | DocTransfer`;
+  return fitTitleWithBrand(cleanName);
 }
 
 function optimizeDescriptionForCTR(rawDesc, category, slug) {
   const cleanName = slug.replace(/-/g, ' ');
-  let desc = rawDesc ? rawDesc.trim() : `Learn about ${cleanName} on DocTransfer. Securely share, track, and electronically sign confidential documents with AES-256 encryption.`;
-  if (!desc.includes('100% Free') && !desc.includes('No credit card required') && !desc.includes('Free forever')) {
-    if (desc.endsWith('.')) {
-      desc = `${desc} 100% Free — no credit card required.`;
-    } else {
-      desc = `${desc}. 100% Free — no credit card required.`;
-    }
+  let desc = rawDesc ? rawDesc.trim() : `Securely share, track, and sign ${cleanName} files online with client-side AES-256 encryption and page analytics.`;
+  if (desc.length < 115 && !desc.includes('Free') && !desc.includes('No credit card')) {
+    desc = desc.endsWith('.') ? `${desc} Start free today.` : `${desc}. Start free today.`;
   }
   return desc;
 }
@@ -1027,8 +1305,8 @@ function buildHeroFirstPaintShell(lang, route, seoBodyHtml) {
 // 4. Generate static HTML files for each route
 // ============================================================
 
-function generateStaticHTML(template, route) {
-  const { path: routePath, title: rawTitle, description: rawDesc, pageData, lang: explicitLang, alternates } = route;
+function generateStaticHTML(template, route, allRoutes = []) {
+  const { path: routePath, title: rawTitle, description: rawDesc, pageData, lang: explicitLang, alternates, noindex } = route;
   const canonicalUrl = `${BASE_URL}${routePath === '/' ? '' : routePath}`;
 
   // Extract language, category and slug from routePath
@@ -1040,14 +1318,21 @@ function generateStaticHTML(template, route) {
   const slug = parts[offset + 1] || parts[offset] || '';
 
   const title = routePath === '/'
-    ? 'DocTransfer — #1 Free DocSend Alternative & Secure Virtual Data Room'
-    : (routeLang !== 'en' && rawTitle ? rawTitle : optimizeTitleForCTR(rawTitle, category, slug));
+    ? 'DocTransfer — Free DocSend Alternative & Virtual Data Room'
+    : (noindex || (routeLang !== 'en' && rawTitle) ? rawTitle : optimizeTitleForCTR(rawTitle, category, slug));
 
   const description = routePath === '/'
-    ? 'Share pitch decks, contracts & due diligence vaults with client-side AES-256 encryption, dynamic recipient watermarking, and real-time page analytics. 100% Free — no credit card required.'
-    : (routeLang !== 'en' && rawDesc ? rawDesc : optimizeDescriptionForCTR(rawDesc, category, slug));
+    ? 'Share pitch decks, contracts & due diligence vaults with AES-256 encryption, dynamic watermarks, and page analytics. Free core plan.'
+    : (noindex || (routeLang !== 'en' && rawDesc) ? rawDesc : optimizeDescriptionForCTR(rawDesc, category, slug));
 
   let html = template;
+
+  if (noindex) {
+    html = html.replace(
+      /<meta name="robots" content="[^"]*" \/>/,
+      '<meta name="robots" content="noindex, nofollow" />'
+    );
+  }
 
   // Set <html lang="...">
   html = html.replace(
@@ -1132,7 +1417,7 @@ function generateStaticHTML(template, route) {
   }
 
   // Build the SEO body content
-  const seoBodyHtml = buildSEOBodyContent(route);
+  const seoBodyHtml = buildSEOBodyContent({ ...route, title, description }, allRoutes);
 
   // Inject hreflang alternates when configured
   if (alternates) {
@@ -1142,10 +1427,10 @@ function generateStaticHTML(template, route) {
     html = html.replace('</head>', `${hreflangTags}\n</head>`);
   }
 
-  // Build structured data for non-homepage pages
+  // Build structured data for non-homepage public pages
   // (homepage already has its own JSON-LD in the template)
   let structuredDataHtml = '';
-  if (routePath !== '/') {
+  if (routePath !== '/' && !noindex) {
     structuredDataHtml = buildStructuredData(route);
     // Inject structured data before </head>
     html = html.replace('</head>', `  ${structuredDataHtml}\n</head>`);
@@ -1155,8 +1440,7 @@ function generateStaticHTML(template, route) {
   // Eliminates multi-second "Loading DocTransfer..." spinner while keeping semantic SEO links below the fold.
   const isLandingRoot = routePath === '/' || routePath === '/es' || routePath === '/de' || routePath === '/fr';
   if (isLandingRoot) {
-    const shellSeoHtml = routePath === '/' ? '' : seoBodyHtml;
-    const heroShell = buildHeroFirstPaintShell(routeLang, route, shellSeoHtml);
+    const heroShell = buildHeroFirstPaintShell(routeLang, route, seoBodyHtml);
     html = html.replace(
       /<div id="root">[\s\S]*?<\/div>(?:\s*<noscript>[\s\S]*?<\/noscript>)?/,
       `<div id="root">${heroShell}</div>\n  <noscript><p style="color:#fff;text-align:center;padding:2rem">DocTransfer requires JavaScript for full interactivity. <a href="https://www.doctransfer.app" style="color:#818cf8">Explore DocTransfer Deal Rooms</a></p></noscript>`
@@ -1203,7 +1487,7 @@ async function main() {
   let withContent = 0;
 
   for (const route of routes) {
-    const html = generateStaticHTML(template, route);
+    const html = generateStaticHTML(template, route, routes);
     const hasRichContent = route.bodyContent || route.expandedContent || route.pageData;
     if (hasRichContent) withContent++;
 

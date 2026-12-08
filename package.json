@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/generate-sitemap.js && node scripts/prerender-seo-pages.js",
+    "indexnow": "node scripts/submit-indexnow.cjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -1,7 +1,5 @@
-User-agent: *
+User-agent: OAI-SearchBot
 Allow: /
-
-# Disallow private user portals, data room vaults, and authenticated routes
 Disallow: /dataroom
 Disallow: /settings
 Disallow: /audit
@@ -12,6 +10,97 @@ Disallow: /sign/
 Disallow: /checkout
 Disallow: /payment-success
 Disallow: /document-sharing
+Disallow: /dashboard
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dataroom
+Disallow: /settings
+Disallow: /audit
+Disallow: /preview/
+Disallow: /api/
+Disallow: /view/
+Disallow: /sign/
+Disallow: /checkout
+Disallow: /payment-success
+Disallow: /document-sharing
+Disallow: /dashboard
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /dataroom
+Disallow: /settings
+Disallow: /audit
+Disallow: /preview/
+Disallow: /api/
+Disallow: /view/
+Disallow: /sign/
+Disallow: /checkout
+Disallow: /payment-success
+Disallow: /document-sharing
+Disallow: /dashboard
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: Claude-User
+Allow: /
+Disallow: /dataroom
+Disallow: /settings
+Disallow: /audit
+Disallow: /preview/
+Disallow: /api/
+Disallow: /view/
+Disallow: /sign/
+Disallow: /checkout
+Disallow: /payment-success
+Disallow: /document-sharing
+Disallow: /dashboard
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dataroom
+Disallow: /settings
+Disallow: /audit
+Disallow: /preview/
+Disallow: /api/
+Disallow: /view/
+Disallow: /sign/
+Disallow: /checkout
+Disallow: /payment-success
+Disallow: /document-sharing
+Disallow: /dashboard
+Content-Signal: search=yes, ai-input=yes
+
+User-agent: Applebot
+Allow: /
+Disallow: /dataroom
+Disallow: /settings
+Disallow: /audit
+Disallow: /preview/
+Disallow: /api/
+Disallow: /view/
+Disallow: /sign/
+Disallow: /checkout
+Disallow: /payment-success
+Disallow: /document-sharing
+Disallow: /dashboard
+
+User-agent: *
+Allow: /
+Disallow: /dataroom
+Disallow: /settings
+Disallow: /audit
+Disallow: /preview/
+Disallow: /api/
+Disallow: /view/
+Disallow: /sign/
+Disallow: /checkout
+Disallow: /payment-success
+Disallow: /document-sharing
+Disallow: /dashboard
+Content-Signal: search=yes, ai-input=yes
 
 # Master XML Sitemap
 Sitemap: https://www.doctransfer.app/sitemap.xml

@@ -133,12 +133,12 @@ export async function generateCertificateOfCompletion(
     }
 
     // Footer
-    page.drawText('Securely signed via DocTransfer', {
-        x: width / 2 - 60,
+    page.drawText('Secured & Verified via DocTransfer — https://www.doctransfer.app', {
+        x: width / 2 - 140,
         y: 30,
-        size: 10,
+        size: 9.5,
         font: font,
-        color: rgb(0.6, 0.6, 0.6),
+        color: rgb(0.45, 0.45, 0.45),
     });
 }
 
